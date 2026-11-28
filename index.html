@@ -762,9 +762,9 @@
 
         .item-card.selected-need {
 
-            background: var(--vivid-orange-bg);
+            background: var(--vivid-green-bg);
 
-            border-color: var(--vivid-orange);
+            border-color: var(--vivid-green);
 
         }
 
@@ -1789,12 +1789,17 @@
                 transition: none !important;
 
                 transform: none !important;
-
             }
 
-        }
+            .find-card.tried-incorrect,
+button.find-card.tried-incorrect,
+#findGrid .find-card.tried-incorrect {
+    opacity: 1 !important;
+    border: 3px solid #d97706 !important;
+    background-color: #fef3c7 !important;
+}
 
-    </style>
+</style>
 
 </head>
 
@@ -6121,35 +6126,35 @@
         }
 
 
-
         function checkFindChoice(chosenAnimal, cardElement) {
-
             const feedback = document.getElementById('findFeedback');
+            const chosenArticle = chosenAnimal.gender === 'la' ? 'la ' : 'el ';
+            const targetArticle = targetFindAnimal.gender === 'la' ? 'la ' : 'el ';
+
+            document.querySelectorAll('#findGrid .find-card.tried-incorrect').forEach(card => {
+                card.classList.remove('tried-incorrect');
+                card.style.opacity = '';
+                card.style.border = '';
+                card.style.backgroundColor = '';
+            });
 
             if (chosenAnimal.name === targetFindAnimal.name) {
-
                 cardElement.classList.add('found-correct');
-
                 feedback.style.color = 'var(--vivid-green)';
-
                 feedback.innerText = '¡Muy bien! 🌟';
-
                 speak('¡Muy bien! Lo encontraste.');
-
                 setTimeout(initFindAnimalRound, 2500);
-
             } else {
-
+                cardElement.classList.add('tried-incorrect');
+                cardElement.style.opacity = '1';
+                cardElement.style.border = '3px solid #d97706';
+                cardElement.style.backgroundColor = '#fef3c7';
+                const msg = `Ese es ${chosenArticle}${chosenAnimal.name}. Sigamos buscando ${targetArticle}${targetFindAnimal.name}.`;
                 feedback.style.color = 'var(--vivid-yellow)';
-
-                feedback.innerText = `Ese es ${chosenAnimal.name}. Sigue buscando a ${targetFindAnimal.name}.`;
-
-                speak(`Ese es ${chosenAnimal.name}. Sigue buscando a ${targetFindAnimal.name}.`);
-
+                feedback.innerText = msg;
+                speak(msg);
             }
-
         }
-
 
 
         // ===== SECCIÓN DIBUJAR LETRAS =====
