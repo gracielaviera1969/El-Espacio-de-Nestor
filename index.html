@@ -121,7 +121,7 @@
             font-size: 2.2rem;
         }
 
-        h1 {
+        .brand-title {
             font-size: 2rem;
             color: var(--vivid-cyan);
             font-weight: 700;
@@ -943,11 +943,11 @@
         <div class="brand-box">
             <div class="brand-badge" aria-hidden="true">👦🏻</div>
             <div>
-                <h1>El espacio de Néstor</h1>
+                <h1 class="brand-title">El espacio de Néstor</h1>
                 <p class="brand-sub">Panel interactivo</p>
             </div>
         </div>
-        <div class="audio-controls" role="group" aria-label="Controles generales">
+        <nav class="audio-controls" aria-label="Navegación y controles">
             <button type="button" class="btn-control" id="headerBackToPanelBtn" style="display: none;" onclick="showView('mainMenu')" aria-label="Volver al panel">
                 <span aria-hidden="true">⬅</span> Volver al panel
             </button>
@@ -958,77 +958,77 @@
                 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"></path><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"></path></svg>
                 <span>Voz encendida</span>
             </button>
-        </div>
+        </nav>
     </header>
 
     <main class="main-container" id="mainMenu" tabindex="-1" aria-label="Menú principal de actividades">
-        <button type="button" class="module-card blue" onclick="showView('routineView')" aria-label="Mi rutina. Colegio y actividades del día en orden.">
+        <button type="button" class="module-card blue" onclick="showView('routineView')" aria-label="MI RUTINA. Colegio y actividades del día en orden.">
             <span class="module-tag" aria-hidden="true">Orden</span>
             <span class="module-icon-wrap" aria-hidden="true">📅</span>
             <span class="module-title">MI RUTINA</span>
             <span class="module-desc">Colegio y actividades del día en orden.</span>
         </button>
-        <button type="button" class="module-card cyan" onclick="showView('autonomyView')" aria-label="Me visto y peino. Acciones para vestirme y arreglarme solo.">
+        <button type="button" class="module-card cyan" onclick="showView('autonomyView')" aria-label="ME VISTO Y PEINO. Acciones para vestirme y arreglarme solo.">
             <span class="module-tag" aria-hidden="true">Independencia</span>
             <span class="module-icon-wrap" aria-hidden="true">👕</span>
             <span class="module-title">ME VISTO Y PEINO</span>
             <span class="module-desc">Acciones para vestirme y arreglarme solo.</span>
         </button>
-        <button type="button" class="module-card orange" onclick="showView('commView')" aria-label="Quiero. Tablero visual para pedir y comunicar.">
+        <button type="button" class="module-card orange" onclick="showView('commView')" aria-label="QUIERO... Tablero visual para pedir y comunicar.">
             <span class="module-tag" aria-hidden="true">Comunicar</span>
             <span class="module-icon-wrap" aria-hidden="true">💬</span>
             <span class="module-title">QUIERO...</span>
             <span class="module-desc">Tablero visual para pedir y comunicar.</span>
         </button>
-        <button type="button" class="module-card cyan" onclick="showView('anticipateView')" aria-label="Historias. Relatos paso a paso para las salidas.">
+        <button type="button" class="module-card cyan" onclick="showView('anticipateView')" aria-label="HISTORIAS. Relatos paso a paso para las salidas.">
             <span class="module-tag" aria-hidden="true">Anticipar</span>
             <span class="module-icon-wrap" aria-hidden="true">🗺️</span>
             <span class="module-title">HISTORIAS</span>
             <span class="module-desc">Relatos paso a paso para las salidas.</span>
         </button>
-        <button type="button" class="module-card purple" onclick="showView('storyView')" aria-label="Aventuras. Historias hermosas para compartir y leer juntos.">
+        <button type="button" class="module-card purple" onclick="showView('storyView')" aria-label="AVENTURAS. Historias hermosas para compartir y leer juntos.">
             <span class="module-tag" aria-hidden="true">Cuentos</span>
             <span class="module-icon-wrap" aria-hidden="true">📖</span>
             <span class="module-title">AVENTURAS</span>
             <span class="module-desc">Historias hermosas para compartir y leer juntos.</span>
         </button>
-        <button type="button" class="module-card green" onclick="showView('parkView')" aria-label="El parque. Juegos al aire libre, correr y amigos.">
+        <button type="button" class="module-card green" onclick="showView('parkView')" aria-label="EL PARQUE. Juegos al aire libre, correr y amigos.">
             <span class="module-tag" aria-hidden="true">Diversión</span>
             <span class="module-icon-wrap" aria-hidden="true">🛝</span>
             <span class="module-title">EL PARQUE</span>
             <span class="module-desc">Juegos al aire libre, correr y amigos.</span>
         </button>
-        <button type="button" class="module-card pink" onclick="showView('colorsLearnView')" aria-label="Aprender. Colores, transportes, abecedario y dinosaurios.">
+        <button type="button" class="module-card pink" onclick="showView('colorsLearnView')" aria-label="APRENDER. Colores, transportes, abecedario y dinosaurios.">
             <span class="module-tag" aria-hidden="true">Aprender</span>
             <span class="module-icon-wrap" aria-hidden="true">🎨</span>
             <span class="module-title">APRENDER</span>
             <span class="module-desc">Colores, transportes, abecedario y dinosaurios.</span>
         </button>
-        <button type="button" class="module-card yellow" onclick="showView('animalsView')" aria-label="Animales. Animales y sus características.">
+        <button type="button" class="module-card yellow" onclick="showView('animalsView')" aria-label="ANIMALES. Animales y sus características.">
             <span class="module-tag" aria-hidden="true">Animales</span>
             <span class="module-icon-wrap" aria-hidden="true">🦁</span>
             <span class="module-title">ANIMALES</span>
             <span class="module-desc">Animales y sus características.</span>
         </button>
-        <button type="button" class="module-card green" onclick="showView('foodView')" aria-label="Alimentos. Frutas, verduras, carnes y platos.">
+        <button type="button" class="module-card green" onclick="showView('foodView')" aria-label="ALIMENTOS. Frutas, verduras, carnes y platos.">
             <span class="module-tag" aria-hidden="true">Nutrición</span>
             <span class="module-icon-wrap" aria-hidden="true">🥗</span>
             <span class="module-title">ALIMENTOS</span>
             <span class="module-desc">Frutas, verduras, carnes y platos.</span>
         </button>
-        <button type="button" class="module-card cyan" onclick="showView('numbers100View')" aria-label="Números al 100. Tablero completo de conteo.">
+        <button type="button" class="module-card cyan" onclick="showView('numbers100View')" aria-label="NÚMEROS AL 100. Tablero completo de conteo.">
             <span class="module-tag" aria-hidden="true">Contar</span>
             <span class="module-icon-wrap" aria-hidden="true">💯</span>
             <span class="module-title">NÚMEROS AL 100</span>
             <span class="module-desc">Tablero completo de conteo.</span>
         </button>
-        <button type="button" class="module-card red" onclick="showView('gameView')" aria-label="Juegos y retos. Memoria avanzada y secuencias lógicas.">
+        <button type="button" class="module-card red" onclick="showView('gameView')" aria-label="JUEGOS Y RETOS. Memoria avanzada y secuencias lógicas.">
             <span class="module-tag" aria-hidden="true">Retos</span>
             <span class="module-icon-wrap" aria-hidden="true">⚡</span>
             <span class="module-title">JUEGOS Y RETOS</span>
             <span class="module-desc">Memoria avanzada y secuencias lógicas.</span>
         </button>
-        <button type="button" class="module-card teal" onclick="showView('emotionView')" aria-label="¿Cómo me siento hoy? Toca una tarjeta cómo te sientes hoy para nombrarlo y pedir ayuda.">
+        <button type="button" class="module-card teal" onclick="showView('emotionView')" aria-label="¿CÓMO ME SIENTO HOY? Toca una tarjeta cómo te sientes hoy para nombrarlo y pedir ayuda.">
             <span class="module-tag" aria-hidden="true">Sentir</span>
             <span class="module-icon-wrap" aria-hidden="true">💙</span>
             <span class="module-title">¿CÓMO ME SIENTO HOY?</span>
