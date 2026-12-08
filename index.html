@@ -527,6 +527,12 @@
             border-color: var(--vivid-green);
         }
 
+        #animalBanner,
+        #foodBanner,
+        #colorLearnBanner {
+            display: none !important;
+        }
+
         .game-panel {
             display: none;
             text-align: center;
@@ -692,13 +698,7 @@
         }
 
         .game-feedback-text {
-            margin-top: 24px;
-            font-size: 1.55rem;
-            font-weight: 700;
-            min-height: 38px;
-            color: #FFFFFF;
-            line-height: 1.5;
-            text-align: center;
+            display: none !important;
         }
 
         .find-grid {
@@ -1475,10 +1475,10 @@
                     <button type="button" class="draw-btn erase" onclick="clearCanvas()" aria-label="Borrar">🗑️ Borrar</button>
                     <button type="button" class="draw-btn next" onclick="randomLetter()" aria-label="Otra letra">🎲 Otra letra</button>
                 </div>
-                <div id="drawFeedback" class="feedback-banner" role="status" aria-live="polite"></div>
+                <div id="drawFeedback" class="feedback-banner" role="status" aria-live="polite" style="display: none !important;"></div>
             </div>
         </div>
-        <div id="colorLearnBanner" class="feedback-banner pink-active" role="status" aria-live="polite"></div>
+        <div id="colorLearnBanner" class="feedback-banner pink-active" role="status" aria-live="polite" style="display: none !important;"></div>
         <div class="section-footer-up">
             <button type="button" class="back-btn back-btn--up" onclick="returnToCommTop(this)" aria-label="Subir. Vamos arriba en esta pantalla sin salir de aquí.">
                 <span aria-hidden="true">⬆</span> Subir
@@ -1494,7 +1494,7 @@
             </div>
         </div>
         <div class="items-grid" id="animalsGrid"></div>
-        <div id="animalBanner" class="feedback-banner yellow-active" role="status" aria-live="polite"></div>
+        <div id="animalBanner" class="feedback-banner yellow-active" role="status" aria-live="polite" style="display: none !important;"></div>
         <div class="section-footer-up">
             <button type="button" class="back-btn back-btn--up" onclick="returnToCommTop(this)" aria-label="Subir. Vamos arriba en esta pantalla sin salir de aquí.">
                 <span aria-hidden="true">⬆</span> Subir
@@ -1517,7 +1517,7 @@
             <button type="button" class="cat-btn" aria-pressed="false" onclick="filterFood('comida', event)" aria-label="Platos y bebidas. Vamos a conocer los platos y bebidas.">Platos</button>
         </div>
         <div class="items-grid" id="foodGrid"></div>
-        <div id="foodBanner" class="feedback-banner green-active" role="status" aria-live="polite"></div>
+        <div id="foodBanner" class="feedback-banner green-active" role="status" aria-live="polite" style="display: none !important;"></div>
         <div class="section-footer-up">
             <button type="button" class="back-btn back-btn--up" onclick="returnToCommTop(this)" aria-label="Subir. Vamos arriba en esta pantalla sin salir de aquí.">
                 <span aria-hidden="true">⬆</span> Subir
@@ -2043,10 +2043,13 @@
             const gridContainer = document.getElementById('learnGridContainer');
             const drawPanel = document.getElementById('learnDrawPanel');
             const banner = document.getElementById('colorLearnBanner');
+            if (banner) {
+                banner.innerText = '';
+                banner.style.display = 'none';
+            }
 
             if (tabType === 'dibujar') {
                 if (gridContainer) gridContainer.style.display = 'none';
-                if (banner) banner.style.display = 'none';
                 if (drawPanel) drawPanel.style.display = 'block';
                 setTimeout(() => {
                     if (activeToken !== sessionToken) return;
@@ -2209,9 +2212,9 @@
                 card.setAttribute('aria-pressed', 'true');
 
                 if (banner) {
-                    banner.style.display = 'block';
-                    banner.classList.add('green-active');
-                    banner.innerText = bannerText;
+                    banner.style.display = 'none';
+                    banner.classList.remove('green-active');
+                    banner.innerText = '';
                 }
                 if (typeof speak === 'function') {
                     speak(speechText, { token: activeToken });
@@ -2393,8 +2396,10 @@
         function selectAnimal(animal) {
             const text = `${animal.name}. ${animal.action}`;
             const banner = document.getElementById('animalBanner');
-            banner.style.display = 'block';
-            banner.innerText = text;
+            if (banner) {
+                banner.innerText = '';
+                banner.style.display = 'none';
+            }
             speak(text, { token: sessionToken });
         }
 
@@ -2508,8 +2513,10 @@
         function selectFoodItem(item) {
             const text = item.name + '. ' + item.desc;
             const banner = document.getElementById('foodBanner');
-            banner.style.display = 'block';
-            banner.innerText = text;
+            if (banner) {
+                banner.innerText = '';
+                banner.style.display = 'none';
+            }
             speak(text, { token: sessionToken });
         }
 
@@ -3081,8 +3088,7 @@
                     btnElement.setAttribute('aria-current', 'true');
                 }
                 if (feedback) {
-                    feedback.style.color = 'var(--vivid-green)';
-                    feedback.innerText = '¡Muy bien! 🌟';
+                    feedback.innerText = '';
                 }
                 speak('¡Muy bien! Lo hiciste excelente.', { token: activeToken });
                 if (gameNextRoundTimer) clearTimeout(gameNextRoundTimer);
@@ -3100,8 +3106,7 @@
                 const fullName = `${chosen.shape.name} ${chosen.color.name.toLowerCase()}`;
                 const errorMsg = buildWrongChoiceMessage(fullName, chosen.shape.article, 'Inténtalo otra vez.');
                 if (feedback) {
-                    feedback.style.color = 'var(--vivid-yellow)';
-                    feedback.innerText = errorMsg;
+                    feedback.innerText = '';
                 }
                 speak(errorMsg, { token: activeToken });
             }
@@ -3231,8 +3236,7 @@
                 btnElement.classList.remove('wrong-choice');
                 btnElement.removeAttribute('aria-invalid');
                 renderMemoryBoardState();
-                feedback.style.color = 'var(--vivid-green)';
-                feedback.innerText = '¡Muy bien!';
+                if (feedback) feedback.innerText = '';
                 speak('¡Muy bien! Lo hiciste excelente.', { token: activeToken });
                 if (gameNextRoundTimer) clearTimeout(gameNextRoundTimer);
                 gameNextRoundTimer = setTimeout(() => {
@@ -3245,8 +3249,7 @@
                     btnElement.setAttribute('aria-invalid', 'true');
                 }
                 const errorMsg = buildWrongChoiceMessage(chosen.name, chosen.gender, 'Inténtalo otra vez.');
-                feedback.style.color = 'var(--vivid-yellow)';
-                feedback.innerText = errorMsg;
+                if (feedback) feedback.innerText = '';
                 speak(errorMsg, { token: activeToken });
             }
         }
@@ -3363,8 +3366,7 @@
             const puzzle = seriesPuzzles[currentSeriesIndex];
             const feedback = document.getElementById('seriesFeedback');
             if (chosen.name === puzzle.answer.name) {
-                feedback.style.color = 'var(--vivid-green)';
-                feedback.innerText = '¡Excelente! ⭐';
+                if (feedback) feedback.innerText = '';
                 speak('¡Excelente! Lo hiciste muy bien.', { token: activeToken });
                 if (gameNextRoundTimer) clearTimeout(gameNextRoundTimer);
                 gameNextRoundTimer = setTimeout(() => {
@@ -3377,8 +3379,7 @@
                     btnElement.setAttribute('aria-invalid', 'true');
                 }
                 const msg = buildWrongChoiceMessage(chosen.name, chosen.gender, 'Inténtalo otra vez.');
-                feedback.style.color = 'var(--vivid-yellow)';
-                feedback.innerText = msg;
+                if (feedback) feedback.innerText = '';
                 speak(msg, { token: activeToken });
             }
         }
@@ -3426,8 +3427,7 @@
 
             if (chosenAnimal.name === targetFindAnimal.name) {
                 cardElement.classList.add('found-correct');
-                feedback.style.color = 'var(--vivid-green)';
-                feedback.innerText = '¡Muy bien! 🌟';
+                if (feedback) feedback.innerText = '';
                 speak('¡Muy bien! Lo encontraste.', { token: activeToken });
                 if (gameNextRoundTimer) clearTimeout(gameNextRoundTimer);
                 gameNextRoundTimer = setTimeout(() => {
@@ -3439,8 +3439,7 @@
                 cardElement.setAttribute('aria-invalid', 'true');
                 const baseMsg = buildWrongChoiceMessage(chosenAnimal.name, chosenAnimal.gender, '');
                 const msg = `${baseMsg} Sigamos buscando ${targetArticle}${targetFindAnimal.name}.`;
-                feedback.style.color = 'var(--vivid-yellow)';
-                feedback.innerText = msg;
+                if (feedback) feedback.innerText = '';
                 speak(msg, { token: activeToken });
             }
         }
@@ -3527,7 +3526,7 @@
                         const letter = letters[currentLetterIndex];
                         showFeedbackMessage(
                             'green',
-                            `¡Muy bien! Escribiste la letra ${letter} 🌟`,
+                            '',
                             `¡Muy bien! Escribiste la letra ${letter}`,
                             activeToken
                         );
@@ -3538,7 +3537,7 @@
                         lastOutsideWarningTime = now;
                         showFeedbackMessage(
                             'orange',
-                            'Nos salimos un poquito de la letra. Probamos de nuevo.',
+                            '',
                             'Nos salimos un poquito de la letra. Probamos de nuevo.',
                             activeToken
                         );
@@ -3557,7 +3556,10 @@
             hasDrawn = false;
             letterCelebrated = false;
             const feedback = document.getElementById('drawFeedback');
-            if (feedback) feedback.style.display = 'none';
+            if (feedback) {
+                feedback.innerText = '';
+                feedback.style.display = 'none';
+            }
             if (!silent) {
                 speak('Dibujo borrado. Puedes empezar de nuevo.', { token: sessionToken });
             }
@@ -3634,24 +3636,12 @@
 
         function showFeedbackMessage(color, text, speechText, activeToken = sessionToken) {
             const feedback = document.getElementById('drawFeedback');
-            if (!feedback) return;
-
-            feedback.style.display = 'block';
-            feedback.innerText = text;
-
-            if (color === 'green') {
-                feedback.style.background = 'var(--vivid-green-bg)';
-                feedback.style.borderColor = 'var(--vivid-green)';
-            } else {
-                feedback.style.background = 'var(--vivid-orange-bg)';
-                feedback.style.borderColor = 'var(--vivid-orange)';
+            if (feedback) {
+                feedback.innerText = '';
+                feedback.style.display = 'none';
             }
 
             speak(speechText, { token: activeToken });
-
-            if (color !== 'green') {
-                setTimeout(() => { feedback.style.display = 'none'; }, 3500);
-            }
         }
 
         function randomLetter() {
@@ -3675,25 +3665,25 @@
             }
 
             if (!hasDrawn) {
-                showFeedbackMessage('orange', 'Primero intenta dibujar la letra, ¡tú puedes! ✏️', 'Primero intenta dibujar la letra, ¡tú puedes!', activeToken);
+                showFeedbackMessage('orange', '', 'Primero intenta dibujar la letra, ¡tú puedes!', activeToken);
                 return;
             }
 
             const result = evaluateDrawing();
 
             if (result === 'far_outside') {
-                showFeedbackMessage('orange', 'Nos salimos un poquito de la letra. Probamos de nuevo.', 'Nos salimos un poquito de la letra. Probamos de nuevo.', activeToken);
+                showFeedbackMessage('orange', '', 'Nos salimos un poquito de la letra. Probamos de nuevo.', activeToken);
                 return;
             }
 
             if (result === 'bad') {
-                showFeedbackMessage('orange', 'Casi, casi. Intenta tocar la letra gris. 💪', 'Casi, casi. Intenta tocar la letra gris.', activeToken);
+                showFeedbackMessage('orange', '', 'Casi, casi. Intenta tocar la letra gris.', activeToken);
                 return;
             }
 
             if (result === 'good') {
                 letterCelebrated = true;
-                showFeedbackMessage('green', `¡Muy bien! Escribiste la letra ${currentLetter} 🌟`, `¡Muy bien! Escribiste la letra ${currentLetter}`, activeToken);
+                showFeedbackMessage('green', '', `¡Muy bien! Escribiste la letra ${currentLetter}`, activeToken);
                 if (gameNextRoundTimer) clearTimeout(gameNextRoundTimer);
                 gameNextRoundTimer = setTimeout(goNextLetter, 2500);
             }
