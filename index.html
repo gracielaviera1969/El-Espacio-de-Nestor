@@ -518,7 +518,8 @@
 
         #animalBanner,
         #foodBanner,
-        #colorLearnBanner {
+        #colorLearnBanner,
+        #parkBanner {
             display: none !important;
         }
 
@@ -1083,6 +1084,7 @@
             background: transparent;
             border: 0;
             color: var(--text-main);
+            text-align: left;
         }
 
         .builder-group {
@@ -1168,28 +1170,28 @@
             <span class="module-icon-wrap" aria-hidden="true">👕</span>
             <span class="module-title">Me visto y peino</span>
         </button>
-        <button type="button" class="module-card cyan" onclick="showView('commView')" aria-label="Quiero...">
+        <button type="button" class="module-card cyan" onclick="showView('commView')" aria-label="Necesito decir">
             <span class="module-icon-wrap" aria-hidden="true">💬</span>
-            <span class="module-title">Quiero...</span>
+            <span class="module-title">Necesito decir</span>
         </button>
         <button type="button" class="module-card green" onclick="showView('buildPhraseView')" aria-label="Construir frases">
-            <span class="module-icon-wrap" aria-hidden="true">🧩</span>
+            <span class="module-icon-wrap" aria-hidden="true">🗒️</span>
             <span class="module-title">Construir frases</span>
         </button>
         <button type="button" class="module-card cyan" onclick="showView('anticipateView')" aria-label="Historias">
-            <span class="module-icon-wrap" aria-hidden="true">🗺️</span>
+            <span class="module-icon-wrap" aria-hidden="true">🖼️</span>
             <span class="module-title">Historias</span>
         </button>
-        <button type="button" class="module-card purple" onclick="showView('storyView')" aria-label="Aventuras">
+        <button type="button" class="module-card purple" onclick="showView('storyView')" aria-label="Las aventuras de Néstor y la Mani">
             <span class="module-icon-wrap" aria-hidden="true">📖</span>
-            <span class="module-title">Aventuras</span>
+            <span class="module-title">Las aventuras de Néstor y la Mani</span>
         </button>
-        <button type="button" class="module-card green" onclick="showView('parkView')" aria-label="El parque">
-            <span class="module-icon-wrap" aria-hidden="true">🛝</span>
-            <span class="module-title">El parque</span>
+        <button type="button" class="module-card green" onclick="showView('parkView')" aria-label="En el parque">
+            <span class="module-icon-wrap" aria-hidden="true">🌳</span>
+            <span class="module-title">En el parque</span>
         </button>
         <button type="button" class="module-card pink" onclick="showView('colorsLearnView')" aria-label="Aprender">
-            <span class="module-icon-wrap" aria-hidden="true">🎨</span>
+            <span class="module-icon-wrap" aria-hidden="true">🧠</span>
             <span class="module-title">Aprender</span>
         </button>
         <button type="button" class="module-card yellow" onclick="showView('animalsView')" aria-label="Animales">
@@ -1261,7 +1263,7 @@
     <section id="commView" class="view-section" tabindex="-1" aria-labelledby="commHeading">
         <div class="view-header">
             <div>
-                <h2 id="commHeading">¿Qué quiero o necesito?</h2>
+                <h2 id="commHeading">Necesito decir</h2>
                 <p class="section-subtitle">Toca una tarjeta para que la voz la diga claramente.</p>
             </div>
         </div>
@@ -1331,7 +1333,7 @@
                 <p class="section-subtitle">Elige las palabras que querés usar.</p>
             </div>
         </div>
-        <div id="messageBuilder" class="message-builder" aria-label="Tarjetas para construir frases">
+        <div id="messageBuilder" class="message-builder" role="group" aria-label="Tarjetas para construir frases">
             <div class="builder-group builder-prompts" role="group" aria-label="Expresiones para comenzar">
                 <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Quiero')"><span class="builder-icon" aria-hidden="true">❤️</span><span>Quiero</span></button>
                 <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'No quiero')"><span class="builder-icon" aria-hidden="true">✋</span><span>No quiero</span></button>
@@ -1415,15 +1417,15 @@
     <section id="anticipateView" class="view-section" tabindex="-1" aria-labelledby="anticipateHeading">
         <div class="view-header">
             <div>
-                <h2 id="anticipateHeading">Historias de anticipación</h2>
+                <h2 id="anticipateHeading">Historias</h2>
                 <p class="section-subtitle">Elige una situación. Puedes escuchar la historia completa o tocar cada escena.</p>
             </div>
         </div>
         <div class="category-selector" role="group" aria-label="Elegir situación">
             <button type="button" class="cat-btn active-cat" id="tab-medico" aria-pressed="true" onclick="loadAnticipation('medico', event)" aria-label="Médico. Vamos a ver qué pasa cuando vamos al médico.">🏥 Médico</button>
-            <button type="button" class="cat-btn" id="tab-super" aria-pressed="false" onclick="loadAnticipation('super', event)" aria-label="Tienda. Vamos a ver qué pasa cuando vamos a la tienda.">🛒 Tienda</button>
+            <button type="button" class="cat-btn" id="tab-super" aria-pressed="false" onclick="loadAnticipation('super', event)" aria-label="Supermercado. Vamos a ver qué pasa cuando vamos al supermercado.">🛒 Supermercado</button>
             <button type="button" class="cat-btn" id="tab-coche" aria-pressed="false" onclick="loadAnticipation('coche', event)" aria-label="Coche. Vamos a ver qué pasa cuando viajamos en coche.">🚗 Coche</button>
-            <button type="button" class="cat-btn" id="tab-pasear" aria-pressed="false" onclick="loadAnticipation('pasear', event)" aria-label="Pasear. Vamos a ver qué pasa cuando salimos a pasear.">🌳 Pasear</button>
+            <button type="button" class="cat-btn" id="tab-pasear" aria-pressed="false" onclick="loadAnticipation('pasear', event)" aria-label="Pasear. Vamos a ver qué pasa cuando salimos a pasear.">🚶 Pasear</button>
             <button type="button" class="cat-btn" id="tab-playa" aria-pressed="false" onclick="loadAnticipation('playa', event)" aria-label="Playa. Vamos a ver qué pasa cuando vamos a la playa.">🏖️ Playa</button>
             <button type="button" class="cat-btn" id="tab-pelo" aria-pressed="false" onclick="loadAnticipation('pelo', event)" aria-label="Pelo. Vamos a ver qué pasa cuando cortamos el pelo.">✂️ Pelo</button>
             <button type="button" class="cat-btn" id="tab-dormir" aria-pressed="false" onclick="loadAnticipation('dormir', event)" aria-label="Dormir. Vamos a ver qué pasa cuando nos vamos a dormir.">🌙 Dormir</button>
@@ -1474,13 +1476,13 @@
     <section id="parkView" class="view-section" tabindex="-1" aria-labelledby="parkHeading">
         <div class="view-header">
             <div>
-                <h2 id="parkHeading">¿Qué hacemos en el parque?</h2>
+                <h2 id="parkHeading">En el parque</h2>
                 <p class="section-subtitle">Toca cada actividad para escucharla y disfrutar.</p>
             </div>
         </div>
         <div class="items-grid" role="group" aria-label="Actividades del parque">
             <button type="button" class="item-card" aria-pressed="false" aria-label="Columpio. Nos balanceamos suavemente hacia adelante y atrás." onclick="selectParkActivity(this, 'Columpio. Nos balanceamos suavemente hacia adelante y atrás.')">
-                <span class="item-icon" aria-hidden="true"> swing </span>
+                <span class="item-icon" aria-hidden="true">🎠</span>
                 <span>Columpio</span>
             </button>
             <button type="button" class="item-card" aria-pressed="false" aria-label="Tobogán. Subimos por la escalera y nos deslizamos con cuidado." onclick="selectParkActivity(this, 'Tobogán. Subimos por la escalera y nos deslizamos con cuidado.')">
@@ -1512,7 +1514,6 @@
                 <span>Ver pajaritos</span>
             </button>
         </div>
-        <div id="parkBanner" class="feedback-banner green-active" role="status" aria-live="polite"></div>
         <div class="section-footer-up">
             <button type="button" class="back-btn back-btn--up" onclick="returnToCommTop(this)" aria-label="Subir. Vamos arriba en esta pantalla sin salir de aquí.">
                 <span aria-hidden="true">⬆</span> Subir
@@ -1529,7 +1530,7 @@
         </div>
         <div class="category-selector" role="group" aria-label="Elegir categoría de aprendizaje">
             <button type="button" class="cat-btn active-cat" aria-pressed="true" onclick="switchLearnTab('abecedario', event)" aria-label="Abecedario. Vamos a aprender las letras del abecedario.">🔤 Abecedario</button>
-            <button type="button" class="cat-btn" aria-pressed="false" onclick="switchLearnTab('dibujar', event)" aria-label="Dibujar letras. Vamos a aprender a escribir las letras.">✍️ Dibujar letras</button>
+            <button type="button" class="cat-btn" aria-pressed="false" onclick="switchLearnTab('dibujar', event)" aria-label="Letras. Vamos a aprender a escribir las letras.">✍️ Letras</button>
             <button type="button" class="cat-btn" aria-pressed="false" onclick="switchLearnTab('colores', event)" aria-label="Colores. Vamos a aprender los colores.">🎨 Colores</button>
             <button type="button" class="cat-btn" aria-pressed="false" onclick="switchLearnTab('transporte', event)" aria-label="Transportes. Vamos a conocer los medios de transporte.">🚗 Transportes</button>
             <button type="button" class="cat-btn" aria-pressed="false" onclick="switchLearnTab('dinosaurios', event)" aria-label="Dinosaurios. Vamos a conocer los dinosaurios.">🦕 Dinosaurios</button>
@@ -2155,7 +2156,7 @@
             scrollToElementAccessible(document.getElementById('commView'));
         }
 
-        /* Datos y lógica de Aprender (Abecedario, Dibujar letras, Colores, Transportes, Dinosaurios, Números) */
+        /* Datos y lógica de Aprender (Abecedario, Letras, Colores, Transportes, Dinosaurios, Números) */
         const colorDatabase = [
             { name: 'Rojo', hex: '#EF4444', desc: 'Como las manzanas y las fresas.' },
             { name: 'Azul', hex: '#3B82F6', desc: 'Como el cielo despejado.' },
@@ -2352,11 +2353,6 @@
                     buttonEl.setAttribute('aria-pressed', 'true');
                 }
             }
-            const banner = document.getElementById('parkBanner');
-            if (banner) {
-                banner.style.display = 'block';
-                banner.textContent = message;
-            }
             speak(message, { token: activeToken });
         }
 
@@ -2496,7 +2492,7 @@
             }
         }
 
-        /* Historias de anticipación (incluye Tienda 'super' y lectura dedicada) */
+        /* Historias de anticipación (7 historias completas sin numeración de pasos; Supermercado unificado; Salimos a pasear sin oración final) */
         const anticipationData = {
             medico: {
                 title: 'Voy al médico',
@@ -2762,7 +2758,7 @@
             }
         }
 
-        /* Cuentos y aventuras (textos literales completos sin etiquetas Escena 1..4) */
+        /* Cuentos y aventuras (5 cuentos completos sin prefijos de escena; Parque con 4 escenas y cierre original) */
         const stories = {
             aeropuerto: [
                 { icon: '✈️', title: '¡Despegue desde Uruguay!', text: 'Abróchense los cinturones porque empieza el viaje. Desde Uruguay, la Mani despega hacia las nubes para cruzar todo el océano Atlántico. Cada hora de vuelo la acerca un poco más a Gran Canaria y a un reencuentro que lleva mucho tiempo esperando.' },
@@ -2774,7 +2770,7 @@
                 { icon: '☀️🏝️', title: '¡Tarde de sol y pura energía!', text: 'Bajo el cielo luminoso de Gran Canaria, arranca un paseo lleno de movimiento y alegría. Néstor y la Mani salen a disfrutar del aire libre con pilas cargadas y mil ganas de pasarlo en grande.' },
                 { icon: '🎠👩🏻‍🦯', title: '¡Paso firme hacia la aventura!', text: 'Con su bastón listo para guiar el camino, la Mani camina junto a Néstor hacia el sector de juegos. Van avanzando entre charlas y risas, listos para que empiece la diversión.' },
                 { icon: '🎠🌳', title: '¡Columpios, brisa y carcajadas!', text: 'Se suben a los columpios y se balancean sintiendo la brisa fresca pasar. Entre vaivenes, juegos y bromas, la tarde se vuelve pura chispa y diversión sin pausas.' },
-                { icon: '💛🏡', title: '¡Vuelta a casa con sonrisa gigante!', text: 'Al terminar la jornada de juegos, regresan a casa felices y contentos, guardando cada instante de esta aventura y sintiendo lo especial que es estar siempre juntos.' }
+                { icon: '🌅💛', title: '¡Un cierre lleno de alegría!', text: 'Cuando empieza a bajar el sol, regresan tranquilos y contentos, guardando cada risa y cada juego compartido. ¡Qué tarde tan linda para compartir!' }
             ],
             recuerdos: [
                 { icon: '🎞️❤️', title: '¡A buscar recuerdos en la pantalla!', text: 'Néstor y la Mani preparan la pantalla y se lanzan a revisar sus carpetas de fotos y videos. ¡Qué emoción ver aparecer tantos paseos y viajes llenos de color y movimiento!' },
