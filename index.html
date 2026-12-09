@@ -422,6 +422,7 @@
             justify-content: center;
         }
 
+        /* Pestañas (.cat-btn) unificadas con contraste WCAG 2.2 nivel AAA y estado activo azul */
         .category-selector {
             display: flex;
             flex-wrap: wrap;
@@ -431,21 +432,42 @@
 
         .cat-btn {
             min-height: 64px;
-            background: var(--bg-color);
-            border: 3px solid #FFFFFF;
-            padding: 10px 22px;
-            border-radius: 14px;
+            background-color: #0F172A;
+            border: 3px solid #E2E8F0;
+            padding: 12px 22px;
+            border-radius: 16px;
             font-size: 1.2rem;
             font-weight: 700;
             cursor: pointer;
             color: #FFFFFF;
             flex: 1 1 auto;
             text-align: center;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
         }
 
-        .cat-btn.active-cat {
-            background: var(--vivid-blue-bg);
-            border-color: var(--vivid-blue);
+        .cat-btn:hover {
+            background-color: #1E293B;
+            border-color: #FFFFFF;
+            color: #FFFFFF;
+        }
+
+        .cat-btn.active-cat,
+        .cat-btn[aria-pressed="true"] {
+            background-color: #1D4ED8;
+            border: 3px solid #93C5FD;
+            color: #FFFFFF;
+            box-shadow: 0 0 0 2px #0F172A;
+        }
+
+        .cat-btn.active-cat:hover,
+        .cat-btn[aria-pressed="true"]:hover {
+            background-color: #1E40AF;
+            border-color: #FDE047;
+            color: #FFFFFF;
         }
 
         .numbers-grid-100 {
@@ -858,47 +880,219 @@
         .draw-btn.erase { background: #DC2626; }
         .draw-btn.next { background: #15803D; }
 
-        /* Controles de audiolibro */
+        /* Historias de anticipación: controles separados y escenas en cuadrícula */
+        .anticipation-layout {
+            display: block;
+            width: 100%;
+        }
+
+        #anticipateView .audiobook-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 8px auto 22px;
+            width: 100%;
+        }
+
+        #anticipateView .action-btn {
+            min-height: 56px;
+            min-width: 180px;
+            padding: 12px 24px;
+            border-radius: 16px;
+            border: 3px solid #E2E8F0;
+            background: #0F172A;
+            color: #FFFFFF;
+            font-size: 1.15rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        #anticipateView .action-btn:hover {
+            background: #1E293B;
+            border-color: #93C5FD;
+        }
+
+        #anticipateView .anticipation-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+            width: 100%;
+        }
+
+        #anticipateView .anticipation-card {
+            min-width: 0;
+            min-height: 220px;
+            padding: 18px 16px;
+            border: 2px solid rgba(255,255,255,.45);
+            border-radius: 18px;
+            background: var(--bg-color);
+            color: #FFFFFF;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        #anticipateView .anticipation-card.selected-scene {
+            border-color: #93C5FD;
+            background: #1E3A8A;
+        }
+
+        #anticipateView .anticipation-card .scene-title {
+            color: #FFFFFF;
+            font-size: 1.05rem;
+            line-height: 1.35;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        #anticipateView .anticipation-card .scene-icon {
+            font-size: 2.8rem;
+            line-height: 1.2;
+            margin-bottom: 10px;
+        }
+
+        #anticipateView .anticipation-card p {
+            color: #FFFFFF;
+            font-size: 1rem;
+            line-height: 1.45;
+            text-align: center;
+        }
+
+        @media (max-width: 760px) {
+            #anticipateView .anticipation-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 480px) {
+            #anticipateView .anticipation-grid {
+                grid-template-columns: 1fr;
+            }
+            #anticipateView .anticipation-card {
+                min-height: 180px;
+            }
+        }
+
+        /* Aventuras: controles y cuadrícula de escenas en una misma pantalla */
         #storyView .audiobook-controls {
             display: flex;
             flex-wrap: wrap;
             gap: 14px;
             justify-content: center;
             align-items: center;
-            margin: 20px auto;
+            margin: 12px auto 24px;
             max-width: 760px;
         }
 
         #storyView .action-btn {
-            min-height: 64px;
+            min-height: 60px;
             padding: 12px 24px;
             border-radius: 16px;
-            border: 3px solid #FFFFFF;
+            border: 3px solid #E2E8F0;
             font-size: 1.2rem;
             font-weight: 700;
             cursor: pointer;
             color: #FFFFFF;
-            background-color: #1E293B;
+            background-color: #0F172A;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 10px;
-            flex: 1 1 150px;
-            min-width: 140px;
+            min-width: 180px;
             transition: transform 0.1s ease, background-color 0.2s ease, border-color 0.2s ease;
         }
 
         #storyView .action-btn:hover {
-            border-color: #FACC15;
+            background-color: #1E293B;
+            border-color: #93C5FD;
         }
 
         #storyView .action-btn:focus-visible {
-            outline: 3px solid #FACC15;
+            outline: 4px solid #FDE047;
             outline-offset: 3px;
         }
 
         #storyView .action-btn:active {
             transform: scale(0.95);
+        }
+
+        #storyView .adventures-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+            width: 100%;
+        }
+
+        #storyView .adventure-scene-card {
+            min-height: 270px;
+            background: #0F172A;
+            border: 3px solid #CBD5E1;
+            border-radius: 22px;
+            padding: 24px 22px;
+            text-align: left;
+            cursor: pointer;
+            color: #FFFFFF;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: flex-start;
+            gap: 12px;
+            width: 100%;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+            transition: border-color 0.15s ease, background-color 0.15s ease;
+        }
+
+        #storyView .adventure-scene-card:hover {
+            border-color: #93C5FD;
+            background: #132238;
+        }
+
+        #storyView .adventure-scene-card.active-scene {
+            border-color: #93C5FD;
+            background: #172554;
+        }
+
+        #storyView .adventure-scene-title {
+            background: #1E3A8A;
+            color: #FFFFFF;
+            padding: 8px 16px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1.15rem;
+            line-height: 1.35;
+            border: 2px solid #93C5FD;
+            align-self: center;
+            text-align: center;
+        }
+
+        #storyView .adventure-scene-icon {
+            font-size: 3.6rem;
+            line-height: 1.2;
+            margin: 4px 0;
+            align-self: center;
+            text-align: center;
+        }
+
+        #storyView .adventure-scene-text {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #FFFFFF;
+            line-height: 1.55;
+            text-align: left;
+            width: 100%;
+        }
+
+        @media (max-width: 720px) {
+            #storyView .adventures-grid {
+                grid-template-columns: 1fr;
+            }
         }
 
         .sr-only {
@@ -932,6 +1126,7 @@
             .cat-btn,
             .find-card,
             #storyView .action-btn,
+            #storyView .adventure-scene-card,
             .draw-btn {
                 transition: none !important;
                 transform: none !important;
@@ -999,7 +1194,6 @@
             .message-builder { padding: 4px 0; }
             .builder-group { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
-
     </style>
 </head>
 <body>
@@ -1427,7 +1621,7 @@
         <div class="view-header">
             <div>
                 <h2 id="anticipateHeading">Historias de anticipación</h2>
-                <p class="section-subtitle">Elige una situación y toca cada tarjeta para anticipar paso a paso.</p>
+                <p class="section-subtitle">Elige una situación. Puedes escuchar la historia completa o tocar cada escena.</p>
             </div>
         </div>
         <div class="category-selector" role="group" aria-label="Elegir situación">
@@ -1439,7 +1633,7 @@
             <button type="button" class="cat-btn" id="tab-pelo" aria-pressed="false" onclick="loadAnticipation('pelo', event)" aria-label="Pelo. Vamos a ver qué pasa cuando cortamos el pelo.">✂️ Pelo</button>
             <button type="button" class="cat-btn" id="tab-dormir" aria-pressed="false" onclick="loadAnticipation('dormir', event)" aria-label="Dormir. Vamos a ver qué pasa cuando nos vamos a dormir.">🌙 Dormir</button>
         </div>
-        <div id="anticipateContent" class="items-grid"></div>
+        <div id="anticipateContent" class="anticipation-layout"></div>
         <div class="section-footer-up">
             <button type="button" class="back-btn back-btn--up" onclick="returnToCommTop(this)" aria-label="Subir. Vamos arriba en esta pantalla sin salir de aquí.">
                 <span aria-hidden="true">⬆</span> Subir
@@ -1450,8 +1644,8 @@
     <section id="storyView" class="view-section" tabindex="-1" aria-labelledby="storyHeading">
         <div class="view-header">
             <div>
-            <h2 id="storyHeading">Las aventuras de Néstor y la Mani</h2>
-            <p class="section-subtitle">Cuentos para compartir para escuchar y leer juntos.</p>
+                <h2 id="storyHeading">Las aventuras de Néstor y la Mani</h2>
+                <p class="section-subtitle">Cuentos para compartir para escuchar y leer juntos.</p>
             </div>
         </div>
 
@@ -1963,18 +2157,18 @@
             }
         }
 
-        function buildWrongChoiceMessage(name, gender = '', extraTail = 'Inténtalo otra vez.') {
+        function buildWrongChoiceMessage(name, gender = '', extraTail = 'No es correcto. Inténtalo otra vez.') {
             const cleanName = (name || 'opción').trim();
             const g = (gender || '').toLowerCase().trim();
             const tail = (extraTail || '').trim();
 
             if (g === 'la' || g === 'f' || g === 'femenino') {
-                return `Esa es la ${cleanName}. ${tail}`.trim();
+                return `No es correcto, esa es la ${cleanName}. ${tail}`.trim();
             }
             if (g === 'el' || g === 'm' || g === 'masculino') {
-                return `Ese es el ${cleanName}. ${tail}`.trim();
+                return `No es correcto, ese es el ${cleanName}. ${tail}`.trim();
             }
-            return `Esa opción es ${cleanName}. ${tail}`.trim();
+            return `No es correcto, esa opción es ${cleanName}. ${tail}`.trim();
         }
 
         function loadSavedRoutines() {
@@ -2061,8 +2255,10 @@
                 if (viewId === 'anticipateView') loadAnticipation('medico', null, activeToken);
                 else if (viewId === 'storyView') loadStory('aeropuerto', null, activeToken);
                 else if (viewId === 'gameView') {
-                    document.querySelectorAll('#gameView .cat-btn').forEach(t => t.classList.remove('active-cat'));
-                    document.getElementById('gtab-colors').classList.add('active-cat');
+                    document.querySelectorAll('#gameView .cat-btn').forEach((t, idx) => {
+                        t.classList.toggle('active-cat', idx === 0);
+                        t.setAttribute('aria-pressed', String(idx === 0));
+                    });
                     document.querySelectorAll('.game-panel').forEach(p => p.classList.remove('active-game'));
                     document.getElementById('panel-colors').classList.add('active-game');
                     initVividColorsGame(false, activeToken);
@@ -2080,7 +2276,13 @@
                     });
                     renderLearnTab('abecedario');
                 }
-                else if (viewId === 'foodView') renderFood('fruta');
+                else if (viewId === 'foodView') {
+                    document.querySelectorAll('#foodView .cat-btn').forEach((tab, index) => {
+                        tab.classList.toggle('active-cat', index === 0);
+                        tab.setAttribute('aria-pressed', String(index === 0));
+                    });
+                    renderFood('fruta');
+                }
             }
 
             window.scrollTo(0, 0);
@@ -2138,7 +2340,6 @@
             card.classList.add('selected-part');
             card.setAttribute('aria-pressed', 'true');
 
-            // La voz se activa cuando están elegidas una expresión inicial y una palabra.
             if (selectedBuilderPrompt && selectedBuilderWord) {
                 const start = selectedBuilderPrompt.querySelector('span:last-child')?.textContent.trim() || '';
                 const ending = selectedBuilderWord.querySelector('span:last-child')?.textContent.trim() || word;
@@ -2852,48 +3053,136 @@
 
         const anticipations = {
             medico: [
-                { icon: '🚗', title: 'El viaje a la clínica', text: 'Hoy nos dirigimos al consultorio médico. El doctor nos espera para revisar que nuestro cuerpo funcione de maravilla y estemos llenos de salud y energía.' },
-                { icon: '🪑', title: 'Espera tranquila', text: 'Al llegar a la sala de espera nos sentamos junto a un adulto con total tranquilidad. Podemos mirar un libro ilustrado o un juguete favorito mientras nombran nuestro turno.' },
-                { icon: '🩺', title: 'La revisión médica', text: 'El doctor es muy amable. Usa un estetoscopio frío un segundito en nuestro pecho para escuchar los latidos del corazón y revisa nuestra garganta de forma rápida y sin dolor.' },
-                { icon: '⭐', title: '¡Misión cumplida!', text: '¡Excelente trabajo! La visita médica terminó perfectamente. Nos despedimos con una gran sonrisa y regresamos a casa sabiendo que cuidamos de nuestro cuerpo.' }
+                { icon: '🏠', title: 'Antes de salir', text: 'Hoy vamos a ir al médico. Un adulto me acompaña. Podemos preparar lo que vamos a llevar y salir de casa.' },
+                { icon: '🚗', title: 'Llegamos al consultorio', text: 'Entramos al consultorio. Puede haber otras personas. A veces hay que esperar un ratito. Puedo sentarme cerca del adulto que me acompaña.' },
+                { icon: '🪑', title: 'Mientras esperamos', text: 'Mientras esperamos puedo mirar un cuento, jugar con algo que traje o simplemente descansar. Cuando llegue mi turno, el adulto me avisa.' },
+                { icon: '🩺', title: 'Durante la consulta', text: 'El médico puede hablar conmigo, escuchar mi corazón, mirar mis oídos o mi garganta. Puede usar instrumentos que todavía no conozco. El adulto puede explicarme qué va a hacer.' },
+                { icon: '💚', title: 'Puedo decir lo que necesito', text: 'Si algo me molesta, me asusta o necesito parar, puedo decirlo, señalarlo o pedir ayuda. Podemos hacer una pausa y el adulto me acompaña.' },
+                { icon: '🏡', title: 'La visita termina', text: 'Cuando termina la consulta, nos despedimos. Después salimos del consultorio y volvemos a casa o vamos al siguiente lugar.' }
             ],
             super: [
-                { icon: '🛒', title: 'Llegada al supermercado', text: 'Llegamos al supermercado acompañados de un adulto. Aunque hay movimiento y luces encendidas, nos mantenemos cerquita de la mano y caminamos con absoluta calma.' },
-                { icon: '🛍️', title: 'Eligiendo los productos', text: 'Recorremos los pasillos buscando los alimentos sanos y ricos que tenemos anotados en la lista de compras, ayudando a colocarlos dentro del carrito con alegría.' },
-                { icon: '💳', title: 'Pago en la caja', text: 'Llegamos a la caja registradora. Esperamos nuestro turno con paciencia mientras la cajera pasa cada artículo por el lector que emite un sonido bip.' },
-                { icon: '🏡', title: 'Regreso al hogar', text: 'Subimos las bolsas al coche y volvemos a casa. Guardamos cada cosa en su lugar con orden y satisfacción. ¡Las compras salieron perfectas!' }
+                { icon: '📝', title: 'Preparamos la salida', text: 'Vamos a ir al supermercado con un adulto. Podemos llevar una lista o pensar qué cosas necesitamos comprar.' },
+                { icon: '🛒', title: 'Entramos al supermercado', text: 'Al entrar podemos ver luces, personas, carros y escuchar diferentes sonidos. Nos quedamos cerca del adulto que nos acompaña.' },
+                { icon: '🥫', title: 'Buscamos lo que necesitamos', text: 'Recorremos algunos pasillos y buscamos los productos. Podemos poner algunas cosas en el carrito o mirar mientras el adulto compra.' },
+                { icon: '🔊', title: 'Llegamos a la caja', text: 'En la caja puede haber una fila. Esperamos nuestro turno. Podemos escuchar pitidos cuando pasan los productos y ver cómo los guardan en las bolsas.' },
+                { icon: '💚', title: 'Si necesito una pausa', text: 'Si hay mucho ruido, luces o personas, puedo avisar o pedir ayuda. El adulto puede acompañarme a un lugar más tranquilo si es posible.' },
+                { icon: '🏡', title: 'Terminamos las compras', text: 'Cuando pagamos, salimos del supermercado con el adulto. Volvemos a casa o seguimos con otra actividad.' }
             ],
             coche: [
-                { icon: '🚗', title: 'Subiendo al vehículo', text: 'Salimos de casa, abrimos la puerta del auto con cuidado y nos acomodamos cómodamente en nuestro asiento especial y seguro.' },
-                { icon: '💺', title: 'El cinturón de seguridad', text: 'Por nuestra protección y cuidado, pasamos la correa y abrochamos firmemente el cinturón de seguridad antes de que el motor comience a marchar.' },
-                { icon: '🏙️', title: 'Disfrutando el recorrido', text: 'El coche avanza suavemente por la calle. Miramos atentos por la ventanilla los edificios, los árboles verdes y los automóviles que pasan.' },
-                { icon: '🏁', title: 'Llegando a destino', text: 'El viaje en coche ha finalizado con total seguridad. Nos desabrochamos el cinturón con calma y bajamos con una sonrisa a nuestro destino.' }
+                { icon: '🎒', title: 'Nos preparamos', text: 'Vamos a viajar en coche. Antes de salir, preparo lo que quiero llevar y voy hasta el vehículo con un adulto.' },
+                { icon: '🚗', title: 'Subimos al coche', text: 'Abro la puerta con ayuda si la necesito y me siento en mi lugar. El adulto comprueba que esté bien sentado.' },
+                { icon: '💺', title: 'Nos abrochamos', text: 'Antes de comenzar, el adulto coloca y ajusta mi cinturón de seguridad. El coche no empieza el viaje hasta que todos estamos preparados.' },
+                { icon: '🪟', title: 'Durante el viaje', text: 'El coche se mueve y puedo ver casas, árboles y otros vehículos por la ventana. También puedo escuchar el motor, la música o los sonidos de la calle.' },
+                { icon: '💚', title: 'Si algo me incomoda', text: 'Si necesito algo, puedo avisar al adulto. El conductor buscará un lugar seguro para detenerse si hace falta. No abrimos la puerta ni nos soltamos del cinturón mientras el coche está en marcha.' },
+                { icon: '🏁', title: 'Llegamos', text: 'Cuando el coche se detiene en el destino, el adulto me avisa. Esperamos y bajamos cuando sea seguro. El viaje terminó.' }
             ],
             pasear: [
-                { icon: '👟', title: 'Preparándonos para salir', text: 'Elegimos ropa cómoda, nos calzamos las zapatillas adecuadas y miramos el estado del clima por la ventana antes de abrir la puerta de casa.' },
-                { icon: '🌳', title: 'Caminando al aire libre', text: 'Caminamos por la acera observando los árboles, escuchando el canto de los pájaros y respirando aire fresco de la mano de un adulto.' },
-                { icon: '🛝', title: 'Disfrutando la plaza', text: 'Llegamos a la zona verde. Podemos correr con cuidado, explorar los juegos del parque o sentarnos un momento en un banco a descansar.' },
-                { icon: '🏡', title: 'Retorno reconfortante', text: 'Con la energía recargada y una hermosa sensación de paz, volvemos a casa para descansar un rato y tomar un vaso de agua fresca.' }
+                { icon: '👟', title: 'Nos preparamos para salir', text: 'Vamos a salir a pasear. Podemos elegir ropa cómoda y calzado. Un adulto nos acompaña durante el paseo.' },
+                { icon: '🚶', title: 'Salimos y caminamos', text: 'Caminamos por la vereda junto al adulto. Podemos ver personas, vehículos, árboles y escuchar sonidos de la calle.' },
+                { icon: '🌳', title: 'Llegamos al lugar', text: 'Podemos llegar a una plaza, una rambla o un lugar que elegimos. Allí podemos mirar, caminar, jugar o sentarnos un rato.' },
+                { icon: '🛝', title: 'Elegimos qué hacer', text: 'Podemos probar un juego, observar lo que pasa o descansar. No tenemos que hacer todas las actividades. Podemos elegir entre las opciones disponibles.' },
+                { icon: '💚', title: 'Podemos descansar', text: 'Si me canso, necesito agua o quiero parar, puedo avisar al adulto. Buscamos un lugar adecuado para descansar.' },
+                { icon: '🏡', title: 'Volvemos', text: 'Cuando llega el momento de terminar el paseo, el adulto me avisa. Volvemos a casa o al lugar que sigue en nuestro día.' }
             ],
             playa: [
-                { icon: '🎒', title: 'Preparando la mochila', text: 'Guardamos en el bolso la toalla suave, el traje de baño y el protector solar indispensable para cuidar nuestra piel bajo el sol.' },
-                { icon: '🌊', title: 'Llegando a la orilla', text: 'Llegamos a la playa donde el aire huele a mar y se escucha el sonido constante, rítmico y relajante de las olas al romper.' },
-                { icon: '🏖️', title: 'Jugando en la arena', text: 'Sentimos la arena tibia bajo nuestros pies. Usamos el balde y la pala para construir castillos, caminos y torres muy divertidas.' },
-                { icon: '👣', title: 'Refrescando los pies', text: 'Caminamos hasta la orilla acompañados de un adulto para dejar que el agua del mar nos moje los pies con suavidad.' }
+                { icon: '🎒', title: 'Preparamos las cosas', text: 'Vamos a ir a la playa. Preparamos una mochila con toalla, agua, protector solar y ropa para cambiarnos. Un adulto nos ayuda.' },
+                { icon: '🏖️', title: 'Llegamos a la playa', text: 'En la playa podemos ver arena, agua, sombrillas y personas. Podemos escuchar el viento, las voces y las olas.' },
+                { icon: '🧴', title: 'Nos cuidamos del sol', text: 'Un adulto nos ayuda a poner protector solar y a buscar sombra cuando la necesitamos. Podemos tomar agua y descansar.' },
+                { icon: '🪣', title: 'Jugamos en la arena', text: 'Podemos usar un balde y una pala, hacer dibujos o construir con arena. Si no quiero tocar la arena, puedo jugar de otra manera.' },
+                { icon: '🌊', title: 'Cerca del agua', text: 'El agua puede estar fría y las olas pueden moverse y hacer ruido. Solo nos acercamos al agua con un adulto y siguiendo sus indicaciones. No tenemos que entrar si no queremos.' },
+                { icon: '👕', title: 'Terminamos la visita', text: 'Cuando llega el momento de irnos, nos limpiamos la arena, nos cambiamos si hace falta y guardamos las cosas. Después volvemos con el adulto.' }
             ],
             pelo: [
-                { icon: '✂️', title: 'Anticipando el corte', text: 'Cuando el pelo crece mucho da calor y molesta en los ojos. Cortarlo ayuda a estar más frescos. Podemos llevar auriculares o un juguete para sentirnos seguros.' },
-                { icon: '💺', title: 'Silla y capa protectora', text: 'Nos sentamos cómodos en la silla y nos ponen una capa suave alrededor del cuello para que los pelitos sueltos no piquen.' },
-                { icon: '🔌', title: 'Uso de la máquina', text: 'La máquina hace un ruido suave y corta un poquito. Si necesitás parar, podés avisar.' },
-                { icon: '🪮', title: '¡Quedamos re bien!', text: 'Nos pasan una brocha suave. Ya estamos más frescos y listos para volver contentos a casa.' }
+                { icon: '🏠', title: 'Vamos a la peluquería', text: 'Hoy vamos a cortarnos el pelo. Un adulto nos acompaña. Podemos llevar un juguete, auriculares u otro objeto que nos ayude a sentirnos cómodos.' },
+                { icon: '🚪', title: 'Entramos y esperamos', text: 'Al entrar podemos ver espejos, sillas, personas y herramientas. Puede haber secadores o máquinas que hacen ruido. Esperamos nuestro turno.' },
+                { icon: '💺', title: 'Nos sentamos', text: 'Cuando llega nuestro turno, nos sentamos en la silla. La persona que corta el pelo puede poner una capa sobre nuestros hombros. Podemos preguntar o pedir que nos expliquen.' },
+                { icon: '✂️', title: 'Empieza el corte', text: 'Pueden usar tijeras, peine o máquina. Podemos sentir que nos tocan la cabeza y que caen pelitos. La máquina puede hacer ruido y vibrar.' },
+                { icon: '💚', title: 'Puedo pedir una pausa', text: 'Si algo me molesta, puedo avisar, señalar o pedir una pausa. El adulto puede ayudarme a explicar lo que necesito.' },
+                { icon: '🪮', title: 'Terminamos', text: 'Cuando el corte termina, nos sacan la capa y limpian los pelitos. Nos despedimos y salimos de la peluquería.' }
             ],
             dormir: [
-                { icon: '👕', title: 'Cambiándonos al pijama', text: 'Cuando llega la noche el cuerpo y la mente necesitan descansar. Nos sacamos la ropa del día y nos ponemos un pijama suave y cómodo.' },
-                { icon: '🪥', title: 'Cepillado de dientes', text: 'Vamos al baño y cepillamos nuestros dientes con pasta limpiadora para dejarlos relucientes y blancos antes de ir a la cama.' },
-                { icon: '📖', title: 'Momento de cuento y calma', text: 'En la habitación bajamos la intensidad de las luces y leemos un cuento corto o escuchamos música muy suave para relajarnos por completo.' },
-                { icon: '🛌', title: 'Dormir toda la noche', text: 'Nos acostamos en nuestra cama calentita y segura, cerramos los ojos y dormimos plácidamente hasta el nuevo día.' }
+                { icon: '🌙', title: 'Se acerca la hora de dormir', text: 'Cuando llega la noche, empieza nuestra rutina para descansar. Podemos guardar los juguetes y prepararnos para ir a la cama.' },
+                { icon: '👕', title: 'Nos ponemos el pijama', text: 'Vamos al dormitorio o al baño y nos ponemos el pijama. Podemos elegir uno que nos resulte cómodo.' },
+                { icon: '🪥', title: 'Nos lavamos los dientes', text: 'Vamos al baño. Ponemos pasta en el cepillo con ayuda si la necesitamos y nos cepillamos los dientes.' },
+                { icon: '📖', title: 'Un momento tranquilo', text: 'Podemos mirar un cuento, escuchar una canción suave o conversar un ratito. Cada familia puede tener una rutina diferente.' },
+                { icon: '🛏️', title: 'Nos acomodamos en la cama', text: 'Vamos a nuestra cama, buscamos una posición cómoda y podemos tener cerca nuestro objeto favorito si lo usamos para descansar.' },
+                { icon: '💚', title: 'Si necesito algo', text: 'Si tengo sed, miedo, necesito ir al baño o quiero llamar a un adulto, puedo avisar. El adulto me ayudará.' }
             ]
         };
+
+        let currentAnticipationKey = 'medico';
+        let anticipationPlaying = false;
+        let anticipationPaused = false;
+        let anticipationIndex = 0;
+        let anticipationToken = 0;
+
+        function stopAnticipationAudio() {
+            anticipationPlaying = false;
+            anticipationPaused = false;
+            anticipationToken++;
+            stopAllSpeechAndTimers(false);
+            syncAnticipationAudioButton();
+        }
+
+        function syncAnticipationAudioButton() {
+            const btn = document.getElementById('anticipationAudioToggle');
+            if (!btn) return;
+            if (anticipationPlaying && !anticipationPaused) {
+                btn.innerHTML = '<span aria-hidden="true">⏸</span> Pausar';
+                btn.setAttribute('aria-label', 'Pausar la historia de anticipación');
+            } else {
+                btn.innerHTML = '<span aria-hidden="true">▶</span> Escuchar';
+                btn.setAttribute('aria-label', 'Escuchar la historia completa');
+            }
+        }
+
+        function playAnticipationFrom(index) {
+            const scenes = anticipations[currentAnticipationKey] || [];
+            if (!scenes.length) return;
+            anticipationPlaying = true;
+            anticipationPaused = false;
+            anticipationIndex = Math.max(0, Math.min(index, scenes.length - 1));
+            const token = ++anticipationToken;
+            const activeSession = sessionToken;
+            syncAnticipationAudioButton();
+            const readNext = () => {
+                if (!anticipationPlaying || anticipationPaused || token !== anticipationToken || activeSession !== sessionToken) return;
+                if (anticipationIndex >= scenes.length) {
+                    anticipationPlaying = false;
+                    anticipationPaused = false;
+                    document.querySelectorAll('#anticipateView .anticipation-card').forEach(c => c.classList.remove('selected-scene'));
+                    syncAnticipationAudioButton();
+                    return;
+                }
+                const idx = anticipationIndex;
+                const scene = scenes[idx];
+                const cards = document.querySelectorAll('#anticipateView .anticipation-card');
+                cards.forEach((card, i) => card.classList.toggle('selected-scene', i === idx));
+                speak(scene.title + '. ' + scene.text, { token: activeSession, onEnd: () => {
+                    if (!anticipationPlaying || anticipationPaused || token !== anticipationToken) return;
+                    anticipationIndex = idx + 1;
+                    setTimeout(readNext, 450);
+                }});
+            };
+            readNext();
+        }
+
+        function toggleAnticipationAudio() {
+            if (!anticipationPlaying) {
+                playAnticipationFrom(0);
+                return;
+            }
+            if (!anticipationPaused) {
+                anticipationPaused = true;
+                anticipationPlaying = true;
+                anticipationToken++;
+                stopAllSpeechAndTimers(false);
+            } else {
+                playAnticipationFrom(anticipationIndex);
+                return;
+            }
+            syncAnticipationAudioButton();
+        }
 
         let currentStoryKey = 'aeropuerto';
         let currentStoryIndex = 0;
@@ -2942,9 +3231,9 @@
         }
 
         function highlightStoryCard(idx) {
-            const cards = document.querySelectorAll('#storyView .item-card');
+            const cards = document.querySelectorAll('#storyView .adventure-scene-card');
             cards.forEach((card, i) => {
-                card.style.borderColor = (i === idx) ? 'var(--vivid-purple)' : '#FFFFFF';
+                card.classList.toggle('active-scene', i === idx);
             });
         }
 
@@ -3191,13 +3480,12 @@
             storyBlock.appendChild(controls);
 
             const grid = document.createElement('div');
-            grid.className = 'items-grid';
+            grid.className = 'adventures-grid';
 
             scenes.forEach((scene, idx) => {
                 const card = document.createElement('button');
                 card.type = 'button';
-                card.className = 'item-card';
-                card.style.cssText = `min-height: 270px; justify-content: flex-start; align-items: flex-start; padding: 24px 20px; border: 3px solid ${idx === 0 ? 'var(--vivid-purple)' : '#FFFFFF'};`;
+                card.className = 'adventure-scene-card';
                 card.setAttribute('aria-label', `${scene.title}. ${scene.text}`);
                 card.onclick = () => {
                     stopStoryAudio();
@@ -3208,9 +3496,9 @@
                     }
                 };
                 card.innerHTML = `
-                    <span style="background: var(--vivid-purple-bg); color: #FFFFFF; padding: 6px 14px; border-radius: 12px; font-weight: 700; font-size: 1.1rem; border: 2px solid var(--vivid-purple); margin-bottom: 12px; align-self: center;">${scene.title}</span>
-                    <div class="item-icon" aria-hidden="true" style="font-size: 3.8rem; margin: 8px 0 12px 0; align-self: center;">${scene.icon}</div>
-                    <p style="font-size: 1.15rem; font-weight: 700; color: #FFFFFF; line-height: 1.5; text-align: left; width: 100%;">${scene.text}</p>
+                    <span class="adventure-scene-title">${scene.title}</span>
+                    <div class="adventure-scene-icon" aria-hidden="true">${scene.icon}</div>
+                    <p class="adventure-scene-text">${scene.text}</p>
                 `;
                 grid.appendChild(card);
             });
@@ -3235,10 +3523,10 @@
         }
 
         function loadAnticipation(anticipateKey, event, externalToken = null) {
-            if (event && event.currentTarget) {
-                stopAllSpeechAndTimers(true);
-            }
+            stopAnticipationAudio();
+            if (event && event.currentTarget) stopAllSpeechAndTimers(true);
             const activeToken = externalToken !== null ? externalToken : sessionToken;
+            currentAnticipationKey = anticipations[anticipateKey] ? anticipateKey : 'medico';
 
             if (event && event.currentTarget) {
                 document.querySelectorAll('#anticipateView .cat-btn').forEach(t => {
@@ -3248,26 +3536,45 @@
                 event.currentTarget.classList.add('active-cat');
                 event.currentTarget.setAttribute('aria-pressed', 'true');
             }
+
             const container = document.getElementById('anticipateContent');
+            if (!container) return;
             container.innerHTML = '';
-            anticipations[anticipateKey].forEach(scene => {
+
+            const controls = document.createElement('div');
+            controls.className = 'audiobook-controls';
+            controls.innerHTML = '<button type="button" class="action-btn" id="anticipationAudioToggle" onclick="toggleAnticipationAudio()"><span aria-hidden="true">▶</span> Escuchar</button>';
+            container.appendChild(controls);
+
+            const grid = document.createElement('div');
+            grid.className = 'anticipation-grid';
+
+            anticipations[currentAnticipationKey].forEach((scene, idx) => {
                 const card = document.createElement('button');
                 card.type = 'button';
-                card.className = 'item-card';
-                card.style.cssText = 'min-height: 270px; justify-content: flex-start; align-items: flex-start; padding: 24px 20px; border: 3px solid #FFFFFF;';
+                card.className = 'anticipation-card';
                 card.setAttribute('aria-label', scene.title + '. ' + scene.text);
+
                 card.onclick = () => {
-                    document.querySelectorAll('#anticipateView .item-card').forEach(c => c.style.borderColor = '#FFFFFF');
-                    card.style.borderColor = 'var(--vivid-cyan)';
+                    stopAnticipationAudio();
+                    document.querySelectorAll('#anticipateView .anticipation-card').forEach(c => {
+                        c.classList.remove('selected-scene');
+                    });
+                    card.classList.add('selected-scene');
                     speak(scene.title + '. ' + scene.text, { token: sessionToken });
                 };
+
                 card.innerHTML = `
-                    <span style="background: var(--vivid-cyan-bg); color: #FFFFFF; padding: 6px 14px; border-radius: 12px; font-weight: 700; font-size: 1.1rem; border: 2px solid var(--vivid-cyan); margin-bottom: 12px; align-self: center;">${scene.title}</span>
-                    <div class="item-icon" aria-hidden="true" style="font-size: 3.8rem; margin: 8px 0 12px 0; align-self: center;">${scene.icon}</div>
-                    <p style="font-size: 1.15rem; font-weight: 700; color: #FFFFFF; line-height: 1.5; text-align: left; width: 100%;">${scene.text}</p>
+                    <span class="scene-title">${scene.title}</span>
+                    <span class="scene-icon" aria-hidden="true">${scene.icon}</span>
+                    <p>${scene.text}</p>
                 `;
-                container.appendChild(card);
+                grid.appendChild(card);
             });
+
+            container.appendChild(grid);
+            syncAnticipationAudioButton();
+
             if (event && event.currentTarget) {
                 const label = event.currentTarget.getAttribute('aria-label');
                 if (label) speak(label, { token: activeToken });
@@ -4051,17 +4358,13 @@
         function setupExplorationSpeech() {
             const interactiveSelector = 'button, a[href], [role="button"], [tabindex]:not([tabindex="-1"])';
 
-            // 1. Navegación por teclado (Tab / Shift+Tab)
             document.addEventListener('focusin', function(e) {
                 const target = e.target.closest(interactiveSelector);
                 if (!target) return;
-                // Evita doble anuncio si el foco vino inmediatamente de un clic/toque activo
                 if (Date.now() - lastTouchPreviewTime < 350 && target === lastTouchPreviewEl) return;
                 announceElementExploration(target, 'focus');
             });
 
-            // No se anuncia al pasar el mouse. La voz se activa al seleccionar una tarjeta.
-            // 2. Exploración táctil en celular (al tocar/arrastrar sobre botones o tarjetas)
             document.addEventListener('touchmove', function(e) {
                 if (!e.touches || !e.touches.length) return;
                 const touch = e.touches[0];
