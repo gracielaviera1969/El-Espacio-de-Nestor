@@ -7,6 +7,7 @@
     <title>El espacio de Néstor</title>
     <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
     <style>
+        /* Variables de color y diseño oscuro de alto contraste */
         :root {
             --bg-color: #0F172A;
             --card-bg: #1E293B;
@@ -30,6 +31,7 @@
             --radius: 24px;
         }
 
+        /* Enlace de salto al contenido principal para accesibilidad */
         .skip-link {
             position: absolute;
             left: -9999px;
@@ -187,18 +189,6 @@
             width: 100%;
         }
 
-        .module-tag {
-            font-size: 1rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            padding: 8px 16px;
-            border-radius: 12px;
-            background: var(--bg-color);
-            border: 2px solid currentColor;
-            margin-bottom: 14px;
-        }
-
         .module-card.blue { border-color: var(--vivid-blue); color: var(--vivid-blue); }
         .module-card.pink { border-color: var(--vivid-pink); color: var(--vivid-pink); }
         .module-card.yellow { border-color: var(--vivid-yellow); color: var(--vivid-yellow); }
@@ -227,15 +217,6 @@
             font-weight: 700;
             margin-bottom: 8px;
             color: #FFFFFF;
-        }
-
-        .module-desc {
-            font-size: 1.15rem;
-            font-weight: 600;
-            color: var(--text-secondary);
-            line-height: 1.5;
-            text-align: center;
-            width: 100%;
         }
 
         .view-section {
@@ -399,20 +380,6 @@
             text-align: center;
         }
 
-        #emotionView .item-card .item-icon {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 100%;
-            text-align: center;
-        }
-
-        #emotionView .item-card span:not(.item-icon) {
-            display: block;
-            width: 100%;
-            text-align: center;
-        }
-
         .item-icon {
             font-size: 3.5rem;
             margin-bottom: 10px;
@@ -422,7 +389,7 @@
             justify-content: center;
         }
 
-        /* Pestañas (.cat-btn) unificadas con contraste WCAG 2.2 nivel AAA y estado activo azul */
+        /* Pestañas (.cat-btn) en oscuro en reposo y azul al seleccionarse */
         .category-selector {
             display: flex;
             flex-wrap: wrap;
@@ -544,9 +511,6 @@
             display: none;
         }
 
-        .feedback-banner.orange-active,
-        .feedback-banner.pink-active,
-        .feedback-banner.yellow-active,
         .feedback-banner.green-active {
             background: var(--vivid-green-bg);
             border-color: var(--vivid-green);
@@ -880,7 +844,7 @@
         .draw-btn.erase { background: #DC2626; }
         .draw-btn.next { background: #15803D; }
 
-        /* Historias de anticipación: controles separados y escenas en cuadrícula */
+        /* Historias de anticipación: botón Escuchar oscuro y textos alineados a la izquierda */
         .anticipation-layout {
             display: block;
             width: 100%;
@@ -900,7 +864,7 @@
             padding: 12px 24px;
             border-radius: 16px;
             border: 3px solid #E2E8F0;
-            background: #0F172A;
+            background-color: #0F172A;
             color: #FFFFFF;
             font-size: 1.15rem;
             font-weight: 700;
@@ -912,7 +876,7 @@
         }
 
         #anticipateView .action-btn:hover {
-            background: #1E293B;
+            background-color: #1E293B;
             border-color: #93C5FD;
         }
 
@@ -933,9 +897,9 @@
             color: #FFFFFF;
             display: flex;
             flex-direction: column;
-            align-items: center;
+            align-items: flex-start;
             justify-content: flex-start;
-            text-align: center;
+            text-align: left;
             cursor: pointer;
         }
 
@@ -950,19 +914,24 @@
             line-height: 1.35;
             font-weight: 700;
             margin-bottom: 10px;
+            align-self: center;
+            text-align: center;
         }
 
         #anticipateView .anticipation-card .scene-icon {
             font-size: 2.8rem;
             line-height: 1.2;
             margin-bottom: 10px;
+            align-self: center;
+            text-align: center;
         }
 
         #anticipateView .anticipation-card p {
             color: #FFFFFF;
             font-size: 1rem;
             line-height: 1.45;
-            text-align: center;
+            text-align: left;
+            width: 100%;
         }
 
         @media (max-width: 760px) {
@@ -980,7 +949,7 @@
             }
         }
 
-        /* Aventuras: controles y cuadrícula de escenas en una misma pantalla */
+        /* Aventuras: botón Escuchar oscuro y cuadrícula de escenas alineadas a la izquierda */
         #storyView .audiobook-controls {
             display: flex;
             flex-wrap: wrap;
@@ -1107,33 +1076,7 @@
             border: 0;
         }
 
-        #headerBackToPanelBtn:focus-visible,
-        .item-card:focus-visible,
-        .cat-btn:focus-visible,
-        .num-box:focus-visible,
-        .grid-card:focus-visible,
-        .choice-btn:focus-visible,
-        .find-card:focus-visible {
-            outline: 4px solid #FACC15;
-            outline-offset: 3px;
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .num-box,
-            .game-shape-item,
-            .choice-btn,
-            .item-card,
-            .cat-btn,
-            .find-card,
-            #storyView .action-btn,
-            #storyView .adventure-scene-card,
-            .draw-btn {
-                transition: none !important;
-                transform: none !important;
-            }
-        }
-
-        /* Constructor independiente: cuadrícula única de tarjetas */
+        /* Constructor de frases */
         .message-builder {
             margin-top: 4px;
             padding: 8px 0;
@@ -1183,11 +1126,6 @@
             display: block;
             font-size: 2.35rem;
             line-height: 1.2;
-        }
-
-        .builder-card:focus-visible {
-            outline: 4px solid var(--vivid-yellow);
-            outline-offset: 3px;
         }
 
         @media (max-width: 600px) {
@@ -1281,88 +1219,35 @@
         </div>
         <div class="items-grid" id="routineGrid">
             <button type="button" class="item-card" data-key="rut-desayuno" aria-pressed="false" onclick="toggleRoutine(this, '¡Buen día! Hora de despertarse y desayunar rico.')">
-                <span class="item-icon" aria-hidden="true">
-                    <svg viewBox="0 0 64 64" width="48" height="48" fill="none" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" focusable="false">
-                        <path d="M24 18c0-3 3-4 3-7" stroke="#FBBF24" />
-                        <path d="M35 18c0-3 3-4 3-7" stroke="#FBBF24" />
-                        <path d="M15 24h28v12a12 12 0 0 1-12 12H27a12 12 0 0 1-12-12V24z" fill="#38BDF8" fill-opacity="0.3" stroke="#38BDF8" />
-                        <path d="M43 28h5a5 5 0 0 1 0 10h-5" stroke="#38BDF8" />
-                        <line x1="12" y1="53" x2="46" y2="53" stroke="#CBD5E1" />
-                    </svg>
-                </span>
+                <span class="item-icon" aria-hidden="true">☕</span>
                 <span>Despertar y desayunar</span>
             </button>
             <button type="button" class="item-card" data-key="rut-cole" aria-pressed="false" onclick="toggleRoutine(this, '¡Vamos al cole! A jugar y aprender.')">
-                <span class="item-icon" aria-hidden="true">
-                    <svg viewBox="0 0 64 64" width="48" height="48" fill="none" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" focusable="false">
-                        <path d="M24 18a8 8 0 0 1 16 0" stroke="#FBBF24" />
-                        <rect x="15" y="20" width="34" height="32" rx="9" fill="#38BDF8" fill-opacity="0.28" stroke="#38BDF8" />
-                        <path d="M15 31h34" stroke="#7DD3FC" />
-                        <rect x="22" y="36" width="20" height="10" rx="3" fill="#FBBF24" fill-opacity="0.3" stroke="#FBBF24" />
-                    </svg>
-                </span>
+                <span class="item-icon" aria-hidden="true">🎒</span>
                 <span>Vamos al cole</span>
             </button>
             <button type="button" class="item-card" data-key="rut-comer" aria-pressed="false" onclick="toggleRoutine(this, 'Hora de comer rico y descansar un ratito.')">
-                <span class="item-icon" aria-hidden="true">
-                    <svg viewBox="0 0 64 64" width="48" height="48" fill="none" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" focusable="false">
-                        <path d="M11 34h42c0 10-9 16-21 16S11 44 11 34z" fill="#38BDF8" fill-opacity="0.28" stroke="#38BDF8" />
-                        <path d="M18 34c0-8 6-14 14-14s14 6 14 14" fill="#FBBF24" fill-opacity="0.3" stroke="#FBBF24" />
-                    </svg>
-                </span>
+                <span class="item-icon" aria-hidden="true">🍽️</span>
                 <span>Comer y descansar</span>
             </button>
             <button type="button" class="item-card" data-key="rut-merienda" aria-pressed="false" onclick="toggleRoutine(this, 'Hora de la merienda. Un ratito para recargar pilas.')">
-                <span class="item-icon" aria-hidden="true">
-                    <svg viewBox="0 0 64 64" width="48" height="48" fill="none" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" focusable="false">
-                        <path d="M15 26h24v22a4 4 0 0 1-4 4H19a4 4 0 0 1-4-4V26z" fill="#38BDF8" fill-opacity="0.28" stroke="#38BDF8" />
-                        <line x1="13" y1="26" x2="41" y2="26" stroke="#7DD3FC" />
-                        <circle cx="46" cy="40" r="8" fill="#FBBF24" fill-opacity="0.32" stroke="#FBBF24" />
-                        <circle cx="44" cy="38" r="1.5" fill="#FBBF24" stroke="none" />
-                        <circle cx="48" cy="42" r="1.5" fill="#FBBF24" stroke="none" />
-                    </svg>
-                </span>
+                <span class="item-icon" aria-hidden="true">🥛</span>
                 <span>Merienda</span>
             </button>
             <button type="button" class="item-card" data-key="rut-jugar" aria-pressed="false" onclick="toggleRoutine(this, '¡A jugar! Es hora de jugar.')">
-                <span class="item-icon" aria-hidden="true">
-                    <svg viewBox="0 0 64 64" width="48" height="48" fill="none" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" focusable="false">
-                        <rect x="11" y="33" width="19" height="19" rx="4" fill="#38BDF8" fill-opacity="0.3" stroke="#38BDF8" />
-                        <rect x="34" y="33" width="19" height="19" rx="4" fill="#FBBF24" fill-opacity="0.3" stroke="#FBBF24" />
-                        <rect x="22" y="13" width="20" height="20" rx="4" fill="#FB7185" fill-opacity="0.3" stroke="#FB7185" />
-                    </svg>
-                </span>
+                <span class="item-icon" aria-hidden="true">🧸</span>
                 <span>A jugar</span>
             </button>
             <button type="button" class="item-card" data-key="rut-guardar" aria-pressed="false" onclick="toggleRoutine(this, 'A guardar los juguetes. Cada cosa en su lugar.')">
-                <span class="item-icon" aria-hidden="true">
-                    <svg viewBox="0 0 64 64" width="48" height="48" fill="none" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" focusable="false">
-                        <rect x="12" y="25" width="40" height="26" rx="5" fill="#FBBF24" fill-opacity="0.28" stroke="#FBBF24" />
-                        <path d="M10 25h44" stroke="#FBBF24" stroke-width="4.2" />
-                        <rect x="25" y="13" width="14" height="10" rx="3" fill="#38BDF8" fill-opacity="0.3" stroke="#38BDF8" />
-                    </svg>
-                </span>
+                <span class="item-icon" aria-hidden="true">📦</span>
                 <span>Guardar juguetes</span>
             </button>
             <button type="button" class="item-card" data-key="rut-dientes" aria-pressed="false" onclick="toggleRoutine(this, 'Hora de lavarse los dientes. ¡Bien limpios y brillantes!')">
-                <span class="item-icon" aria-hidden="true">
-                    <svg viewBox="0 0 64 64" width="48" height="48" fill="none" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" focusable="false">
-                        <path d="M14 49l22-22" stroke="#38BDF8" stroke-width="4.8" />
-                        <rect x="34" y="14" width="16" height="10" rx="3" transform="rotate(-45 34 14)" fill="#F8FAFC" stroke="#E2E8F0" />
-                        <path d="M40 12c2-3 6-3 8 0" stroke="#7DD3FC" stroke-width="3" />
-                    </svg>
-                </span>
+                <span class="item-icon" aria-hidden="true">🪥</span>
                 <span>Lavarse los dientes</span>
             </button>
             <button type="button" class="item-card" data-key="rut-dormir" aria-pressed="false" onclick="toggleRoutine(this, 'Llegó la noche. Nos ponemos el pijama y a dormir.')">
-                <span class="item-icon" aria-hidden="true">
-                    <svg viewBox="0 0 64 64" width="48" height="48" fill="none" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" focusable="false">
-                        <path d="M10 42h44v9H10z" fill="#38BDF8" fill-opacity="0.26" stroke="#38BDF8" />
-                        <path d="M10 34h44v8H10z" fill="#FBBF24" fill-opacity="0.26" stroke="#FBBF24" />
-                        <rect x="14" y="27" width="17" height="7" rx="3" fill="#F8FAFC" stroke="#F8FAFC" />
-                        <line x1="10" y1="22" x2="10" y2="52" stroke="#CBD5E1" stroke-width="4.2" />
-                    </svg>
-                </span>
+                <span class="item-icon" aria-hidden="true">🛏️</span>
                 <span>Hora de dormir</span>
             </button>
         </div>
@@ -1381,104 +1266,56 @@
             </div>
         </div>
         <div class="communication-panel">
-            <p class="communication-hint">Tocá una tarjeta para expresar lo que querés o necesitás.</p>
-        <div class="items-grid" role="group" aria-label="Elige lo que quieres o necesitas">
-            <button type="button" class="item-card" aria-pressed="false" aria-label="Quiero agua. Quiero agua, por favor." onclick="selectNeed(this, 'Quiero agua, por favor.')">
-                <span class="item-icon" aria-hidden="true">🥤</span>
-                <span>Quiero agua</span>
-            </button>
-            <button type="button" class="item-card" aria-pressed="false" aria-label="Quiero comer. ¡Tengo hambre, quiero comer!" onclick="selectNeed(this, '¡Tengo hambre, quiero comer!')">
-                <span class="item-icon" aria-hidden="true">🍌</span>
-                <span>Quiero comer</span>
-            </button>
-            <button type="button" class="item-card" aria-pressed="false" aria-label="Ir al baño. ¡Quiero ir al baño!" onclick="selectNeed(this, '¡Quiero ir al baño!')">
-                <span class="item-icon" aria-hidden="true">🚽</span>
-                <span>Ir al baño</span>
-            </button>
-            <button type="button" class="item-card" aria-pressed="false" aria-label="Necesito ayuda. ¿Me ayudás?" onclick="selectNeed(this, '¿Me ayudás?')">
-                <span class="item-icon" aria-hidden="true">🙋‍♂️</span>
-                <span>Necesito ayuda</span>
-            </button>
-            <button type="button" class="item-card" aria-pressed="false" aria-label="Quiero descansar. Tengo sueño, quiero descansar." onclick="selectNeed(this, 'Tengo sueño, quiero descansar.')">
-                <span class="item-icon" aria-hidden="true">🛏️</span>
-                <span>Quiero descansar</span>
-            </button>
-            <button type="button" class="item-card" aria-pressed="false" aria-label="Quiero silencio. Un ratito en silencio, por favor." onclick="selectNeed(this, 'Un ratito en silencio, por favor.')">
-                <span class="item-icon" aria-hidden="true">🤫</span>
-                <span>Quiero silencio</span>
-            </button>
-            <button type="button" class="item-card" aria-pressed="false" aria-label="Mucho ruido. Hay mucho ruido aquí." onclick="selectNeed(this, 'Hay mucho ruido aquí.')">
-                <span class="item-icon" aria-hidden="true">🙉</span>
-                <span>Mucho ruido</span>
-            </button>
-            <button type="button" class="item-card" aria-pressed="false" aria-label="Quiero música. ¡Pongamos música!" onclick="selectNeed(this, '¡Pongamos música!')">
-                <span class="item-icon" aria-hidden="true">🎵</span>
-                <span>Quiero música</span>
-            </button>
-            <button type="button" class="item-card" aria-pressed="false" aria-label="Quiero jugar. ¡Vamos a jugar!" onclick="selectNeed(this, '¡Vamos a jugar!')">
-                <span class="item-icon" aria-hidden="true">🧸</span>
-                <span>Quiero jugar</span>
-            </button>
-            <button type="button" class="item-card" aria-pressed="false" aria-label="Quiero pasear. ¡Vamos a pasear!" onclick="selectNeed(this, '¡Vamos a pasear!')">
-                <span class="item-icon" aria-hidden="true">🌳</span>
-                <span>Quiero pasear</span>
-            </button>
-            <button type="button" class="item-card" aria-pressed="false" aria-label="Quiero un abrazo. ¡Dame un abrazo!" onclick="selectNeed(this, '¡Dame un abrazo!')">
-                <span class="item-icon" aria-hidden="true">🫂</span>
-                <span>Quiero un abrazo</span>
-            </button>
-            <button type="button" class="item-card" aria-pressed="false" aria-label="Ver dibujos. ¡Quiero ver dibujitos!" onclick="selectNeed(this, '¡Quiero ver dibujitos!')">
-                <span class="item-icon" aria-hidden="true">📺</span>
-                <span>Ver dibujos</span>
-            </button>
-            <button type="button" class="item-card" aria-pressed="false" aria-label="Quiero mi abrigo. ¡Quiero el abrigo!" onclick="selectNeed(this, '¡Quiero el abrigo!')">
-                <span class="item-icon" aria-hidden="true">🧥</span>
-                <span>Quiero mi abrigo</span>
-            </button>
-            <button type="button" class="item-card" aria-pressed="false" aria-label="Tengo frío. ¡Tengo frío!" onclick="selectNeed(this, '¡Tengo frío!')">
-                <span class="item-icon" aria-hidden="true">🥶</span>
-                <span>Tengo frío</span>
-            </button>
-            <button type="button" class="item-card" aria-pressed="false" aria-label="Tengo calor. ¡Tengo calor!" onclick="selectNeed(this, '¡Tengo calor!')">
-                <span class="item-icon" aria-hidden="true">🥵</span>
-                <span>Tengo calor</span>
-            </button>
-            <button type="button" class="item-card" aria-pressed="false" aria-label="Ya terminé. ¡Ya terminé!" onclick="selectNeed(this, '¡Ya terminé!')">
-                <span class="item-icon" aria-hidden="true">✅</span>
-                <span>Ya terminé</span>
-            </button>
-            <button type="button" class="item-card" aria-pressed="false" aria-label="Quiero ir al colegio" onclick="selectNeed(this, 'Quiero ir al colegio.')">
-                <span class="item-icon" aria-hidden="true">🎒</span>
-                <span>Ir al colegio</span>
-            </button>
-            <button type="button" class="item-card" aria-pressed="false" aria-label="Quiero cantar" onclick="selectNeed(this, 'Quiero cantar.')">
-                <span class="item-icon" aria-hidden="true">🎤</span>
-                <span>Quiero cantar</span>
-            </button>
-            <button type="button" class="item-card" aria-pressed="false" aria-label="Quiero bailar" onclick="selectNeed(this, 'Quiero bailar.')">
-                <span class="item-icon" aria-hidden="true">💃</span>
-                <span>Quiero bailar</span>
-            </button>
-            <button type="button" class="item-card" aria-pressed="false" aria-label="Quiero estar con mi familia" onclick="selectNeed(this, 'Quiero estar con mi familia.')">
-                <span class="item-icon" aria-hidden="true">👨‍👩‍👦</span>
-                <span>Mi familia</span>
-            </button>
-            <button type="button" class="item-card" aria-pressed="false" aria-label="Quiero dibujar" onclick="selectNeed(this, 'Quiero dibujar.')">
-                <span class="item-icon" aria-hidden="true">🖍️</span>
-                <span>Quiero dibujar</span>
-            </button>
-            <button type="button" class="item-card" aria-pressed="false" aria-label="Quiero leer" onclick="selectNeed(this, 'Quiero leer.')">
-                <span class="item-icon" aria-hidden="true">📚</span>
-                <span>Quiero leer</span>
-            </button>
-            <button type="button" class="item-card" aria-pressed="false" aria-label="Me gusta" onclick="selectNeed(this, 'Me gusta.')">
-                <span class="item-icon" aria-hidden="true">👍</span>
-                <span>Me gusta</span>
-            </button>
-            <button type="button" class="item-card" aria-pressed="false" aria-label="No me gusta" onclick="selectNeed(this, 'No me gusta.')">
-                <span class="item-icon" aria-hidden="true">👎</span>
-                <span>No me gusta</span>
-            </button>
+            <div class="items-grid" role="group" aria-label="Elige lo que quieres o necesitas">
+                <button type="button" class="item-card" aria-pressed="false" aria-label="Quiero agua. Quiero agua, por favor." onclick="selectNeed(this, 'Quiero agua, por favor.')">
+                    <span class="item-icon" aria-hidden="true">🥤</span>
+                    <span>Quiero agua</span>
+                </button>
+                <button type="button" class="item-card" aria-pressed="false" aria-label="Quiero comer. ¡Tengo hambre, quiero comer!" onclick="selectNeed(this, '¡Tengo hambre, quiero comer!')">
+                    <span class="item-icon" aria-hidden="true">🍌</span>
+                    <span>Quiero comer</span>
+                </button>
+                <button type="button" class="item-card" aria-pressed="false" aria-label="Ir al baño. ¡Quiero ir al baño!" onclick="selectNeed(this, '¡Quiero ir al baño!')">
+                    <span class="item-icon" aria-hidden="true">🚽</span>
+                    <span>Ir al baño</span>
+                </button>
+                <button type="button" class="item-card" aria-pressed="false" aria-label="Necesito ayuda. ¿Me ayudás?" onclick="selectNeed(this, '¿Me ayudás?')">
+                    <span class="item-icon" aria-hidden="true">🙋‍♂️</span>
+                    <span>Necesito ayuda</span>
+                </button>
+                <button type="button" class="item-card" aria-pressed="false" aria-label="Quiero descansar. Tengo sueño, quiero descansar." onclick="selectNeed(this, 'Tengo sueño, quiero descansar.')">
+                    <span class="item-icon" aria-hidden="true">🛏️</span>
+                    <span>Quiero descansar</span>
+                </button>
+                <button type="button" class="item-card" aria-pressed="false" aria-label="Quiero silencio. Un ratito en silencio, por favor." onclick="selectNeed(this, 'Un ratito en silencio, por favor.')">
+                    <span class="item-icon" aria-hidden="true">🤫</span>
+                    <span>Quiero silencio</span>
+                </button>
+                <button type="button" class="item-card" aria-pressed="false" aria-label="Mucho ruido. Hay mucho ruido aquí." onclick="selectNeed(this, 'Hay mucho ruido aquí.')">
+                    <span class="item-icon" aria-hidden="true">🙉</span>
+                    <span>Mucho ruido</span>
+                </button>
+                <button type="button" class="item-card" aria-pressed="false" aria-label="Quiero música. ¡Pongamos música!" onclick="selectNeed(this, '¡Pongamos música!')">
+                    <span class="item-icon" aria-hidden="true">🎵</span>
+                    <span>Quiero música</span>
+                </button>
+                <button type="button" class="item-card" aria-pressed="false" aria-label="Quiero jugar. ¡Vamos a jugar!" onclick="selectNeed(this, '¡Vamos a jugar!')">
+                    <span class="item-icon" aria-hidden="true">🧸</span>
+                    <span>Quiero jugar</span>
+                </button>
+                <button type="button" class="item-card" aria-pressed="false" aria-label="Quiero pasear. ¡Vamos a pasear!" onclick="selectNeed(this, '¡Vamos a pasear!')">
+                    <span class="item-icon" aria-hidden="true">🌳</span>
+                    <span>Quiero pasear</span>
+                </button>
+                <button type="button" class="item-card" aria-pressed="false" aria-label="Quiero un abrazo. ¡Dame un abrazo!" onclick="selectNeed(this, '¡Dame un abrazo!')">
+                    <span class="item-icon" aria-hidden="true">🫂</span>
+                    <span>Quiero un abrazo</span>
+                </button>
+                <button type="button" class="item-card" aria-pressed="false" aria-label="Ver dibujos. ¡Quiero ver dibujitos!" onclick="selectNeed(this, '¡Quiero ver dibujitos!')">
+                    <span class="item-icon" aria-hidden="true">📺</span>
+                    <span>Ver dibujos</span>
+                </button>
+            </div>
         </div>
         <div class="section-footer-up">
             <button type="button" class="back-btn back-btn--up" onclick="returnToCommTop(this)" aria-label="Subir. Vamos arriba en esta pantalla sin salir de aquí.">
@@ -1491,7 +1328,7 @@
         <div class="view-header">
             <div>
                 <h2 id="buildPhraseHeading">Construir frases</h2>
-                <p class="section-subtitle">Tocá las tarjetas para elegir las palabras que querés usar.</p>
+                <p class="section-subtitle">Elige las palabras que querés usar.</p>
             </div>
         </div>
         <div id="messageBuilder" class="message-builder" aria-label="Tarjetas para construir frases">
@@ -1518,17 +1355,6 @@
                 <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'estar en silencio')"><span class="builder-icon" aria-hidden="true">🤫</span><span>Estar en silencio</span></button>
                 <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'ir al parque')"><span class="builder-icon" aria-hidden="true">🛝</span><span>Ir al parque</span></button>
                 <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'jugar con juguetes')"><span class="builder-icon" aria-hidden="true">🧩</span><span>Jugar con juguetes</span></button>
-                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'estar con mamá')"><span class="builder-icon" aria-hidden="true">👩</span><span>Estar con mamá</span></button>
-                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'estar con papá')"><span class="builder-icon" aria-hidden="true">👨</span><span>Estar con papá</span></button>
-                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'pintar')"><span class="builder-icon" aria-hidden="true">🎨</span><span>Pintar</span></button>
-                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'saltar')"><span class="builder-icon" aria-hidden="true">🤸</span><span>Saltar</span></button>
-                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'correr')"><span class="builder-icon" aria-hidden="true">🏃</span><span>Correr</span></button>
-                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'andar en bicicleta')"><span class="builder-icon" aria-hidden="true">🚲</span><span>Andar en bicicleta</span></button>
-                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'jugar con la pelota')"><span class="builder-icon" aria-hidden="true">⚽</span><span>Jugar con la pelota</span></button>
-                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'ver dibujos')"><span class="builder-icon" aria-hidden="true">📺</span><span>Ver dibujos</span></button>
-                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'ir a casa')"><span class="builder-icon" aria-hidden="true">🏠</span><span>Ir a casa</span></button>
-                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'salir a pasear')"><span class="builder-icon" aria-hidden="true">🚶</span><span>Salir a pasear</span></button>
-                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'jugar con amigos')"><span class="builder-icon" aria-hidden="true">🧒</span><span>Jugar con amigos</span></button>
             </div>
         </div>
         <div class="section-footer-up">
@@ -1551,20 +1377,7 @@
                 <span>Elegir ropa</span>
             </button>
             <button type="button" class="item-card" data-key="auto-cara" aria-pressed="false" onclick="toggleRoutine(this, 'Lavarse la cara. Agua fresca para despertarse y estar limpitos. Después toca ponerse los calcetines.')">
-                <span class="item-icon" aria-hidden="true">
-                    <svg viewBox="0 0 64 64" width="48" height="48" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
-                        <circle cx="32" cy="27" r="13" fill="#FDBA74" stroke="#FDBA74" />
-                        <path d="M25.5 26.5c1.5 2 3.5 2 5 0" stroke="#1E293B" />
-                        <path d="M33.5 26.5c1.5 2 3.5 2 5 0" stroke="#1E293B" />
-                        <path d="M29 33c1.8 2 4.2 2 6 0" stroke="#1E293B" />
-                        <path d="M12 36c0 8 5 13 12 13 2 0 3.5-1.2 3.5-3s-1.5-3-3.5-3c-3 0-5-2.5-5-7z" fill="#FDBA74" stroke="#FED7AA" />
-                        <path d="M52 36c0 8-5 13-12 13-2 0-3.5-1.2-3.5-3s1.5-3 3.5-3c3 0 5-2.5 5-7z" fill="#FDBA74" stroke="#FED7AA" />
-                        <circle cx="15" cy="23" r="2.8" fill="#38BDF8" stroke="#7DD3FC" stroke-width="1.8" />
-                        <circle cx="49" cy="23" r="2.8" fill="#38BDF8" stroke="#7DD3FC" stroke-width="1.8" />
-                        <circle cx="21" cy="34" r="2.2" fill="#7DD3FC" stroke="#BAE6FD" stroke-width="1.5" />
-                        <circle cx="43" cy="34" r="2.2" fill="#7DD3FC" stroke="#BAE6FD" stroke-width="1.5" />
-                    </svg>
-                </span>
+                <span class="item-icon" aria-hidden="true">💧</span>
                 <span>Lavarse la cara</span>
             </button>
             <button type="button" class="item-card" data-key="auto-calcetines" aria-pressed="false" onclick="toggleRoutine(this, 'Ponerse los calcetines. Nos ponemos los calcetines, uno en cada pie. Después toca ponerse la ropa.')">
@@ -1580,17 +1393,7 @@
                 <span>Zapatos</span>
             </button>
             <button type="button" class="item-card" data-key="auto-peinarse" aria-pressed="false" onclick="toggleRoutine(this, 'Peinarse. Nos peinamos y acomodamos el pelo re lindo. Después toca mirarse al espejo.')">
-                <span class="item-icon" aria-hidden="true">
-                    <svg viewBox="0 0 64 64" width="48" height="48" fill="none" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
-                        <path d="M22 42L10 54a4 4 0 0 0 5.6 5.6L28 47" fill="#F59E0B" stroke="#FBBF24" />
-                        <path d="M25 23c7-7 19-7 25-1 5 5 4 15-3 22s-17 8-22 3c-5-5-5-14 0-24z" fill="#38BDF8" fill-opacity="0.28" stroke="#38BDF8" />
-                        <line x1="34" y1="18" x2="28" y2="12" stroke="#7DD3FC" />
-                        <line x1="41" y1="20" x2="38" y2="12" stroke="#7DD3FC" />
-                        <line x1="47" y1="25" x2="48" y2="16" stroke="#7DD3FC" />
-                        <line x1="29" y1="24" x2="21" y2="21" stroke="#7DD3FC" />
-                        <line x1="27" y1="31" x2="18" y2="31" stroke="#7DD3FC" />
-                    </svg>
-                </span>
+                <span class="item-icon" aria-hidden="true">🪮</span>
                 <span>Peinarse</span>
             </button>
             <button type="button" class="item-card" data-key="auto-espejo" aria-pressed="false" onclick="toggleRoutine(this, 'Mirarse al espejo. ¡Miramos en el espejo qué bien nos quedó! Después toca guardar la ropa sucia.')">
@@ -1598,15 +1401,7 @@
                 <span>Mirarse al espejo</span>
             </button>
             <button type="button" class="item-card" data-key="auto-ropa-sucia" aria-pressed="false" onclick="toggleRoutine(this, 'Guardar la ropa sucia. Llevamos la ropa que sacamos a su canasto. Terminamos este paso.')">
-                <span class="item-icon" aria-hidden="true">
-                    <svg viewBox="0 0 64 64" width="48" height="48" fill="none" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" focusable="false">
-                        <path d="M14 26h36l-4 24a4 4 0 0 1-4 3H22a4 4 0 0 1-4-3l-4-24z" fill="#38BDF8" fill-opacity="0.25" stroke="#38BDF8" />
-                        <line x1="12" y1="26" x2="52" y2="26" stroke="#7DD3FC" stroke-width="4" />
-                        <line x1="25" y1="33" x2="26" y2="46" stroke="#7DD3FC" stroke-width="2.5" />
-                        <line x1="39" y1="33" x2="38" y2="46" stroke="#7DD3FC" stroke-width="2.5" />
-                        <path d="M22 14h20l5 6-4 5-3-3v4H24v-4l-3 3-4-5 5-6z" fill="#FBBF24" fill-opacity="0.32" stroke="#FBBF24" stroke-width="3" />
-                    </svg>
-                </span>
+                <span class="item-icon" aria-hidden="true">🧺</span>
                 <span>Guardar la ropa sucia</span>
             </button>
         </div>
@@ -1626,7 +1421,7 @@
         </div>
         <div class="category-selector" role="group" aria-label="Elegir situación">
             <button type="button" class="cat-btn active-cat" id="tab-medico" aria-pressed="true" onclick="loadAnticipation('medico', event)" aria-label="Médico. Vamos a ver qué pasa cuando vamos al médico.">🏥 Médico</button>
-            <button type="button" class="cat-btn" id="tab-super" aria-pressed="false" onclick="loadAnticipation('super', event)" aria-label="Super. Vamos a ver qué pasa cuando vamos al supermercado.">🛒 Super</button>
+            <button type="button" class="cat-btn" id="tab-super" aria-pressed="false" onclick="loadAnticipation('super', event)" aria-label="Tienda. Vamos a ver qué pasa cuando vamos a la tienda.">🛒 Tienda</button>
             <button type="button" class="cat-btn" id="tab-coche" aria-pressed="false" onclick="loadAnticipation('coche', event)" aria-label="Coche. Vamos a ver qué pasa cuando viajamos en coche.">🚗 Coche</button>
             <button type="button" class="cat-btn" id="tab-pasear" aria-pressed="false" onclick="loadAnticipation('pasear', event)" aria-label="Pasear. Vamos a ver qué pasa cuando salimos a pasear.">🌳 Pasear</button>
             <button type="button" class="cat-btn" id="tab-playa" aria-pressed="false" onclick="loadAnticipation('playa', event)" aria-label="Playa. Vamos a ver qué pasa cuando vamos a la playa.">🏖️ Playa</button>
@@ -1685,31 +1480,12 @@
         </div>
         <div class="items-grid" role="group" aria-label="Actividades del parque">
             <button type="button" class="item-card" aria-pressed="false" aria-label="Columpio. Nos balanceamos suavemente hacia adelante y atrás." onclick="selectParkActivity(this, 'Columpio. Nos balanceamos suavemente hacia adelante y atrás.')">
-                <span class="item-icon" aria-hidden="true">
-                    <svg viewBox="0 0 64 64" width="48" height="48" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M12 54 L26 10 L38 10 L52 54" stroke="#38bdf8" stroke-width="4" />
-                        <line x1="22" y1="10" x2="42" y2="10" stroke="#0284c7" stroke-width="4.5" />
-                        <line x1="27" y1="10" x2="25" y2="38" stroke="#fbbf24" stroke-width="3" />
-                        <line x1="37" y1="10" x2="39" y2="38" stroke="#fbbf24" stroke-width="3" />
-                        <rect x="20" y="38" width="24" height="6" rx="3" fill="#f97316" stroke="#ea580c" stroke-width="2" />
-                    </svg>
-                </span>
+                <span class="item-icon" aria-hidden="true"> swing </span>
                 <span>Columpio</span>
             </button>
             <button type="button" class="item-card" aria-pressed="false" aria-label="Tobogán. Subimos por la escalera y nos deslizamos con cuidado." onclick="selectParkActivity(this, 'Tobogán. Subimos por la escalera y nos deslizamos con cuidado.')">
                 <span class="item-icon" aria-hidden="true">🛝</span>
                 <span>Tobogán</span>
-            </button>
-            <button type="button" class="item-card" aria-pressed="false" aria-label="Subibaja. Subimos y bajamos con un amigo, ¡qué divertido!" onclick="selectParkActivity(this, 'Subibaja. Subimos y bajamos con un amigo, ¡qué divertido!')">
-                <span class="item-icon" aria-hidden="true">
-                    <svg viewBox="0 0 64 64" width="48" height="48" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                        <polygon points="32,34 22,54 42,54" fill="#22c55e" stroke="#15803d" stroke-width="3" />
-                        <line x1="10" y1="24" x2="54" y2="42" stroke="#fb7185" stroke-width="5" />
-                        <rect x="7" y="19" width="9" height="4.5" rx="2" fill="#facc15" stroke="#ca8a04" stroke-width="2" />
-                        <rect x="48" y="38" width="9" height="4.5" rx="2" fill="#facc15" stroke="#ca8a04" stroke-width="2" />
-                    </svg>
-                </span>
-                <span>Subibaja</span>
             </button>
             <button type="button" class="item-card" aria-pressed="false" aria-label="Jugar en la arena. Hacemos castillos y formas con el balde y la pala." onclick="selectParkActivity(this, 'Jugar en la arena. Hacemos castillos y formas con el balde y la pala.')">
                 <span class="item-icon" aria-hidden="true">🏖️</span>
@@ -1723,20 +1499,6 @@
                 <span class="item-icon" aria-hidden="true">🏃‍♂️</span>
                 <span>Correr</span>
             </button>
-            <button type="button" class="item-card" aria-pressed="false" aria-label="Saltar. Saltamos alto con mucha energía." onclick="selectParkActivity(this, 'Saltar. Saltamos alto con mucha energía.')">
-                <span class="item-icon" aria-hidden="true">
-                    <svg viewBox="0 0 64 64" width="48" height="48" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="34" cy="13" r="5" fill="#fb923c" stroke="#ea580c" stroke-width="2" />
-                        <path d="M33 18 L30 32 L20 39" stroke="#f97316" stroke-width="4" />
-                        <path d="M30 32 L42 38 L46 46" stroke="#38bdf8" stroke-width="4" />
-                        <path d="M32 22 L20 16" stroke="#fbbf24" stroke-width="3.5" />
-                        <path d="M33 22 L46 18" stroke="#fbbf24" stroke-width="3.5" />
-                        <path d="M21 50 Q32 45 43 50" stroke="#4ade80" stroke-width="3.5" />
-                        <path d="M26 56 Q32 52 38 56" stroke="#22c55e" stroke-width="3" />
-                    </svg>
-                </span>
-                <span>Saltar</span>
-            </button>
             <button type="button" class="item-card" aria-pressed="false" aria-label="Jugar al fútbol. Pateamos la pelota con los amigos." onclick="selectParkActivity(this, 'Jugar al fútbol. Pateamos la pelota con los amigos.')">
                 <span class="item-icon" aria-hidden="true">⚽</span>
                 <span>Jugar al fútbol</span>
@@ -1745,17 +1507,9 @@
                 <span class="item-icon" aria-hidden="true">🪁</span>
                 <span>Volar barrilete</span>
             </button>
-            <button type="button" class="item-card" aria-pressed="false" aria-label="Andar en patinete. Rodamos en patinete con alegría." onclick="selectParkActivity(this, 'Andar en patinete. Rodamos en patinete con alegría.')">
-                <span class="item-icon" aria-hidden="true">🛴</span>
-                <span>Andar en patinete</span>
-            </button>
             <button type="button" class="item-card" aria-pressed="false" aria-label="Ver pajaritos. Miramos a los pajaritos volar y cantar." onclick="selectParkActivity(this, 'Ver pajaritos. Miramos a los pajaritos volar y cantar.')">
                 <span class="item-icon" aria-hidden="true">🐦</span>
                 <span>Ver pajaritos</span>
-            </button>
-            <button type="button" class="item-card" aria-pressed="false" aria-label="Descansar en banco. Nos sentamos un ratito a descansar." onclick="selectParkActivity(this, 'Descansar en el banco. Nos sentamos un ratito a descansar.')">
-                <span class="item-icon" aria-hidden="true">🪑</span>
-                <span>Descansar en banco</span>
             </button>
         </div>
         <div id="parkBanner" class="feedback-banner green-active" role="status" aria-live="polite"></div>
@@ -1792,7 +1546,7 @@
             </div>
             <div class="draw-section">
                 <div class="canvas-container">
-                    <div class="guide-letter" id="guideLetter">A</div>
+                    <div class="guide-letter" id="guideLetter">M</div>
                     <canvas id="drawCanvas" aria-label="Área para escribir la letra"></canvas>
                 </div>
                 <div class="draw-controls">
@@ -1806,7 +1560,7 @@
             <div class="view-header"><div><h3>Números del 1 al 100</h3><p class="section-subtitle">Toca cualquier número para escucharlo.</p></div></div>
             <div class="numbers-grid-100" id="numbersGrid100" role="group" aria-label="Números del 1 al 100"></div>
         </div>
-        <div id="colorLearnBanner" class="feedback-banner pink-active" role="status" aria-live="polite" style="display: none !important;"></div>
+        <div id="colorLearnBanner" class="feedback-banner" role="status" aria-live="polite" style="display: none !important;"></div>
         <div class="section-footer-up">
             <button type="button" class="back-btn back-btn--up" onclick="returnToCommTop(this)" aria-label="Subir. Vamos arriba en esta pantalla sin salir de aquí.">
                 <span aria-hidden="true">⬆</span> Subir
@@ -1822,7 +1576,7 @@
             </div>
         </div>
         <div class="items-grid" id="animalsGrid"></div>
-        <div id="animalBanner" class="feedback-banner yellow-active" role="status" aria-live="polite" style="display: none !important;"></div>
+        <div id="animalBanner" class="feedback-banner" role="status" aria-live="polite" style="display: none !important;"></div>
         <div class="section-footer-up">
             <button type="button" class="back-btn back-btn--up" onclick="returnToCommTop(this)" aria-label="Subir. Vamos arriba en esta pantalla sin salir de aquí.">
                 <span aria-hidden="true">⬆</span> Subir
@@ -1845,7 +1599,7 @@
             <button type="button" class="cat-btn" aria-pressed="false" onclick="filterFood('comida', event)" aria-label="Platos. Vamos a conocer los platos y bebidas.">Platos</button>
         </div>
         <div class="items-grid" id="foodGrid"></div>
-        <div id="foodBanner" class="feedback-banner green-active" role="status" aria-live="polite" style="display: none !important;"></div>
+        <div id="foodBanner" class="feedback-banner" role="status" aria-live="polite" style="display: none !important;"></div>
         <div class="section-footer-up">
             <button type="button" class="back-btn back-btn--up" onclick="returnToCommTop(this)" aria-label="Subir. Vamos arriba en esta pantalla sin salir de aquí.">
                 <span aria-hidden="true">⬆</span> Subir
@@ -1953,6 +1707,7 @@
     </section>
 
     <script>
+        /* Estado global de voz, temporizadores y sesiones */
         let speechEnabled = true;
         let selectedVoice = null;
         let audioUnlocked = false;
@@ -2240,12 +1995,6 @@
                 if (!targetSection) return;
                 targetSection.classList.add('active');
 
-                if (backBtn) {
-                    backBtn.focus({ preventScroll: true });
-                } else {
-                    targetSection.focus({ preventScroll: true });
-                }
-
                 const titleElement = targetSection.querySelector('h2');
                 const title = titleElement ? titleElement.innerText : '';
                 const subtitleElement = targetSection.querySelector('.section-subtitle');
@@ -2298,7 +2047,7 @@
             speak(phrase, { token: activeToken });
         }
 
-        // ===== CONSTRUCCIÓN Y LECTURA DE FRASES =====
+        /* Construcción y lectura de frases */
         let selectedBuilderPrompt = null;
         let selectedBuilderWord = null;
         let builderSpeaking = false;
@@ -2378,9 +2127,7 @@
             if (!targetEl) return;
             const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             const behavior = prefersReducedMotion ? 'auto' : 'smooth';
-
             window.scrollTo({ top: 0, left: 0, behavior });
-
             if (typeof targetEl.focus === 'function') {
                 if (!targetEl.hasAttribute('tabindex')) {
                     targetEl.setAttribute('tabindex', '-1');
@@ -2399,72 +2146,16 @@
                 scrollToElementAccessible(activeTarget || learnSection);
                 return;
             }
-
             const section = triggerEl ? triggerEl.closest('.view-section') : null;
             if (section) {
                 const heading = section.querySelector('h2, h3') || section;
                 scrollToElementAccessible(heading);
                 return;
             }
-
-            const target = document.getElementById('commView');
-            scrollToElementAccessible(target);
+            scrollToElementAccessible(document.getElementById('commView'));
         }
 
-        function switchLearnTab(tabType, event) {
-            stopAllSpeechAndTimers(true);
-            const activeToken = sessionToken;
-
-            document.querySelectorAll('#colorsLearnView .cat-btn').forEach(b => {
-                b.classList.remove('active-cat');
-                b.setAttribute('aria-pressed', 'false');
-            });
-            const btn = event && event.currentTarget ? event.currentTarget : null;
-            if (btn) {
-                btn.classList.add('active-cat');
-                btn.setAttribute('aria-pressed', 'true');
-            }
-
-            const gridContainer = document.getElementById('learnGridContainer');
-            const drawPanel = document.getElementById('learnDrawPanel');
-            const numbersPanel = document.getElementById('numbersLearnPanel');
-            if (numbersPanel) numbersPanel.style.display = (tabType === 'numeros') ? 'block' : 'none';
-            const banner = document.getElementById('colorLearnBanner');
-            if (banner) {
-                banner.innerText = '';
-                banner.style.display = 'none';
-            }
-
-            if (tabType === 'numeros') {
-                if (gridContainer) gridContainer.style.display = 'none';
-                if (drawPanel) drawPanel.style.display = 'none';
-                renderNumbers100();
-                speak('Números del 1 al 100.', { token: activeToken });
-                return;
-            }
-
-            if (tabType === 'dibujar') {
-                if (gridContainer) gridContainer.style.display = 'none';
-                if (drawPanel) drawPanel.style.display = 'block';
-                setTimeout(() => {
-                    if (activeToken !== sessionToken) return;
-                    initDrawCanvas();
-                    updateDrawLetter(activeToken);
-                }, 50);
-                return;
-            }
-
-            if (drawPanel) drawPanel.style.display = 'none';
-            if (numbersPanel) numbersPanel.style.display = 'none';
-            if (gridContainer) gridContainer.style.display = 'block';
-
-            renderLearnTab(tabType);
-            if (tabType === 'colores') speak('Colores. Vamos a escuchar los colores.', { token: activeToken });
-            else if (tabType === 'transporte') speak('Transportes. Vamos a conocer los medios de transporte.', { token: activeToken });
-            else if (tabType === 'abecedario') speak('Abecedario. Vamos a escuchar las letras.', { token: activeToken });
-            else if (tabType === 'dinosaurios') speak('Dinosaurios. Vamos a conocer los dinosaurios.', { token: activeToken });
-        }
-
+        /* Datos y lógica de Aprender (Abecedario, Dibujar letras, Colores, Transportes, Dinosaurios, Números) */
         const colorDatabase = [
             { name: 'Rojo', hex: '#EF4444', desc: 'Como las manzanas y las fresas.' },
             { name: 'Azul', hex: '#3B82F6', desc: 'Como el cielo despejado.' },
@@ -2473,30 +2164,18 @@
             { name: 'Naranja', hex: '#F97316', desc: 'Cálido como las naranjas.' },
             { name: 'Violeta', hex: '#A855F7', desc: 'Como las uvas.' },
             { name: 'Rosa', hex: '#EC4899', desc: 'Suave y tierno.' },
-            { name: 'Celeste', hex: '#38BDF8', desc: 'Suave como el agua clara.' },
-            { name: 'Marrón', hex: '#92400E', desc: 'Como la madera y la tierra.' },
-            { name: 'Blanco', hex: '#F8FAFC', desc: 'Puro como las nubes.' },
-            { name: 'Negro', hex: '#020617', desc: 'Profundo como la noche.' },
-            { name: 'Gris', hex: '#64748B', desc: 'Como las piedras y los metales.' },
-            { name: 'Turquesa', hex: '#14B8A6', desc: 'Brillante como el mar.' },
-            { name: 'Lila', hex: '#C084FC', desc: 'Suave como las flores de lavanda.' },
-            { name: 'Azul Marino', hex: '#1E3A8A', desc: 'Profundo como el océano.' },
-            { name: 'Beige', hex: '#E7D5B8', desc: 'Suave como la arena de la playa.' }
+            { name: 'Celeste', hex: '#38BDF8', desc: 'Suave como el agua clara.' }
         ];
 
         const transportDatabase = [
             { name: 'Tren', icon: '🚂', isSvg: false, desc: 'Viaja por las vías sobre ruedas.' },
             { name: 'Taxi', icon: '🚕', isSvg: false, desc: 'Nos lleva de paseo por la ciudad.' },
             { name: 'Autobús', icon: '🚌', isSvg: false, desc: 'Lleva a muchas personas juntas.' },
-            { name: 'Lancha', icon: '🚤', isSvg: false, desc: 'Navega rápido sobre el agua.' },
             { name: 'Barco', icon: '🚢', isSvg: false, desc: 'Es grande y navega por el mar.' },
             { name: 'Avión', icon: '✈️', isSvg: false, desc: 'Vuela muy alto por el cielo.' },
             { name: 'Bicicleta', icon: '🚲', isSvg: false, desc: 'Se mueve pedaleando.' },
             { name: 'Auto', icon: '🚗', isSvg: false, desc: 'Viaja por la calle.' },
-            { name: 'Moto', icon: '🏍️', isSvg: false, desc: 'Tiene dos ruedas y va rápido.' },
-            { name: 'Helicóptero', icon: '🚁', isSvg: false, desc: 'Gira sus hélices en el cielo.' },
-            { name: 'Submarino', icon: submarinoSvg, isSvg: true, desc: 'Navega por debajo del agua.' },
-            { name: 'Cohete', icon: '🚀', isSvg: false, desc: 'Viaja al espacio.' }
+            { name: 'Submarino', icon: submarinoSvg, isSvg: true, desc: 'Navega por debajo del agua.' }
         ];
 
         const alphabetData = [
@@ -2530,75 +2209,67 @@
         ];
 
         const dinosaurDatabase = [
-            {
-                name: 'Tiranosaurio',
-                desc: 'Dinosaurio grande, camina en dos patas, tiene brazos chiquitos y come carne.',
-                icon: '<svg viewBox="0 0 80 80" width="76" height="76" aria-hidden="true"><path fill="#E65100" stroke="#212121" stroke-width="2.5" stroke-linejoin="round" d="M42 12c12 0 22 6 22 14 0 5-4 8-10 9h-8l2 5H42v6h6v4h-6v16h-7V52h-5v14h-7V48c-6 0-12-3-16-9 5 1 10 0 14-3 4-4 7-12 9-18 2-4 6-6 12-6z"/><path fill="#FFFFFF" d="M51 31l2 4 2-4 2 4 2-4z"/><circle cx="52" cy="19" r="3" fill="#FFFFFF"/><circle cx="53" cy="19" r="1.5" fill="#212121"/></svg>'
-            },
-            {
-                name: 'Triceratops',
-                desc: 'Tiene tres cuernos en la cara, un escudo en el cuello y come plantas.',
-                icon: '<svg viewBox="0 0 80 80" width="76" height="76" aria-hidden="true"><path fill="#D84315" stroke="#212121" stroke-width="2.5" stroke-linejoin="round" d="M12 48c0-11 9-18 21-18h8l4-10c6 2 10 8 9 16l6 4v8H48v14h-7V50H27v12h-7V50c-5 0-8-1-8-2z"/><path fill="#FFF8E1" stroke="#212121" stroke-width="2" stroke-linejoin="round" d="M54 32l15-7-11 11zm2 8l13-1-12 5zm-9-11l8-11-3 12z"/><circle cx="48" cy="36" r="2.8" fill="#FFFFFF"/><circle cx="49" cy="36" r="1.4" fill="#212121"/></svg>'
-            },
-            {
-                name: 'Estegosaurio',
-                desc: 'Tiene puntas en la espalda, pinchos en la cola y come plantas.',
-                icon: '<svg viewBox="0 0 80 80" width="76" height="76" aria-hidden="true"><path fill="#FFB300" stroke="#212121" stroke-width="2.2" stroke-linejoin="round" d="M22 36l5-13 6 11zm12-3l6-14 6 13zm12 2l6-12 5 13z"/><path fill="#8D6E63" stroke="#212121" stroke-width="2.5" stroke-linejoin="round" d="M10 46l10-8c7-5 19-6 29-2l12 4c4 1 7 4 7 7s-3 5-7 5H52v12h-7V52H31v12h-7V52H14l-6 4 2-6-6-2z"/><path fill="#FFF8E1" stroke="#212121" stroke-width="1.8" d="M10 46l-6-5 8 2zm1 4l-7 3 7 1z"/><circle cx="60" cy="44" r="2.5" fill="#FFFFFF"/><circle cx="61" cy="44" r="1.3" fill="#212121"/></svg>'
-            },
-            {
-                name: 'Diplodocus',
-                desc: 'Tiene cuello y cola muy largos y come hojas de los árboles.',
-                icon: '<svg viewBox="0 0 80 80" width="76" height="76" aria-hidden="true"><path fill="#0288D1" stroke="#212121" stroke-width="2.5" stroke-linejoin="round" d="M6 52c8 0 14-5 19-10 4-3 10-4 15-3l14-25c2-4 7-5 11-3s5 6 2 9l-5 4-11 24v16h-6V50H32v14h-6V50c-6 3-13 5-20 2z"/><circle cx="60" cy="15" r="2.5" fill="#FFFFFF"/><circle cx="61" cy="15" r="1.3" fill="#212121"/></svg>'
-            },
-            {
-                name: 'Pterodáctilo',
-                desc: 'Vuela por el cielo con alas grandes y come peces y bichitos.',
-                icon: '<svg viewBox="0 0 80 80" width="76" height="76" aria-hidden="true"><path fill="#7B1FA2" stroke="#212121" stroke-width="2.5" stroke-linejoin="round" d="M4 32c12-6 23-4 30 3l5-9-9-6 14 2 5 8 23 5-22 6-5 6 5 13-10-9-10 9 5-13-4-4C22 45 11 41 4 32z"/><path fill="#FFB300" stroke="#212121" stroke-width="2" d="M49 30l23 5-22 5z"/><circle cx="45" cy="31" r="2.5" fill="#FFFFFF"/><circle cx="46" cy="31" r="1.3" fill="#212121"/></svg>'
-            },
-            {
-                name: 'Braquiosaurio',
-                desc: 'Es bien alto, tiene cuello largo y come hojas de arriba de los árboles.',
-                icon: '<svg viewBox="0 0 80 80" width="76" height="76" aria-hidden="true"><path fill="#F57C00" stroke="#212121" stroke-width="2.5" stroke-linejoin="round" d="M12 52l9-6c5-3 11-4 17-3l8-28c1-4 5-6 9-5 5 1 8 5 6 9l-4 3-7 26v18h-7V50H29v14h-6V52l-11 3z"/><circle cx="53" cy="15" r="2.5" fill="#FFFFFF"/><circle cx="54" cy="15" r="1.3" fill="#212121"/></svg>'
-            },
-            {
-                name: 'Parasaurio',
-                desc: 'Tiene una cresta larga en la cabeza y come hojas y plantas.',
-                icon: '<svg viewBox="0 0 80 80" width="76" height="76" aria-hidden="true"><path fill="#C2185B" stroke="#212121" stroke-width="2.5" stroke-linejoin="round" d="M10 52l11-7c6-4 13-5 20-3l7-14c-6-4-13-6-20-4 4-6 13-8 21-4 5 3 8 8 7 14l7 4v6H52v18h-7V50H32v12h-6V50l-16 5z"/><circle cx="51" cy="31" r="2.5" fill="#FFFFFF"/><circle cx="52" cy="31" r="1.3" fill="#212121"/></svg>'
-            },
-            {
-                name: 'Anquilosaurio',
-                desc: 'Tiene una capa dura en el lomo, una bola en la cola y come plantas.',
-                icon: '<svg viewBox="0 0 80 80" width="76" height="76" aria-hidden="true"><path fill="#6D4C41" stroke="#212121" stroke-width="2.5" stroke-linejoin="round" d="M16 48l10-2c4-10 15-16 27-14 8 1 14 6 16 14v6H56v10h-7V52H35v10h-7V52H16z"/><circle cx="12" cy="48" r="6" fill="#FFB300" stroke="#212121" stroke-width="2.5"/><path fill="#FFF8E1" stroke="#212121" stroke-width="1.8" d="M32 35l3-6 3 5zm10-2l3-6 3 6zm10 2l3-6 3 6z"/><circle cx="62" cy="43" r="2.5" fill="#FFFFFF"/><circle cx="63" cy="43" r="1.3" fill="#212121"/></svg>'
-            },
-            {
-                name: 'Espinosaurio',
-                desc: 'Tiene una aleta grande en la espalda, le gusta el agua y come peces.',
-                icon: '<svg viewBox="0 0 80 80" width="76" height="76" aria-hidden="true"><path fill="#FFCA28" stroke="#212121" stroke-width="2.5" stroke-linejoin="round" d="M24 40c2-18 11-26 20-26s14 10 12 26z"/><path fill="#D32F2F" stroke="#212121" stroke-width="2.5" stroke-linejoin="round" d="M8 50l13-7c8-3 18-4 28-3l23-3c3 0 5 2 5 5s-2 4-5 4H54v18h-7V50H35v14h-7V50l-20 4z"/><circle cx="62" cy="40" r="2.5" fill="#FFFFFF"/><circle cx="63" cy="40" r="1.3" fill="#212121"/></svg>'
-            },
-            {
-                name: 'Brontosaurio',
-                desc: 'Es enorme y tranquilo, tiene cuello largo y come muchas plantas.',
-                icon: '<svg viewBox="0 0 80 80" width="76" height="76" aria-hidden="true"><path fill="#5E35B1" stroke="#212121" stroke-width="2.5" stroke-linejoin="round" d="M8 54l12-7c6-4 15-5 23-3l9-22c2-4 7-6 11-4s6 6 3 10l-4 3-8 21v14h-7V52H31v14h-7V52L8 57z"/><circle cx="58" cy="21" r="2.5" fill="#FFFFFF"/><circle cx="59" cy="21" r="1.3" fill="#212121"/></svg>'
-            },
-            {
-                name: 'Bebé dino',
-                desc: 'Es chiquito, sale del huevo y come hojitas tiernas.',
-                icon: '<svg viewBox="0 0 80 80" width="76" height="76" aria-hidden="true"><path fill="#FF7043" stroke="#212121" stroke-width="2.5" stroke-linejoin="round" d="M29 36c0-9 5-15 11-15s11 6 11 15v6H29z"/><circle cx="36" cy="30" r="2.5" fill="#FFFFFF"/><circle cx="36.5" cy="30" r="1.3" fill="#212121"/><circle cx="44" cy="30" r="2.5" fill="#FFFFFF"/><circle cx="44.5" cy="30" r="1.3" fill="#212121"/><path fill="#FFF8E1" stroke="#212121" stroke-width="2.5" stroke-linejoin="round" d="M21 40l7 5 6-5 6 5 6-5 7 5c1 14-7 24-16 24S20 54 21 40z"/></svg>'
-            }
+            { name: 'Tiranosaurio', desc: 'Dinosaurio grande, camina en dos patas y come carne.', icon: '🦖' },
+            { name: 'Triceratops', desc: 'Tiene tres cuernos en la cara y come plantas.', icon: '🦕' },
+            { name: 'Estegosaurio', desc: 'Tiene placas en la espalda y come plantas.', icon: '🦴' },
+            { name: 'Diplodocus', desc: 'Tiene cuello y cola muy largos y come hojas.', icon: '🌿' }
         ];
 
-        function renderLearnTab(tabType) {
-            const banner = document.getElementById('colorLearnBanner');
-            if (banner) {
-                banner.style.display = 'none';
-                banner.innerText = '';
-                banner.classList.remove('green-active');
+        function switchLearnTab(tabType, event) {
+            stopAllSpeechAndTimers(true);
+            const activeToken = sessionToken;
+
+            document.querySelectorAll('#colorsLearnView .cat-btn').forEach(b => {
+                b.classList.remove('active-cat');
+                b.setAttribute('aria-pressed', 'false');
+            });
+            const btn = event && event.currentTarget ? event.currentTarget : null;
+            if (btn) {
+                btn.classList.add('active-cat');
+                btn.setAttribute('aria-pressed', 'true');
             }
+
+            const gridContainer = document.getElementById('learnGridContainer');
+            const drawPanel = document.getElementById('learnDrawPanel');
+            const numbersPanel = document.getElementById('numbersLearnPanel');
+            if (numbersPanel) numbersPanel.style.display = (tabType === 'numeros') ? 'block' : 'none';
+
+            if (tabType === 'numeros') {
+                if (gridContainer) gridContainer.style.display = 'none';
+                if (drawPanel) drawPanel.style.display = 'none';
+                renderNumbers100();
+                speak('Números del 1 al 100.', { token: activeToken });
+                return;
+            }
+
+            if (tabType === 'dibujar') {
+                if (gridContainer) gridContainer.style.display = 'none';
+                if (drawPanel) drawPanel.style.display = 'block';
+                setTimeout(() => {
+                    if (activeToken !== sessionToken) return;
+                    initDrawCanvas();
+                    updateDrawLetter(activeToken);
+                }, 50);
+                return;
+            }
+
+            if (drawPanel) drawPanel.style.display = 'none';
+            if (numbersPanel) numbersPanel.style.display = 'none';
+            if (gridContainer) gridContainer.style.display = 'block';
+
+            renderLearnTab(tabType);
+            if (tabType === 'colores') speak('Colores. Vamos a escuchar los colores.', { token: activeToken });
+            else if (tabType === 'transporte') speak('Transportes. Vamos a conocer los medios de transporte.', { token: activeToken });
+            else if (tabType === 'abecedario') speak('Abecedario. Vamos a escuchar las letras.', { token: activeToken });
+            else if (tabType === 'dinosaurios') speak('Dinosaurios. Vamos a conocer los dinosaurios.', { token: activeToken });
+        }
+
+        function renderLearnTab(tabType) {
             const grid = document.getElementById('learnGrid');
             if (!grid) return;
             grid.innerHTML = '';
 
-            function seleccionarTarjeta(card, bannerText, speechText) {
+            function seleccionarTarjeta(card, speechText) {
                 const activeToken = sessionToken;
                 grid.querySelectorAll('.grid-card.completed').forEach(el => {
                     el.classList.remove('completed');
@@ -2606,15 +2277,7 @@
                 });
                 card.classList.add('completed');
                 card.setAttribute('aria-pressed', 'true');
-
-                if (banner) {
-                    banner.style.display = 'none';
-                    banner.classList.remove('green-active');
-                    banner.innerText = '';
-                }
-                if (typeof speak === 'function') {
-                    speak(speechText, { token: activeToken });
-                }
+                speak(speechText, { token: activeToken });
             }
 
             if (tabType === 'colores') {
@@ -2624,10 +2287,7 @@
                     card.className = 'grid-card';
                     card.setAttribute('aria-pressed', 'false');
                     card.setAttribute('aria-label', item.name + '. ' + item.desc);
-                    card.onclick = () => {
-                        const msg = item.name + '. ' + item.desc;
-                        seleccionarTarjeta(card, item.name + ': ' + item.desc, msg);
-                    };
+                    card.onclick = () => seleccionarTarjeta(card, item.name + '. ' + item.desc);
                     card.innerHTML = `
                         <span class="card-top-label">${item.name}</span>
                         <div style="width: 60px; height: 60px; background: ${item.hex}; border-radius: 50%; border: 3px solid #FFFFFF;"></div>
@@ -2641,15 +2301,9 @@
                     card.className = 'grid-card';
                     card.setAttribute('aria-pressed', 'false');
                     card.setAttribute('aria-label', item.name + '. ' + item.desc);
-                    card.onclick = () => {
-                        const msg = item.name + '. ' + item.desc;
-                        seleccionarTarjeta(card, msg, msg);
-                    };
+                    card.onclick = () => seleccionarTarjeta(card, item.name + '. ' + item.desc);
                     const iconContent = item.isSvg ? item.icon : `<span class="item-icon" aria-hidden="true">${item.icon}</span>`;
-                    card.innerHTML = `
-                        <span class="card-top-label">${item.name}</span>
-                        ${iconContent}
-                    `;
+                    card.innerHTML = `<span class="card-top-label">${item.name}</span>${iconContent}`;
                     grid.appendChild(card);
                 });
             } else if (tabType === 'abecedario') {
@@ -2660,9 +2314,7 @@
                     card.style.minHeight = '165px';
                     card.setAttribute('aria-pressed', 'false');
                     card.setAttribute('aria-label', item.speechText);
-                    card.onclick = () => {
-                        seleccionarTarjeta(card, item.speechText, item.speechText);
-                    };
+                    card.onclick = () => seleccionarTarjeta(card, item.speechText);
                     const iconContent = item.isSvg ? item.icon : `<div class="item-icon" aria-hidden="true" style="font-size: 3.2rem; margin: 4px 0;">${item.icon}</div>`;
                     card.innerHTML = `
                         <span class="card-top-label" style="color: var(--vivid-cyan); font-size: 1.9rem; padding: 2px 14px; margin-bottom: 2px;">${item.char}</span>
@@ -2677,10 +2329,7 @@
                     card.className = 'grid-card';
                     card.setAttribute('aria-pressed', 'false');
                     card.setAttribute('aria-label', item.name + '. ' + item.desc);
-                    card.onclick = () => {
-                        const msg = item.name + '. ' + item.desc;
-                        seleccionarTarjeta(card, msg, msg);
-                    };
+                    card.onclick = () => seleccionarTarjeta(card, item.name + '. ' + item.desc);
                     card.innerHTML = `
                         <span class="card-top-label">${item.name}</span>
                         <span class="item-icon" aria-hidden="true">${item.icon}</span>
@@ -2694,27 +2343,21 @@
             const activeToken = sessionToken;
             if (buttonEl) {
                 const yaEstabaMarcada = buttonEl.classList.contains('completed');
-
                 document.querySelectorAll('#parkView .item-card').forEach(card => {
                     card.classList.remove('completed');
                     card.setAttribute('aria-pressed', 'false');
                 });
-
                 if (!yaEstabaMarcada) {
                     buttonEl.classList.add('completed');
                     buttonEl.setAttribute('aria-pressed', 'true');
                 }
             }
-
             const banner = document.getElementById('parkBanner');
             if (banner) {
                 banner.style.display = 'block';
                 banner.textContent = message;
             }
-
-            if (typeof speak === 'function') {
-                speak(message, { token: activeToken });
-            }
+            speak(message, { token: activeToken });
         }
 
         const animalDatabase = [
@@ -2734,35 +2377,13 @@
             { name: 'Mono', gender: 'el', icon: '🐵', action: 'El mono trepa por los árboles.' },
             { name: 'Jirafa', gender: 'la', icon: '🦒', action: 'La jirafa es un animal muy alto.' },
             { name: 'Oso', gender: 'el', icon: '🐻', action: 'El oso camina por el bosque.' },
-            { name: 'Tigre', gender: 'el', icon: '🐯', action: 'El tigre tiene rayas hermosas.' },
-            { name: 'Cebra', gender: 'la', icon: '🦓', action: 'La cebra tiene rayas blancas y negras.' },
             { name: 'Pez', gender: 'el', icon: '🐠', action: 'El pez nada feliz bajo el agua.' },
             { name: 'Ballena', gender: 'la', icon: '🐳', action: 'La ballena nada por el mar profundo.' },
             { name: 'Delfín', gender: 'el', icon: '🐬', action: 'El delfín salta sobre las olas del agua.' },
-            { name: 'Tiburón', gender: 'el', icon: '🦈', action: 'El tiburón nada en el mar.' },
-            { name: 'Ratón', gender: 'el', icon: '🐭', action: 'El ratón es pequeño y curioso.' },
-            { name: 'Zorro', gender: 'el', icon: '🦊', action: 'El zorro camina por el bosque.' },
-            { name: 'Koala', gender: 'el', icon: '🐨', action: 'El koala descansa en los árboles.' },
-            { name: 'Panda', gender: 'el', icon: '🐼', action: 'El oso panda come bambú.' },
-            { name: 'Rinoceronte', gender: 'el', icon: '🦏', action: 'El rinoceronte camina fuerte.' },
-            { name: 'Hipopótamo', gender: 'el', icon: '🦛', action: 'El hipopótamo nada en el río.' },
-            { name: 'Canguro', gender: 'el', icon: '🦘', action: 'El canguro salta muy alto.' },
-            { name: 'Búho', gender: 'el', icon: '🦉', action: 'El búho abre sus grandes ojos de noche.' },
-            { name: 'Rana', gender: 'la', icon: '🐸', action: 'La rana salta sobre las hojas.' },
-            { name: 'Pingüino', gender: 'el', icon: '🐧', action: 'El pingüino camina en el hielo.' },
-            { name: 'Camello', gender: 'el', icon: '🐪', action: 'El camello camina por el desierto.' },
-            { name: 'Serpiente', gender: 'la', icon: '🐍', action: 'La serpiente se desliza suavemente.' },
-            { name: 'Águila', gender: 'la', icon: '🦅', action: 'El águila vuela alto en el cielo.' },
-            { name: 'Pulpo', gender: 'el', icon: '🐙', action: 'El pulpo vive bajo el mar.' },
-            { name: 'Cangrejo', gender: 'el', icon: '🦀', action: 'El cangrejo camina en la arena.' },
-            { name: 'Mariposa', gender: 'la', icon: '🦋', action: 'La mariposa vuela de flor en flor.' },
-            { name: 'Abeja', gender: 'la', icon: '🐝', action: 'La abeja vuela entre las flores.' },
-            { name: 'Caracol', gender: 'el', icon: '🐌', action: 'El caracol avanza muy despacito.' }
+            { name: 'Rana', gender: 'la', icon: '🐸', action: 'La rana salta sobre las hojas.' }
         ];
 
         function renderAnimals() {
-            const banner = document.getElementById('animalBanner');
-            if (banner) { banner.style.display = 'none'; banner.innerText = ''; }
             const grid = document.getElementById('animalsGrid');
             if (!grid) return;
             grid.innerHTML = '';
@@ -2779,7 +2400,7 @@
                     });
                     card.classList.add('completed');
                     card.setAttribute('aria-pressed', 'true');
-                    selectAnimal(animal);
+                    speak(`${animal.name}. ${animal.action}`, { token: sessionToken });
                 };
                 card.innerHTML = `
                     <span class="card-top-label">${animal.name}</span>
@@ -2789,16 +2410,6 @@
             });
         }
 
-        function selectAnimal(animal) {
-            const text = `${animal.name}. ${animal.action}`;
-            const banner = document.getElementById('animalBanner');
-            if (banner) {
-                banner.innerText = '';
-                banner.style.display = 'none';
-            }
-            speak(text, { token: sessionToken });
-        }
-
         const foodDatabase = [
             { name: 'Plátano', icon: '🍌', category: 'fruta', desc: 'Plátano dulce y rico.' },
             { name: 'Manzana', icon: '🍎', category: 'fruta', desc: 'Manzana roja crujiente.' },
@@ -2806,62 +2417,21 @@
             { name: 'Naranja', icon: '🍊', category: 'fruta', desc: 'Naranja jugosa.' },
             { name: 'Uvas', icon: '🍇', category: 'fruta', desc: 'Uvas dulces.' },
             { name: 'Sandía', icon: '🍉', category: 'fruta', desc: 'Sandía fresca.' },
-            { name: 'Pera', icon: '🍐', category: 'fruta', desc: 'Pera suave y jugosa.' },
-            { name: 'Kiwi', icon: '🥝', category: 'fruta', desc: 'Kiwi fresco y saludable.' },
-            { name: 'Piña', icon: '🍍', category: 'fruta', desc: 'Piña tropical muy dulce.' },
-            { name: 'Melón', icon: '🍈', category: 'fruta', desc: 'Melón fresco y jugoso.' },
-            { name: 'Cereza', icon: '🍒', category: 'fruta', desc: 'Cerezas rojas y ricas.' },
-            { name: 'Melocotón', icon: '🍑', category: 'fruta', desc: 'Melocotón tierno y jugoso.' },
-            { name: 'Limón', icon: '🍋', category: 'fruta', desc: 'Limón fresco y cítrico.' },
-            { name: 'Mandarina', icon: '🍊', category: 'fruta', desc: 'Mandarina fácil de pelar.' },
-            { name: 'Arándanos', icon: '🫐', category: 'fruta', desc: 'Arándanos dulces y pequeños.' },
-            { name: 'Mango', icon: '🥭', category: 'fruta', desc: 'Mango tropical delicioso.' },
             { name: 'Lechuga', icon: '🥬', category: 'verdura', desc: 'Lechuga fresca para ensaladas.' },
             { name: 'Tomate', icon: '🍅', category: 'verdura', desc: 'Tomate rojo y fresco.' },
             { name: 'Zanahoria', icon: '🥕', category: 'verdura', desc: 'Zanahoria crujiente y sana.' },
             { name: 'Brócoli', icon: '🥦', category: 'verdura', desc: 'Brócoli verde nutritivo.' },
-            { name: 'Patata', icon: '🥔', category: 'verdura', desc: 'Patata rica y nutritiva.' },
-            { name: 'Calabaza', icon: '🎃', category: 'verdura', desc: 'Calabaza dulce y suave.' },
-            { name: 'Maíz', icon: '🌽', category: 'verdura', desc: 'Maíz tierno y dulce.' },
-            { name: 'Palta', icon: '🥑', category: 'verdura', desc: 'Palta cremosa y saludable.' },
-            { name: 'Pepino', icon: '🥒', category: 'verdura', desc: 'Pepino fresco y crujiente.' },
-            { name: 'Berenjena', icon: '🍆', category: 'verdura', desc: 'Berenjena suave y nutritiva.' },
-            { name: 'Ajo', icon: '🧄', category: 'verdura', desc: 'Ajo para dar sabor a las comidas.' },
-            { name: 'Cebolla', icon: '🧅', category: 'verdura', desc: 'Cebolla fresca para cocinar.' },
-            { name: 'Carne', icon: '🥩', category: 'carne', desc: 'Carne de res tierna y rica.' },
+            { name: 'Carne', icon: '🥩', category: 'carne', desc: 'Carne tierna y rica.' },
             { name: 'Pollo', icon: '🍗', category: 'carne', desc: 'Pollo tierno y sabroso.' },
-            { name: 'Jamón', icon: '🥓', category: 'carne', desc: 'Jamón rico y salado.' },
-            { name: 'Salchicha', icon: '🌭', category: 'carne', desc: 'Salchicha rica.' },
-            { name: 'Chuleta', icon: '🍖', category: 'carne', desc: 'Chuleta jugosa.' },
-            { name: 'Hamburguesa', icon: '🍔', category: 'carne', desc: 'Hamburguesa sabrosa.' },
             { name: 'Pescado', icon: '🐟', category: 'pescado', desc: 'Pescado fresco del mar.' },
-            { name: 'Atún', icon: '🍣', category: 'pescado', desc: 'Atún fresco y nutritivo.' },
             { name: 'Camarón', icon: '🍤', category: 'pescado', desc: 'Camarón sabroso.' },
-            { name: 'Langosta', icon: '🦞', category: 'pescado', desc: 'Langosta del mar.' },
-            { name: 'Cangrejo', icon: '🦀', category: 'pescado', desc: 'Cangrejo marino.' },
-            { name: 'Ostras', icon: '🦪', category: 'pescado', desc: 'Mariscos frescos.' },
             { name: 'Sopa', icon: '🍲', category: 'comida', desc: 'Sopa calentita y reconfortante.' },
             { name: 'Arroz', icon: '🍚', category: 'comida', desc: 'Arroz blanco calentito.' },
-            { name: 'Puré', icon: '🥔', category: 'comida', desc: 'Puré suave y cremoso.' },
             { name: 'Pasta', icon: '🍝', category: 'comida', desc: 'Pasta rica con salsa.' },
-            { name: 'Pizza', icon: '🍕', category: 'comida', desc: 'Porción de pizza rica.' },
-            { name: 'Huevo', icon: '🍳', category: 'comida', desc: 'Huevo frito nutritivo.' },
-            { name: 'Pan', icon: '🍞', category: 'comida', desc: 'Pan tierno y fresco.' },
-            { name: 'Yogur', icon: '🥛', category: 'comida', desc: 'Yogur suave y fresco.' },
-            { name: 'Agua', icon: '🥤', category: 'comida', desc: 'Agua fresca para hidratarse.' },
-            { name: 'Jugo', icon: '🧃', category: 'comida', desc: 'Jugo dulce de fruta.' },
-            { name: 'Queso', icon: '🧀', category: 'comida', desc: 'Queso rico y cremoso.' },
-            { name: 'Helado', icon: '🍨', category: 'comida', desc: 'Helado dulce y refrescante.' },
-            { name: 'Tarta', icon: '🎂', category: 'comida', desc: 'Tarta dulce de celebración.' },
-            { name: 'Galletas', icon: '🍪', category: 'comida', desc: 'Galletas dulces y crujientes.' },
-            { name: 'Chocolate', icon: '🍫', category: 'comida', desc: 'Chocolate dulce y rico.' },
-            { name: 'Café', icon: '☕', category: 'comida', desc: 'Café calentito.' },
-            { name: 'Té', icon: '🫖', category: 'comida', desc: 'Té caliente y relajante.' }
+            { name: 'Pan', icon: '🍞', category: 'comida', desc: 'Pan tierno y fresco.' }
         ];
 
         function renderFood(category) {
-            const banner = document.getElementById('foodBanner');
-            if (banner) { banner.style.display = 'none'; banner.innerText = ''; }
             const grid = document.getElementById('foodGrid');
             if (!grid) return;
             grid.innerHTML = '';
@@ -2879,7 +2449,7 @@
                     });
                     card.classList.add('completed');
                     card.setAttribute('aria-pressed', 'true');
-                    selectFoodItem(item);
+                    speak(`${item.name}. ${item.desc}`, { token: sessionToken });
                 };
                 card.innerHTML = `
                     <span class="card-top-label">${item.name}</span>
@@ -2906,16 +2476,6 @@
             renderFood(category);
         }
 
-        function selectFoodItem(item) {
-            const text = item.name + '. ' + item.desc;
-            const banner = document.getElementById('foodBanner');
-            if (banner) {
-                banner.innerText = '';
-                banner.style.display = 'none';
-            }
-            speak(text, { token: sessionToken });
-        }
-
         function renderNumbers100() {
             const grid = document.getElementById('numbersGrid100');
             if (!grid) return;
@@ -2928,9 +2488,7 @@
                 box.onclick = () => {
                     const activeToken = sessionToken;
                     box.classList.add('number-active');
-                    setTimeout(() => {
-                        box.classList.remove('number-active');
-                    }, 500);
+                    setTimeout(() => box.classList.remove('number-active'), 500);
                     speak('Número ' + i, { token: activeToken });
                 };
                 box.innerHTML = '<span>' + i + '</span>';
@@ -2938,176 +2496,92 @@
             }
         }
 
-        const stories = {
-            aeropuerto: [
-                {
-                    icon: '✈️',
-                    title: '¡Despegue desde Uruguay!',
-                    text: 'Abróchense los cinturones porque empieza el viaje. Desde Uruguay, la Mani despega hacia las nubes para cruzar todo el océano Atlántico. Cada hora de vuelo la acerca un poco más a Gran Canaria y a un reencuentro que lleva mucho tiempo esperando.'
-                },
-                {
-                    icon: '🛫👩🏻‍🦯',
-                    title: '¡Aterrizaje y abrazo gigante!',
-                    text: 'Las ruedas tocan la pista de Gran Canaria y la emoción sube al máximo. Al cruzar la puerta del aeropuerto con su bastón listo para caminar, la Mani ve a Néstor saltando de alegría con los brazos abiertos. ¡Se funden en un abrazo enorme que lo dice todo!'
-                },
-                {
-                    icon: '👦🏻🛝',
-                    title: '¡A jugar sin parar!',
-                    text: 'Empiezan días llenos de acción y alegría. Néstor y la Mani salen a explorar cada rincón bajo el sol: juegan, se ríen a carcajadas y convierten cada paseo al aire libre en un recuerdo inolvidable.'
-                },
-                {
-                    icon: '🫂✨',
-                    title: 'Magia que viaja de punta a punta.',
-                    text: 'Uruguay y Gran Canaria quedan en lados distintos del océano, pero para Néstor y la Mani no existen las distancias. Su cariño es el puente más fuerte del mundo y cada momento juntos es un tesoro que guardan para siempre.'
-                }
-            ],
-            parque: [
-                {
-                    icon: '☀️🏝️',
-                    title: '¡Tarde de sol y pura energía!',
-                    text: 'Bajo el cielo luminoso de Gran Canaria, arranca un paseo lleno de movimiento y alegría. Néstor y la Mani salen a disfrutar del aire libre con pilas cargadas y mil ganas de pasarlo en grande.'
-                },
-                {
-                    icon: '👩🏻‍🦯👦🏻',
-                    title: '¡Paso firme hacia la aventura!',
-                    text: 'Con su bastón listo para guiar el camino, la Mani camina junto a Néstor hacia el sector de juegos. Van avanzando entre charlas y risas, listos para que empiece la diversión.'
-                },
-                {
-                    icon: '🎠🌳',
-                    title: '¡Columpios, brisa y carcajadas!',
-                    text: 'Se suben a los columpios y se balancean sintiendo la brisa fresca pasar. Entre vaivenes, juegos y bromas, la tarde se vuelve pura chispa y diversión sin pausas.'
-                },
-                {
-                    icon: '💛🏡',
-                    title: '¡Vuelta a casa con sonrisa gigante!',
-                    text: 'Al terminar la jornada de juegos, regresan a casa felices y contentos, guardando cada instante de esta aventura y sintiendo lo especial que es estar siempre juntos.'
-                }
-            ],
-            recuerdos: [
-                {
-                    icon: '🎞️❤️',
-                    title: '¡A buscar recuerdos en la pantalla!',
-                    text: 'Néstor y la Mani preparan la pantalla y se lanzan a revisar sus carpetas de fotos y videos. ¡Qué emoción ver aparecer tantos paseos y viajes llenos de color y movimiento!'
-                },
-                {
-                    icon: '📽️✨',
-                    title: '¡Rebobinando hacia la diversión!',
-                    text: 'Suenan los videos y aparecen las voces, las carcajadas y los sonidos de otros días. ¡Parece magia: en un instante vuelven a estar ahí, viviendo la escena otra vez!'
-                },
-                {
-                    icon: '📸🔍',
-                    title: '¡Descubriendo momentos súper divertidos!',
-                    text: 'Observan cada foto y se ríen con los detalles curiosos, las poses graciosas y esos abrazos enormes que quedaron congelados en el tiempo.'
-                },
-                {
-                    icon: '🫂🌟',
-                    title: '¡Corazón contento y listo para más!',
-                    text: 'Cierran la pantalla felices y con el ánimo arriba, sabiendo que tienen montones de recuerdos lindos esperándolos para revivir cuando pinten las ganas.'
-                }
-            ],
-            cucaracha: [
-                {
-                    icon: '🪳👀',
-                    title: '¡Aparición sorpresa a toda velocidad!',
-                    text: '¡De la nada aparece una cucaracha corriendo como si tuviera prisa! Pasa zigzagueando por el piso a toda marcha y convierte un momento tranquilo en una escena súper movida.'
-                },
-                {
-                    icon: '😮💨',
-                    title: '¡A seguirle el paso!',
-                    text: '¡No se escapa tan fácil! Néstor y la Mani salen tras ella entre miradas cómplices y movimientos rápidos, tratando de adivinar hacia dónde va a doblar en el próximo segundo.'
-                },
-                {
-                    icon: '😂👏',
-                    title: '¡Giros, fintas y mucha acción!',
-                    text: 'La cucaracha acelera, cambia de dirección y se esconde en un abrir y cerrar de ojos, haciendo que la persecución sea pura adrenalina y diversión.'
-                },
-                {
-                    icon: '💛😄',
-                    title: '¡Final resuelto y a reírse un rato!',
-                    text: 'Cuando por fin todo queda bajo control, la tensión se transforma en alivio y risas. ¡Otra anécdota más para contar en el equipo de Néstor y la Mani!'
-                }
-            ],
-            distancia: [
-                {
-                    icon: '💻🌐',
-                    title: '¡Conectando de lado a lado!',
-                    text: '¡Hoy la aventura viaja por la pantalla! Néstor y la Mani se conectan desde lejos para acortar el camino y armar un plan súper entretenido sin importar dónde esté cada uno.'
-                },
-                {
-                    icon: '👋😄',
-                    title: '¡Hola, qué alegría verte!',
-                    text: '¡Aparecen en pantalla y arranca la diversión! Entre saludos entusiastas y caras felices, la distancia desaparece en un segundo y parece que estuvieran uno al lado del otro.'
-                },
-                {
-                    icon: '💬✨',
-                    title: '¡Charlas, juegos y mil anécdotas!',
-                    text: 'Se cuentan cosas del día, se ríen con ocurrencias y comparten momentos llenos de chispa. ¡La pantalla se llena de energía buena y ganas de seguir conversando!'
-                },
-                {
-                    icon: '🫂💛',
-                    title: '¡Hasta el próximo encuentro!',
-                    text: 'Se despiden con una sonrisa enorme y el corazón contento, guardando la alegría de haber estado cerca a pesar de la distancia y soñando con el próximo reencuentro.'
-                }
-            ]
-        };
-
-        const anticipations = {
-            medico: [
-                { icon: '🏠', title: 'Antes de salir', text: 'Hoy vamos a ir al médico. Un adulto me acompaña. Podemos preparar lo que vamos a llevar y salir de casa.' },
-                { icon: '🚗', title: 'Llegamos al consultorio', text: 'Entramos al consultorio. Puede haber otras personas. A veces hay que esperar un ratito. Puedo sentarme cerca del adulto que me acompaña.' },
-                { icon: '🪑', title: 'Mientras esperamos', text: 'Mientras esperamos puedo mirar un cuento, jugar con algo que traje o simplemente descansar. Cuando llegue mi turno, el adulto me avisa.' },
-                { icon: '🩺', title: 'Durante la consulta', text: 'El médico puede hablar conmigo, escuchar mi corazón, mirar mis oídos o mi garganta. Puede usar instrumentos que todavía no conozco. El adulto puede explicarme qué va a hacer.' },
-                { icon: '💚', title: 'Puedo decir lo que necesito', text: 'Si algo me molesta, me asusta o necesito parar, puedo decirlo, señalarlo o pedir ayuda. Podemos hacer una pausa y el adulto me acompaña.' },
-                { icon: '🏡', title: 'La visita termina', text: 'Cuando termina la consulta, nos despedimos. Después salimos del consultorio y volvemos a casa o vamos al siguiente lugar.' }
-            ],
-            super: [
-                { icon: '📝', title: 'Preparamos la salida', text: 'Vamos a ir al supermercado con un adulto. Podemos llevar una lista o pensar qué cosas necesitamos comprar.' },
-                { icon: '🛒', title: 'Entramos al supermercado', text: 'Al entrar podemos ver luces, personas, carros y escuchar diferentes sonidos. Nos quedamos cerca del adulto que nos acompaña.' },
-                { icon: '🥫', title: 'Buscamos lo que necesitamos', text: 'Recorremos algunos pasillos y buscamos los productos. Podemos poner algunas cosas en el carrito o mirar mientras el adulto compra.' },
-                { icon: '🔊', title: 'Llegamos a la caja', text: 'En la caja puede haber una fila. Esperamos nuestro turno. Podemos escuchar pitidos cuando pasan los productos y ver cómo los guardan en las bolsas.' },
-                { icon: '💚', title: 'Si necesito una pausa', text: 'Si hay mucho ruido, luces o personas, puedo avisar o pedir ayuda. El adulto puede acompañarme a un lugar más tranquilo si es posible.' },
-                { icon: '🏡', title: 'Terminamos las compras', text: 'Cuando pagamos, salimos del supermercado con el adulto. Volvemos a casa o seguimos con otra actividad.' }
-            ],
-            coche: [
-                { icon: '🎒', title: 'Nos preparamos', text: 'Vamos a viajar en coche. Antes de salir, preparo lo que quiero llevar y voy hasta el vehículo con un adulto.' },
-                { icon: '🚗', title: 'Subimos al coche', text: 'Abro la puerta con ayuda si la necesito y me siento en mi lugar. El adulto comprueba que esté bien sentado.' },
-                { icon: '💺', title: 'Nos abrochamos', text: 'Antes de comenzar, el adulto coloca y ajusta mi cinturón de seguridad. El coche no empieza el viaje hasta que todos estamos preparados.' },
-                { icon: '🪟', title: 'Durante el viaje', text: 'El coche se mueve y puedo ver casas, árboles y otros vehículos por la ventana. También puedo escuchar el motor, la música o los sonidos de la calle.' },
-                { icon: '💚', title: 'Si algo me incomoda', text: 'Si necesito algo, puedo avisar al adulto. El conductor buscará un lugar seguro para detenerse si hace falta. No abrimos la puerta ni nos soltamos del cinturón mientras el coche está en marcha.' },
-                { icon: '🏁', title: 'Llegamos', text: 'Cuando el coche se detiene en el destino, el adulto me avisa. Esperamos y bajamos cuando sea seguro. El viaje terminó.' }
-            ],
-            pasear: [
-                { icon: '👟', title: 'Nos preparamos para salir', text: 'Vamos a salir a pasear. Podemos elegir ropa cómoda y calzado. Un adulto nos acompaña durante el paseo.' },
-                { icon: '🚶', title: 'Salimos y caminamos', text: 'Caminamos por la vereda junto al adulto. Podemos ver personas, vehículos, árboles y escuchar sonidos de la calle.' },
-                { icon: '🌳', title: 'Llegamos al lugar', text: 'Podemos llegar a una plaza, una rambla o un lugar que elegimos. Allí podemos mirar, caminar, jugar o sentarnos un rato.' },
-                { icon: '🛝', title: 'Elegimos qué hacer', text: 'Podemos probar un juego, observar lo que pasa o descansar. No tenemos que hacer todas las actividades. Podemos elegir entre las opciones disponibles.' },
-                { icon: '💚', title: 'Podemos descansar', text: 'Si me canso, necesito agua o quiero parar, puedo avisar al adulto. Buscamos un lugar adecuado para descansar.' },
-                { icon: '🏡', title: 'Volvemos', text: 'Cuando llega el momento de terminar el paseo, el adulto me avisa. Volvemos a casa o al lugar que sigue en nuestro día.' }
-            ],
-            playa: [
-                { icon: '🎒', title: 'Preparamos las cosas', text: 'Vamos a ir a la playa. Preparamos una mochila con toalla, agua, protector solar y ropa para cambiarnos. Un adulto nos ayuda.' },
-                { icon: '🏖️', title: 'Llegamos a la playa', text: 'En la playa podemos ver arena, agua, sombrillas y personas. Podemos escuchar el viento, las voces y las olas.' },
-                { icon: '🧴', title: 'Nos cuidamos del sol', text: 'Un adulto nos ayuda a poner protector solar y a buscar sombra cuando la necesitamos. Podemos tomar agua y descansar.' },
-                { icon: '🪣', title: 'Jugamos en la arena', text: 'Podemos usar un balde y una pala, hacer dibujos o construir con arena. Si no quiero tocar la arena, puedo jugar de otra manera.' },
-                { icon: '🌊', title: 'Cerca del agua', text: 'El agua puede estar fría y las olas pueden moverse y hacer ruido. Solo nos acercamos al agua con un adulto y siguiendo sus indicaciones. No tenemos que entrar si no queremos.' },
-                { icon: '👕', title: 'Terminamos la visita', text: 'Cuando llega el momento de irnos, nos limpiamos la arena, nos cambiamos si hace falta y guardamos las cosas. Después volvemos con el adulto.' }
-            ],
-            pelo: [
-                { icon: '🏠', title: 'Vamos a la peluquería', text: 'Hoy vamos a cortarnos el pelo. Un adulto nos acompaña. Podemos llevar un juguete, auriculares u otro objeto que nos ayude a sentirnos cómodos.' },
-                { icon: '🚪', title: 'Entramos y esperamos', text: 'Al entrar podemos ver espejos, sillas, personas y herramientas. Puede haber secadores o máquinas que hacen ruido. Esperamos nuestro turno.' },
-                { icon: '💺', title: 'Nos sentamos', text: 'Cuando llega nuestro turno, nos sentamos en la silla. La persona que corta el pelo puede poner una capa sobre nuestros hombros. Podemos preguntar o pedir que nos expliquen.' },
-                { icon: '✂️', title: 'Empieza el corte', text: 'Pueden usar tijeras, peine o máquina. Podemos sentir que nos tocan la cabeza y que caen pelitos. La máquina puede hacer ruido y vibrar.' },
-                { icon: '💚', title: 'Puedo pedir una pausa', text: 'Si algo me molesta, puedo avisar, señalar o pedir una pausa. El adulto puede ayudarme a explicar lo que necesito.' },
-                { icon: '🪮', title: 'Terminamos', text: 'Cuando el corte termina, nos sacan la capa y limpian los pelitos. Nos despedimos y salimos de la peluquería.' }
-            ],
-            dormir: [
-                { icon: '🌙', title: 'Se acerca la hora de dormir', text: 'Cuando llega la noche, empieza nuestra rutina para descansar. Podemos guardar los juguetes y prepararnos para ir a la cama.' },
-                { icon: '👕', title: 'Nos ponemos el pijama', text: 'Vamos al dormitorio o al baño y nos ponemos el pijama. Podemos elegir uno que nos resulte cómodo.' },
-                { icon: '🪥', title: 'Nos lavamos los dientes', text: 'Vamos al baño. Ponemos pasta en el cepillo con ayuda si la necesitamos y nos cepillamos los dientes.' },
-                { icon: '📖', title: 'Un momento tranquilo', text: 'Podemos mirar un cuento, escuchar una canción suave o conversar un ratito. Cada familia puede tener una rutina diferente.' },
-                { icon: '🛏️', title: 'Nos acomodamos en la cama', text: 'Vamos a nuestra cama, buscamos una posición cómoda y podemos tener cerca nuestro objeto favorito si lo usamos para descansar.' },
-                { icon: '💚', title: 'Si necesito algo', text: 'Si tengo sed, miedo, necesito ir al baño o quiero llamar a un adulto, puedo avisar. El adulto me ayudará.' }
-            ]
+        /* Historias de anticipación (incluye Tienda 'super' y lectura dedicada) */
+        const anticipationData = {
+            medico: {
+                title: 'Voy al médico',
+                intro: 'Hoy vamos a ir al médico. Un adulto me acompaña. Podemos preparar lo que vamos a llevar y salir de casa.',
+                scenes: [
+                    { icon: '🏠', text: 'Hoy vamos a ir al médico. Un adulto me acompaña. Podemos preparar lo que vamos a llevar y salir de casa.' },
+                    { icon: '🪑', text: 'Entramos al consultorio. Puede haber otras personas. A veces hay que esperar un ratito. Puedo sentarme cerca del adulto que me acompaña.' },
+                    { icon: '📖', text: 'Mientras esperamos puedo mirar un cuento, jugar con algo que traje o simplemente descansar. Cuando llegue mi turno, el adulto me avisa.' },
+                    { icon: '🩺', text: 'El médico puede hablar conmigo, escuchar mi corazón, mirar mis oídos o mi garganta. Puede usar instrumentos que todavía no conozco. El adulto puede explicarme qué va a hacer.' },
+                    { icon: '🙋‍♂️', text: 'Si algo me molesta, me asusta o necesito parar, puedo decirlo, señalarlo o pedir ayuda. Podemos hacer una pausa y el adulto me acompaña.' },
+                    { icon: '👋', text: 'Cuando termina la consulta, nos despedimos. Después salimos del consultorio y volvemos a casa o vamos al siguiente lugar.' }
+                ]
+            },
+            super: {
+                title: 'Voy al supermercado',
+                intro: 'Vamos a ir al supermercado con un adulto. Podemos llevar una lista o pensar qué cosas necesitamos comprar.',
+                scenes: [
+                    { icon: '📝', text: 'Vamos a ir al supermercado con un adulto. Podemos llevar una lista o pensar qué cosas necesitamos comprar.' },
+                    { icon: '🛒', text: 'Al entrar podemos ver luces, personas, carros y escuchar diferentes sonidos. Nos quedamos cerca del adulto que nos acompaña.' },
+                    { icon: '🧺', text: 'Recorremos algunos pasillos y buscamos los productos. Podemos poner algunas cosas en el carrito o mirar mientras el adulto compra.' },
+                    { icon: '🛍️', text: 'En la caja puede haber una fila. Esperamos nuestro turno. Podemos escuchar pitidos cuando pasan los productos y ver cómo los guardan en las bolsas.' },
+                    { icon: '⏸️', text: 'Si hay mucho ruido, luces o personas, puedo avisar o pedir ayuda. El adulto puede acompañarme a un lugar más tranquilo si es posible.' },
+                    { icon: '🏡', text: 'Cuando pagamos, salimos del supermercado con el adulto. Volvemos a casa o seguimos con otra actividad.' }
+                ]
+            },
+            coche: {
+                title: 'Viajamos en coche',
+                intro: 'Vamos a viajar en coche. Antes de salir, preparo lo que quiero llevar y voy hasta el vehículo con un adulto.',
+                scenes: [
+                    { icon: '🎒', text: 'Vamos a viajar en coche. Antes de salir, preparo lo que quiero llevar y voy hasta el vehículo con un adulto.' },
+                    { icon: '🚗', text: 'Abro la puerta con ayuda si la necesito y me siento en mi lugar. El adulto comprueba que esté bien sentado.' },
+                    { icon: '🔒', text: 'Antes de comenzar, el adulto coloca y ajusta mi cinturón de seguridad. El coche no empieza el viaje hasta que todos estamos preparados.' },
+                    { icon: '🪟', text: 'El coche se mueve y puedo ver casas, árboles y otros vehículos por la ventana. También puedo escuchar el motor, la música o los sonidos de la calle.' },
+                    { icon: '🛑', text: 'Si necesito algo, puedo avisar al adulto. El conductor buscará un lugar seguro para detenerse si hace falta. No abrimos la puerta ni nos soltamos del cinturón mientras el coche está en marcha.' },
+                    { icon: '🏁', text: 'Cuando el coche se detiene en el destino, el adulto me avisa. Esperamos y bajamos cuando sea seguro. El viaje terminó.' }
+                ]
+            },
+            pasear: {
+                title: 'Salimos a pasear',
+                intro: 'Vamos a salir a pasear. Podemos elegir ropa cómoda y calzado. Un adulto nos acompaña durante el paseo.',
+                scenes: [
+                    { icon: '👟', text: 'Vamos a salir a pasear. Podemos elegir ropa cómoda y calzado. Un adulto nos acompaña durante el paseo.' },
+                    { icon: '🌳', text: 'Caminamos por la vereda junto al adulto. Podemos ver personas, vehículos, árboles y escuchar sonidos de la calle.' },
+                    { icon: '🏞️', text: 'Podemos llegar a una plaza, una rambla o un lugar que elegimos. Allí podemos mirar, caminar, jugar o sentarnos un rato.' },
+                    { icon: '🎯', text: 'Podemos probar un juego, observar lo que pasa o descansar. No tenemos que hacer todas las actividades. Podemos elegir entre las opciones disponibles.' },
+                    { icon: '🪑', text: 'Si me canso, necesito agua o quiero parar, puedo avisar al adulto. Buscamos un lugar adecuado para descansar.' },
+                    { icon: '🏡', text: 'Cuando llega el momento de terminar el paseo, el adulto me avisa. Volvemos a casa o al lugar que sigue en nuestro día.' }
+                ]
+            },
+            playa: {
+                title: 'Vamos a la playa',
+                intro: 'Vamos a ir a la playa. Preparamos una mochila con toalla, agua, protector solar y ropa para cambiarnos. Un adulto nos ayuda.',
+                scenes: [
+                    { icon: '🎒', text: 'Vamos a ir a la playa. Preparamos una mochila con toalla, agua, protector solar y ropa para cambiarnos. Un adulto nos ayuda.' },
+                    { icon: '🏖️', text: 'En la playa podemos ver arena, agua, sombrillas y personas. Podemos escuchar el viento, las voces y las olas.' },
+                    { icon: '🧴', text: 'Un adulto nos ayuda a poner protector solar y a buscar sombra cuando la necesitamos. Podemos tomar agua y descansar.' },
+                    { icon: '🪣', text: 'Podemos usar un balde y una pala, hacer dibujos o construir con arena. Si no quiero tocar la arena, puedo jugar de otra manera.' },
+                    { icon: '🌊', text: 'El agua puede estar fría y las olas pueden moverse y hacer ruido. Solo nos acercamos al agua con un adulto y siguiendo sus indicaciones. No tenemos que entrar si no queremos.' },
+                    { icon: '🧺', text: 'Cuando llega el momento de irnos, nos limpiamos la arena, nos cambiamos si hace falta y guardamos las cosas. Después volvemos con el adulto.' }
+                ]
+            },
+            pelo: {
+                title: 'Vamos a la peluquería',
+                intro: 'Hoy vamos a cortarnos el pelo. Un adulto nos acompaña. Podemos llevar un juguete, auriculares u otro objeto que nos ayude a sentirnos cómodos.',
+                scenes: [
+                    { icon: '🎧', text: 'Hoy vamos a cortarnos el pelo. Un adulto nos acompaña. Podemos llevar un juguete, auriculares u otro objeto que nos ayude a sentirnos cómodos.' },
+                    { icon: '🪞', text: 'Al entrar podemos ver espejos, sillas, personas y herramientas. Puede haber secadores o máquinas que hacen ruido. Esperamos nuestro turno.' },
+                    { icon: '💺', text: 'Cuando llega nuestro turno, nos sentamos en la silla. La persona que corta el pelo puede poner una capa sobre nuestros hombros. Podemos preguntar o pedir que nos expliquen.' },
+                    { icon: '✂️', text: 'Pueden usar tijeras, peine o máquina. Podemos sentir que nos tocan la cabeza y que caen pelitos. La máquina puede hacer ruido y vibrar.' },
+                    { icon: '✋', text: 'Si algo me molesta, puedo avisar, señalar o pedir una pausa. El adulto puede ayudarme a explicar lo que necesito.' },
+                    { icon: '✨', text: 'Cuando el corte termina, nos sacan la capa y limpian los pelitos. Nos despedimos y salimos de la peluquería.' }
+                ]
+            },
+            dormir: {
+                title: 'Nos vamos a dormir',
+                intro: 'Cuando llega la noche, empieza nuestra rutina para descansar. Podemos guardar los juguetes y prepararnos para ir a la cama.',
+                scenes: [
+                    { icon: '🌙', text: 'Cuando llega la noche, empieza nuestra rutina para descansar. Podemos guardar los juguetes y prepararnos para ir a la cama.' },
+                    { icon: '👕', text: 'Vamos al dormitorio o al baño y nos ponemos el pijama. Podemos elegir uno que nos resulte cómodo.' },
+                    { icon: '🪥', text: 'Vamos al baño. Ponemos pasta en el cepillo con ayuda si la necesitamos y nos cepillamos los dientes.' },
+                    { icon: '📖', text: 'Podemos mirar un cuento, escuchar una canción suave o conversar un ratito. Cada familia puede tener una rutina diferente.' },
+                    { icon: '🛏️', text: 'Vamos a nuestra cama, buscamos una posición cómoda y podemos tener cerca nuestro objeto favorito si lo usamos para descansar.' },
+                    { icon: '💙', text: 'Si tengo sed, miedo, necesito ir al baño o quiero llamar a un adulto, puedo avisar. El adulto me ayudará.' }
+                ]
+            }
         };
 
         let currentAnticipationKey = 'medico';
@@ -3120,7 +2594,13 @@
             anticipationPlaying = false;
             anticipationPaused = false;
             anticipationToken++;
-            stopAllSpeechAndTimers(false);
+            clearSpeechKeepAlive();
+            try {
+                if ('speechSynthesis' in window) {
+                    if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+                    window.speechSynthesis.cancel();
+                }
+            } catch (e) {}
             syncAnticipationAudioButton();
         }
 
@@ -3136,53 +2616,185 @@
             }
         }
 
-        function playAnticipationFrom(index) {
-            const scenes = anticipations[currentAnticipationKey] || [];
-            if (!scenes.length) return;
+        function getAnticipationSceneSpeech(scene) {
+            return scene.title ? `${scene.title}. ${scene.text}` : scene.text;
+        }
+
+        function renderAnticipationScenes(key) {
+            const container = document.getElementById('anticipateContent');
+            const data = anticipationData[key] || anticipationData.medico;
+            if (!container || !data) return;
+
+            const cardsHtml = data.scenes.map((scene, idx) => `
+                <button type="button" class="anticipation-card${idx === 0 ? ' selected-scene' : ''}" onclick="selectAnticipationScene('${key}', ${idx})" aria-pressed="${idx === 0}">
+                    ${scene.title ? `<span class="scene-title">${scene.title}</span>` : ''}
+                    <span class="scene-icon" aria-hidden="true">${scene.icon}</span>
+                    <p>${scene.text}</p>
+                </button>
+            `).join('');
+
+            container.innerHTML = `
+                <div class="audiobook-controls">
+                    <button type="button" class="action-btn" id="anticipationAudioToggle" onclick="toggleAnticipationAudio()">
+                        <span aria-hidden="true">▶</span> Escuchar
+                    </button>
+                </div>
+                <div class="anticipation-grid">${cardsHtml}</div>
+            `;
+            syncAnticipationAudioButton();
+        }
+
+        function selectAnticipationScene(key, index) {
+            stopAnticipationAudio();
+            const activeToken = sessionToken;
+            const data = anticipationData[key];
+            const scene = data && data.scenes ? data.scenes[index] : null;
+            if (!scene) return;
+
+            const cards = document.querySelectorAll('#anticipateView .anticipation-card');
+            cards.forEach((card, i) => {
+                const selected = i === index;
+                card.classList.toggle('selected-scene', selected);
+                card.setAttribute('aria-pressed', String(selected));
+            });
+
+            speak(getAnticipationSceneSpeech(scene), { token: activeToken });
+        }
+
+        function readFullAnticipation(key) {
+            const data = anticipationData[key] || anticipationData[currentAnticipationKey];
+            if (!data) return;
             anticipationPlaying = true;
             anticipationPaused = false;
-            anticipationIndex = Math.max(0, Math.min(index, scenes.length - 1));
+            anticipationIndex = 0;
             const token = ++anticipationToken;
             const activeSession = sessionToken;
             syncAnticipationAudioButton();
-            const readNext = () => {
+
+            const readScene = () => {
                 if (!anticipationPlaying || anticipationPaused || token !== anticipationToken || activeSession !== sessionToken) return;
-                if (anticipationIndex >= scenes.length) {
+                if (anticipationIndex >= data.scenes.length) {
                     anticipationPlaying = false;
                     anticipationPaused = false;
-                    document.querySelectorAll('#anticipateView .anticipation-card').forEach(c => c.classList.remove('selected-scene'));
                     syncAnticipationAudioButton();
                     return;
                 }
                 const idx = anticipationIndex;
-                const scene = scenes[idx];
-                const cards = document.querySelectorAll('#anticipateView .anticipation-card');
-                cards.forEach((card, i) => card.classList.toggle('selected-scene', i === idx));
-                speak(scene.title + '. ' + scene.text, { token: activeSession, onEnd: () => {
-                    if (!anticipationPlaying || anticipationPaused || token !== anticipationToken) return;
-                    anticipationIndex = idx + 1;
-                    setTimeout(readNext, 450);
-                }});
+                const scene = data.scenes[idx];
+                document.querySelectorAll('#anticipateView .anticipation-card').forEach((card, i) => {
+                    card.classList.toggle('selected-scene', i === idx);
+                });
+                speak(getAnticipationSceneSpeech(scene), {
+                    token: activeSession,
+                    onEnd: () => {
+                        if (!anticipationPlaying || anticipationPaused || token !== anticipationToken) return;
+                        anticipationIndex = idx + 1;
+                        setTimeout(readScene, 400);
+                    }
+                });
             };
-            readNext();
+            readScene();
         }
 
         function toggleAnticipationAudio() {
             if (!anticipationPlaying) {
-                playAnticipationFrom(0);
+                readFullAnticipation(currentAnticipationKey);
                 return;
             }
             if (!anticipationPaused) {
                 anticipationPaused = true;
-                anticipationPlaying = true;
                 anticipationToken++;
-                stopAllSpeechAndTimers(false);
+                clearSpeechKeepAlive();
+                try {
+                    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+                } catch (e) {}
             } else {
-                playAnticipationFrom(anticipationIndex);
-                return;
+                anticipationPaused = false;
+                const data = anticipationData[currentAnticipationKey];
+                const token = ++anticipationToken;
+                const activeSession = sessionToken;
+                const readScene = () => {
+                    if (!anticipationPlaying || anticipationPaused || token !== anticipationToken || activeSession !== sessionToken) return;
+                    if (!data || anticipationIndex >= data.scenes.length) {
+                        anticipationPlaying = false;
+                        anticipationPaused = false;
+                        syncAnticipationAudioButton();
+                        return;
+                    }
+                    const idx = anticipationIndex;
+                    const scene = data.scenes[idx];
+                    document.querySelectorAll('#anticipateView .anticipation-card').forEach((card, i) => {
+                        card.classList.toggle('selected-scene', i === idx);
+                    });
+                    speak(getAnticipationSceneSpeech(scene), {
+                        token: activeSession,
+                        onEnd: () => {
+                            if (!anticipationPlaying || anticipationPaused || token !== anticipationToken) return;
+                            anticipationIndex = idx + 1;
+                            setTimeout(readScene, 400);
+                        }
+                    });
+                };
+                readScene();
             }
             syncAnticipationAudioButton();
         }
+
+        function loadAnticipation(key, event, externalToken = null) {
+            stopAnticipationAudio();
+            if (event && event.currentTarget) {
+                stopAllSpeechAndTimers(true);
+            }
+            const activeToken = externalToken !== null ? externalToken : sessionToken;
+            const validKey = anticipationData[key] ? key : 'medico';
+            currentAnticipationKey = validKey;
+
+            document.querySelectorAll('#anticipateView .cat-btn').forEach(btn => {
+                const isSelected = btn.id === `tab-${validKey}`;
+                btn.classList.toggle('active-cat', isSelected);
+                btn.setAttribute('aria-pressed', String(isSelected));
+            });
+
+            renderAnticipationScenes(validKey);
+            const data = anticipationData[validKey];
+            if (data) {
+                speak(`${data.title}. ${data.intro}`, { token: activeToken });
+            }
+        }
+
+        /* Cuentos y aventuras (textos literales completos sin etiquetas Escena 1..4) */
+        const stories = {
+            aeropuerto: [
+                { icon: '✈️', title: '¡Despegue desde Uruguay!', text: 'Abróchense los cinturones porque empieza el viaje. Desde Uruguay, la Mani despega hacia las nubes para cruzar todo el océano Atlántico. Cada hora de vuelo la acerca un poco más a Gran Canaria y a un reencuentro que lleva mucho tiempo esperando.' },
+                { icon: '🛫👩🏻‍🦯', title: '¡Aterrizaje y abrazo gigante!', text: 'Las ruedas tocan la pista de Gran Canaria y la emoción sube al máximo. Al cruzar la puerta del aeropuerto con su bastón listo para caminar, la Mani ve a Néstor saltando de alegría con los brazos abiertos. ¡Se funden en un abrazo enorme que lo dice todo!' },
+                { icon: '👦🏻🛝', title: '¡A jugar sin parar!', text: 'Empiezan días llenos de acción y alegría. Néstor y la Mani salen a explorar cada rincón bajo el sol: juegan, se ríen a carcajadas y convierten cada paseo al aire libre en un recuerdo inolvidable.' },
+                { icon: '🫂✨', title: 'Magia que viaja de punta a punta.', text: 'Uruguay y Gran Canaria quedan en lados distintos del océano, pero para Néstor y la Mani no existen las distancias. Su cariño es el puente más fuerte del mundo y cada momento juntos es un tesoro que guardan para siempre.' }
+            ],
+            parque: [
+                { icon: '☀️🏝️', title: '¡Tarde de sol y pura energía!', text: 'Bajo el cielo luminoso de Gran Canaria, arranca un paseo lleno de movimiento y alegría. Néstor y la Mani salen a disfrutar del aire libre con pilas cargadas y mil ganas de pasarlo en grande.' },
+                { icon: '🎠👩🏻‍🦯', title: '¡Paso firme hacia la aventura!', text: 'Con su bastón listo para guiar el camino, la Mani camina junto a Néstor hacia el sector de juegos. Van avanzando entre charlas y risas, listos para que empiece la diversión.' },
+                { icon: '🎠🌳', title: '¡Columpios, brisa y carcajadas!', text: 'Se suben a los columpios y se balancean sintiendo la brisa fresca pasar. Entre vaivenes, juegos y bromas, la tarde se vuelve pura chispa y diversión sin pausas.' },
+                { icon: '💛🏡', title: '¡Vuelta a casa con sonrisa gigante!', text: 'Al terminar la jornada de juegos, regresan a casa felices y contentos, guardando cada instante de esta aventura y sintiendo lo especial que es estar siempre juntos.' }
+            ],
+            recuerdos: [
+                { icon: '🎞️❤️', title: '¡A buscar recuerdos en la pantalla!', text: 'Néstor y la Mani preparan la pantalla y se lanzan a revisar sus carpetas de fotos y videos. ¡Qué emoción ver aparecer tantos paseos y viajes llenos de color y movimiento!' },
+                { icon: '⏪🔊', title: '¡Rebobinando hacia la diversión!', text: 'Suenan los videos y aparecen las voces, las carcajadas y los sonidos de otros días. ¡Parece magia: en un instante vuelven a estar ahí, viviendo la escena otra vez!' },
+                { icon: '😂📸', title: '¡Descubriendo momentos súper divertidos!', text: 'Observan cada foto y se ríen con los detalles curiosos, las poses graciosas y esos abrazos enormes que quedaron congelados en el tiempo.' },
+                { icon: '🫂🌟', title: '¡Corazón contento y listo para más!', text: 'Cierran la pantalla felices y con el ánimo arriba, sabiendo que tienen montones de recuerdos lindos esperándolos para revivir cuando pinten las ganas.' }
+            ],
+            cucaracha: [
+                { icon: '🪳👀', title: '¡Aparición sorpresa a toda velocidad!', text: '¡De la nada aparece una cucaracha corriendo como si tuviera prisa! Pasa zigzagueando por el piso a toda marcha y convierte un momento tranquilo en una escena súper movida.' },
+                { icon: '🏃‍♂️💨', title: '¡A seguirle el paso!', text: '¡No se escapa tan fácil! Néstor y la Mani salen tras ella entre miradas cómplices y movimientos rápidos, tratando de adivinar hacia dónde va a doblar en el próximo segundo.' },
+                { icon: '⚡🌀', title: '¡Giros, fintas y mucha acción!', text: 'La cucaracha acelera, cambia de dirección y se esconde en un abrir y cerrar de ojos, haciendo que la persecución sea pura adrenalina y diversión.' },
+                { icon: '😂👏', title: '¡Final resuelto y a reírse un rato!', text: 'Cuando por fin todo queda bajo control, la tensión se transforma en alivio y risas. ¡Otra anécdota más para contar en el equipo de Néstor y la Mani!' }
+            ],
+            distancia: [
+                { icon: '💻🌐', title: '¡Conectando de lado a lado!', text: '¡Hoy la aventura viaja por la pantalla! Néstor y la Mani se conectan desde lejos para acortar el camino y armar un plan súper entretenido sin importar dónde esté cada uno.' },
+                { icon: '👋😄', title: '¡Hola, qué alegría verte!', text: '¡Aparecen en pantalla y arranca la diversión! Entre saludos entusiastas y caras felices, la distancia desaparece en un segundo y parece que estuvieran uno al lado del otro.' },
+                { icon: '🎉💬', title: '¡Charlas, juegos y mil anécdotas!', text: 'Se cuentan cosas del día, se ríen con ocurrencias y comparten momentos llenos de chispa. ¡La pantalla se llena de energía buena y ganas de seguir conversando!' },
+                { icon: '🫂💛', title: '¡Hasta el próximo encuentro!', text: 'Se despiden con una sonrisa enorme y el corazón contento, guardando la alegría de haber estado cerca a pesar de la distancia y soñando con el próximo reencuentro.' }
+            ]
+        };
 
         let currentStoryKey = 'aeropuerto';
         let currentStoryIndex = 0;
@@ -3207,32 +2819,24 @@
 
         function updateStoryStatus(message) {
             const statusEl = document.getElementById('storyAudioStatus');
-            if (statusEl) {
-                statusEl.textContent = message;
-            }
+            if (statusEl) statusEl.textContent = message;
         }
 
         function syncStoryToggleButton() {
             const btn = document.querySelector('#storyView .story-toggle-btn');
             if (!btn) return;
-
             const storyTitle = getStoryHeadingLabel(currentStoryKey);
-
             if (isPlayingFullStory && !isStoryPaused) {
                 btn.innerHTML = `<span aria-hidden="true">⏸</span> Pausa`;
                 btn.setAttribute('aria-label', `Pausa. Pausar ${storyTitle}.`);
-                btn.classList.remove('is-paused');
-                btn.classList.add('is-playing');
             } else {
                 btn.innerHTML = `<span aria-hidden="true">▶️</span> Escuchar`;
                 btn.setAttribute('aria-label', `Escuchar ${storyTitle}.`);
-                btn.classList.remove('is-playing', 'is-paused');
             }
         }
 
         function highlightStoryCard(idx) {
-            const cards = document.querySelectorAll('#storyView .adventure-scene-card');
-            cards.forEach((card, i) => {
+            document.querySelectorAll('#storyView .adventure-scene-card').forEach((card, i) => {
                 card.classList.toggle('active-scene', i === idx);
             });
         }
@@ -3253,9 +2857,7 @@
             }
             try {
                 if ('speechSynthesis' in window) {
-                    if (window.speechSynthesis.paused) {
-                        window.speechSynthesis.resume();
-                    }
+                    if (window.speechSynthesis.paused) window.speechSynthesis.resume();
                     window.speechSynthesis.cancel();
                 }
             } catch (e) {}
@@ -3269,7 +2871,6 @@
                 playFullStory(0, activeToken);
                 return;
             }
-
             if (!isStoryPaused) {
                 isStoryPaused = true;
                 clearStoryChunkTimer();
@@ -3277,65 +2878,22 @@
                     clearTimeout(storyVisualTimer);
                     storyVisualTimer = null;
                 }
-                if (storySceneStartTime > 0 && storySceneDurationMs > 0) {
-                    const elapsed = Date.now() - storySceneStartTime;
-                    storyRemainingMs = Math.max(1200, storySceneDurationMs - elapsed);
-                }
                 storyPausedSceneIndex = currentStoryIndex;
-
                 clearSpeechKeepAlive();
                 try {
-                    if ('speechSynthesis' in window) {
-                        window.speechSynthesis.cancel();
-                    }
+                    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
                 } catch (e) {}
-
                 updateStoryStatus('Lectura en pausa.');
                 syncStoryToggleButton();
             } else {
-                const resumeIndex = storyPausedSceneIndex;
-                playFullStory(resumeIndex, activeToken);
+                playFullStory(storyPausedSceneIndex, activeToken);
             }
-        }
-
-        function splitStoryIntoChunks(text) {
-            const cleaned = (text || '')
-                .replace(/\s+/g, ' ')
-                .trim();
-            if (!cleaned) return [];
-
-            const rawParts = cleaned.match(/[^.!?…]+[.!?…]*/g) || [cleaned];
-            const chunks = [];
-
-            rawParts.forEach(part => {
-                const trimmed = part.trim();
-                if (!trimmed) return;
-                if (trimmed.length <= 145) {
-                    chunks.push(trimmed);
-                } else {
-                    const subParts = trimmed.split(/,\s+/);
-                    let current = '';
-                    subParts.forEach(sub => {
-                        const candidate = current ? `${current}, ${sub}` : sub;
-                        if (candidate.length <= 145) {
-                            current = candidate;
-                        } else {
-                            if (current) chunks.push(current);
-                            current = sub;
-                        }
-                    });
-                    if (current) chunks.push(current);
-                }
-            });
-
-            return chunks.length ? chunks : [cleaned];
         }
 
         function playFullStory(startIndex = 0, activeToken = sessionToken) {
             const activeKey = stories[currentStoryKey] ? currentStoryKey : 'aeropuerto';
             const scenes = stories[activeKey];
             if (!Array.isArray(scenes) || !scenes.length) return;
-
             const safeStartIndex = Math.max(0, Math.min(startIndex, scenes.length - 1));
 
             clearStoryChunkTimer();
@@ -3346,9 +2904,7 @@
             clearSpeechKeepAlive();
             try {
                 if ('speechSynthesis' in window) {
-                    if (window.speechSynthesis.paused) {
-                        window.speechSynthesis.resume();
-                    }
+                    if (window.speechSynthesis.paused) window.speechSynthesis.resume();
                     window.speechSynthesis.cancel();
                 }
             } catch (e) {}
@@ -3357,93 +2913,38 @@
             const token = storyPlaybackToken;
             isPlayingFullStory = true;
             isStoryPaused = false;
-            storyPausedSceneIndex = safeStartIndex;
-            storyRemainingMs = 0;
-
             updateStoryStatus(`Leyendo ${getStoryHeadingLabel(activeKey)}.`);
             syncStoryToggleButton();
 
-            const finishStory = () => {
-                clearStoryChunkTimer();
-                if (activeToken !== sessionToken || token !== storyPlaybackToken || currentStoryKey !== activeKey) return;
-                clearSpeechKeepAlive();
-                isPlayingFullStory = false;
-                isStoryPaused = false;
-                storyPausedSceneIndex = 0;
-                storyRemainingMs = 0;
-                storySceneStartTime = 0;
-                storySceneDurationMs = 0;
-                updateStoryStatus('Lectura finalizada.');
-                syncStoryToggleButton();
-            };
-
-            const readChunks = (sceneIdx, chunks, chunkIdx) => {
-                clearStoryChunkTimer();
-                if (!isPlayingFullStory || isStoryPaused || activeToken !== sessionToken || token !== storyPlaybackToken || currentStoryKey !== activeKey) return;
-
-                if (chunkIdx >= chunks.length) {
-                    storyVisualTimer = setTimeout(() => {
-                        readSceneAt(sceneIdx + 1);
-                    }, 500);
-                    return;
-                }
-
-                const chunkText = chunks[chunkIdx];
-                let movedNext = false;
-
-                const advanceChunk = () => {
-                    if (movedNext) return;
-                    movedNext = true;
-                    clearStoryChunkTimer();
-                    if (!isPlayingFullStory || isStoryPaused || activeToken !== sessionToken || token !== storyPlaybackToken || currentStoryKey !== activeKey) return;
-                    readChunks(sceneIdx, chunks, chunkIdx + 1);
-                };
-
-                const estimatedMs = Math.max(2500, chunkText.length * 85 + 1400);
-                storyChunkTimer = setTimeout(advanceChunk, estimatedMs);
-
-                speak(chunkText, {
-                    cancelPrevious: false,
-                    token: activeToken,
-                    onEnd: advanceChunk
-                });
-            };
-
             const readSceneAt = (idx) => {
-                clearStoryChunkTimer();
                 if (!isPlayingFullStory || isStoryPaused || activeToken !== sessionToken || token !== storyPlaybackToken || currentStoryKey !== activeKey) return;
                 if (idx >= scenes.length) {
-                    finishStory();
+                    isPlayingFullStory = false;
+                    isStoryPaused = false;
+                    updateStoryStatus('Lectura finalizada.');
+                    syncStoryToggleButton();
                     return;
                 }
-
                 currentStoryIndex = idx;
                 storyPausedSceneIndex = idx;
                 highlightStoryCard(idx);
-
                 const scene = scenes[idx];
-                const titleChunks = splitStoryIntoChunks(scene.title);
-                const bodyChunks = splitStoryIntoChunks(scene.text);
-                const allChunks = [...titleChunks, ...bodyChunks];
-
-                readChunks(idx, allChunks, 0);
+                speak(`${scene.title}. ${scene.text}`, {
+                    token: activeToken,
+                    onEnd: () => {
+                        if (!isPlayingFullStory || isStoryPaused || token !== storyPlaybackToken) return;
+                        storyVisualTimer = setTimeout(() => readSceneAt(idx + 1), 450);
+                    }
+                });
             };
 
             readSceneAt(safeStartIndex);
         }
 
         function loadStory(storyKey, event, externalToken = null) {
-            stopAllSpeechAndTimers(externalToken === null);
+            stopStoryAudio();
+            if (event && event.currentTarget) stopAllSpeechAndTimers(true);
             const activeToken = externalToken !== null ? externalToken : sessionToken;
-
-            isPlayingFullStory = false;
-            isStoryPaused = false;
-            storyPausedSceneIndex = 0;
-            storyRemainingMs = 0;
-            storySceneStartTime = 0;
-            storySceneDurationMs = 0;
-            storyPlaybackToken++;
-
             currentStoryKey = stories[storyKey] ? storyKey : 'aeropuerto';
             currentStoryIndex = 0;
 
@@ -3464,20 +2965,14 @@
             const storyTitle = getStoryHeadingLabel(currentStoryKey);
             const scenes = stories[currentStoryKey] || [];
 
-            const storyBlock = document.createElement('section');
-            storyBlock.className = 'story-panel';
-            storyBlock.setAttribute('aria-label', `Historia: ${storyTitle}`);
-
             const controls = document.createElement('div');
             controls.className = 'audiobook-controls';
-            controls.setAttribute('role', 'group');
-            controls.setAttribute('aria-label', `Control de lectura de ${storyTitle}`);
             controls.innerHTML = `
                 <button type="button" class="action-btn story-toggle-btn" onclick="toggleStoryAudio()" aria-label="Escuchar ${storyTitle}.">
                     <span aria-hidden="true">▶️</span> Escuchar
                 </button>
             `;
-            storyBlock.appendChild(controls);
+            container.appendChild(controls);
 
             const grid = document.createElement('div');
             grid.className = 'adventures-grid';
@@ -3491,9 +2986,7 @@
                     stopStoryAudio();
                     currentStoryIndex = idx;
                     highlightStoryCard(idx);
-                    if (typeof speak === 'function') {
-                        speak(`${scene.title}. ${scene.text}`, { token: sessionToken });
-                    }
+                    speak(`${scene.title}. ${scene.text}`, { token: sessionToken });
                 };
                 card.innerHTML = `
                     <span class="adventure-scene-title">${scene.title}</span>
@@ -3503,88 +2996,25 @@
                 grid.appendChild(card);
             });
 
-            storyBlock.appendChild(grid);
+            container.appendChild(grid);
 
             const liveStatus = document.createElement('p');
             liveStatus.id = 'storyAudioStatus';
             liveStatus.className = 'sr-only';
             liveStatus.setAttribute('aria-live', 'polite');
-            storyBlock.appendChild(liveStatus);
+            container.appendChild(liveStatus);
 
-            container.appendChild(storyBlock);
             syncStoryToggleButton();
-
-            if (event && event.currentTarget) {
-                const label = event.currentTarget.getAttribute('aria-label');
-                if (label && typeof speak === 'function') {
-                    speak(label, { token: activeToken });
-                }
-            }
-        }
-
-        function loadAnticipation(anticipateKey, event, externalToken = null) {
-            stopAnticipationAudio();
-            if (event && event.currentTarget) stopAllSpeechAndTimers(true);
-            const activeToken = externalToken !== null ? externalToken : sessionToken;
-            currentAnticipationKey = anticipations[anticipateKey] ? anticipateKey : 'medico';
-
-            if (event && event.currentTarget) {
-                document.querySelectorAll('#anticipateView .cat-btn').forEach(t => {
-                    t.classList.remove('active-cat');
-                    t.setAttribute('aria-pressed', 'false');
-                });
-                event.currentTarget.classList.add('active-cat');
-                event.currentTarget.setAttribute('aria-pressed', 'true');
-            }
-
-            const container = document.getElementById('anticipateContent');
-            if (!container) return;
-            container.innerHTML = '';
-
-            const controls = document.createElement('div');
-            controls.className = 'audiobook-controls';
-            controls.innerHTML = '<button type="button" class="action-btn" id="anticipationAudioToggle" onclick="toggleAnticipationAudio()"><span aria-hidden="true">▶</span> Escuchar</button>';
-            container.appendChild(controls);
-
-            const grid = document.createElement('div');
-            grid.className = 'anticipation-grid';
-
-            anticipations[currentAnticipationKey].forEach((scene, idx) => {
-                const card = document.createElement('button');
-                card.type = 'button';
-                card.className = 'anticipation-card';
-                card.setAttribute('aria-label', scene.title + '. ' + scene.text);
-
-                card.onclick = () => {
-                    stopAnticipationAudio();
-                    document.querySelectorAll('#anticipateView .anticipation-card').forEach(c => {
-                        c.classList.remove('selected-scene');
-                    });
-                    card.classList.add('selected-scene');
-                    speak(scene.title + '. ' + scene.text, { token: sessionToken });
-                };
-
-                card.innerHTML = `
-                    <span class="scene-title">${scene.title}</span>
-                    <span class="scene-icon" aria-hidden="true">${scene.icon}</span>
-                    <p>${scene.text}</p>
-                `;
-                grid.appendChild(card);
-            });
-
-            container.appendChild(grid);
-            syncAnticipationAudioButton();
-
             if (event && event.currentTarget) {
                 const label = event.currentTarget.getAttribute('aria-label');
                 if (label) speak(label, { token: activeToken });
             }
         }
 
+        /* Juegos y retos */
         function switchGameTab(gameKey, event) {
             stopAllSpeechAndTimers(true);
             const activeToken = sessionToken;
-
             if (event && event.currentTarget) {
                 document.querySelectorAll('#gameView .cat-btn').forEach(t => {
                     t.classList.remove('active-cat');
@@ -3596,19 +3026,25 @@
             document.querySelectorAll('.game-panel').forEach(p => p.classList.remove('active-game'));
             const targetPanel = document.getElementById('panel-' + gameKey);
             if (targetPanel) targetPanel.classList.add('active-game');
-            if (gameKey === 'colors') { speak('Colores y formas. Vamos a jugar con colores y formas.', { token: activeToken }); initVividColorsGame(true, activeToken); }
-            if (gameKey === 'memory') { initMemoryRound(activeToken); }
-            if (gameKey === 'series') { speak('Series. Vamos a completar las series.', { token: activeToken }); initSeriesRound(activeToken); }
-            if (gameKey === 'find') { speak('Buscar animal. Vamos a buscar al animal escondido.', { token: activeToken }); initFindAnimalRound(activeToken); }
+
+            if (gameKey === 'colors') {
+                speak('Colores y formas. Vamos a jugar con colores y formas.', { token: activeToken });
+                initVividColorsGame(true, activeToken);
+            } else if (gameKey === 'memory') {
+                initMemoryRound(activeToken);
+            } else if (gameKey === 'series') {
+                speak('Series. Vamos a completar las series.', { token: activeToken });
+                initSeriesRound(activeToken);
+            } else if (gameKey === 'find') {
+                speak('Buscar animal. Vamos a buscar al animal escondido.', { token: activeToken });
+                initFindAnimalRound(activeToken);
+            }
         }
 
         const shapeColors = [
             { name: 'Rojo', hex: '#EF4444' }, { name: 'Azul', hex: '#3B82F6' }, { name: 'Amarillo', hex: '#EAB308' },
             { name: 'Verde', hex: '#22C55E' }, { name: 'Naranja', hex: '#F97316' }, { name: 'Violeta', hex: '#A855F7' },
-            { name: 'Rosa', hex: '#EC4899' }, { name: 'Celeste', hex: '#38BDF8' }, { name: 'Marrón', hex: '#92400E' },
-            { name: 'Blanco', hex: '#F8FAFC' }, { name: 'Negro', hex: '#020617' }, { name: 'Gris', hex: '#64748B' },
-            { name: 'Turquesa', hex: '#14B8A6' }, { name: 'Fucsia', hex: '#D946EF' }, { name: 'Lila', hex: '#C084FC' },
-            { name: 'Azul Marino', hex: '#1E3A8A' }, { name: 'Beige', hex: '#E7D5B8' }
+            { name: 'Rosa', hex: '#EC4899' }, { name: 'Celeste', hex: '#38BDF8' }
         ];
 
         const shapesList = [
@@ -3628,9 +3064,6 @@
             const container = document.getElementById('vividColorOptions');
             if (!container) return;
             container.innerHTML = '';
-
-            const feedbackEl = document.getElementById('gameFeedback');
-            if (feedbackEl) feedbackEl.innerText = '';
 
             const optionsSet = [currentShapeTarget];
             while (optionsSet.length < 6) {
@@ -3655,59 +3088,34 @@
                 btn.onclick = () => checkShapeChoice(item, btn);
                 container.appendChild(btn);
             });
-            updateVividPrompt(shouldSpeakColor, activeToken);
+
+            const capitalizedShapeName = currentShapeTarget.shape.name.charAt(0).toUpperCase() + currentShapeTarget.shape.name.slice(1);
+            const promptEl = document.getElementById('targetPrompt');
+            if (promptEl) promptEl.innerText = `Toca: ${capitalizedShapeName} ${currentShapeTarget.color.name}`;
+            if (shouldSpeakColor) {
+                speak(`Toca ${currentShapeTarget.shape.article} ${currentShapeTarget.shape.name} ${currentShapeTarget.color.name.toLowerCase()}`, { token: activeToken });
+            }
         }
 
         function checkShapeChoice(chosen, btnElement) {
             const activeToken = sessionToken;
             document.querySelectorAll('#vividColorOptions .game-shape-item').forEach(b => {
                 b.classList.remove('selected-correct', 'selected-wrong');
-                b.removeAttribute('aria-current');
-                b.removeAttribute('aria-invalid');
             });
-
-            const feedback = document.getElementById('gameFeedback');
-            const isCorrect =
-                chosen.color.name === currentShapeTarget.color.name &&
-                chosen.shape.type === currentShapeTarget.shape.type;
-
+            const isCorrect = chosen.color.name === currentShapeTarget.color.name && chosen.shape.type === currentShapeTarget.shape.type;
             if (isCorrect) {
-                if (btnElement) {
-                    btnElement.classList.add('selected-correct');
-                    btnElement.setAttribute('aria-current', 'true');
-                }
-                if (feedback) {
-                    feedback.innerText = '';
-                }
+                if (btnElement) btnElement.classList.add('selected-correct');
                 speak('¡Muy bien! Lo hiciste excelente.', { token: activeToken });
                 if (gameNextRoundTimer) clearTimeout(gameNextRoundTimer);
                 gameNextRoundTimer = setTimeout(() => {
                     if (activeToken !== sessionToken) return;
-                    if (feedback) feedback.innerText = '';
                     initVividColorsGame(true, activeToken);
                 }, 2500);
             } else {
-                if (btnElement) {
-                    btnElement.classList.add('selected-wrong');
-                    btnElement.setAttribute('aria-current', 'true');
-                    btnElement.setAttribute('aria-invalid', 'true');
-                }
+                if (btnElement) btnElement.classList.add('selected-wrong');
                 const fullName = `${chosen.shape.name} ${chosen.color.name.toLowerCase()}`;
-                const errorMsg = buildWrongChoiceMessage(fullName, chosen.shape.article, 'Inténtalo otra vez.');
-                if (feedback) {
-                    feedback.innerText = '';
-                }
-                speak(errorMsg, { token: activeToken });
+                speak(buildWrongChoiceMessage(fullName, chosen.shape.article, 'Inténtalo otra vez.'), { token: activeToken });
             }
-        }
-
-        function updateVividPrompt(shouldSpeak = true, activeToken = sessionToken) {
-            if (activeToken !== sessionToken) return;
-            const capitalizedShapeName = currentShapeTarget.shape.name.charAt(0).toUpperCase() + currentShapeTarget.shape.name.slice(1);
-            const promptText = `Toca ${currentShapeTarget.shape.article} ${currentShapeTarget.shape.name} ${currentShapeTarget.color.name.toLowerCase()}`;
-            const promptEl = document.getElementById('targetPrompt');
-            if (promptEl) promptEl.innerText = `Toca: ${capitalizedShapeName} ${currentShapeTarget.color.name}`;
-            if (shouldSpeak) speak(promptText, { token: activeToken });
         }
 
         let memorySet = [];
@@ -3717,7 +3125,6 @@
         function initMemoryRound(activeToken = sessionToken) {
             if (activeToken !== sessionToken) return;
             clearAllPendingTimers();
-
             const shuffled = [...animalDatabase].sort(() => Math.random() - 0.5);
             memorySet = shuffled.slice(0, 3);
             const posPool = [0, 1, 2].sort(() => Math.random() - 0.5);
@@ -3734,34 +3141,18 @@
                     board.appendChild(slot);
                 });
             }
-
             const promptEl = document.getElementById('memoryPrompt');
             if (promptEl) promptEl.innerText = 'Estos son los 3 animales';
-
-            const feedbackEl = document.getElementById('memoryFeedback');
-            if (feedbackEl) feedbackEl.innerText = '';
-
-            const actionArea = document.getElementById('memoryActionArea');
-            if (actionArea) actionArea.style.display = 'flex';
-
             const hideBtn = document.querySelector('#memoryActionArea button:first-child');
             if (hideBtn) hideBtn.style.display = 'none';
-
             const choicesDiv = document.getElementById('memoryChoices');
             if (choicesDiv) choicesDiv.style.display = 'none';
 
-            const animalNames = memorySet
-                .map(item => item.name || '')
-                .filter(Boolean);
-
-            if (typeof speak === 'function') {
-                speak('Juego de memoria. Mira bien los animales. Estos son los tres animales: ' + animalNames.join(', '), { token: activeToken });
-            }
-
+            speak('Juego de memoria. Mira bien los animales: ' + memorySet.map(a => a.name).join(', '), { token: activeToken });
             memoryHideTimeout = setTimeout(() => {
                 if (activeToken !== sessionToken) return;
                 hideTwoAnimals(activeToken);
-            }, 9500);
+            }, 8500);
         }
 
         function renderMemoryBoardState() {
@@ -3787,8 +3178,6 @@
             const promptEl = document.getElementById('memoryPrompt');
             if (promptEl) promptEl.innerText = '¿Qué animal se escondió?';
             speak('Vamos a ver qué animal se escondió.', { token: activeToken });
-            const hideBtn = document.querySelector('#memoryActionArea button:first-child');
-            if (hideBtn) hideBtn.style.display = 'none';
             renderMemoryBoardState();
             const choicesDiv = document.getElementById('memoryChoices');
             if (!choicesDiv) return;
@@ -3796,7 +3185,7 @@
             choicesDiv.style.display = 'flex';
             const usedNames = new Set(memorySet.map(a => a.name));
             const distractors = animalDatabase.filter(a => !usedNames.has(a.name)).sort(() => Math.random() - 0.5).slice(0, 3);
-            const options = [memorySet[hiddenIndices[0]], distractors[0], distractors[1], distractors[2]].sort(() => Math.random() - 0.5);
+            const options = [memorySet[hiddenIndices[0]], ...distractors].sort(() => Math.random() - 0.5);
             options.forEach(item => {
                 const btn = document.createElement('button');
                 btn.type = 'button';
@@ -3811,35 +3200,21 @@
         function checkMemoryChoice(chosen, btnElement) {
             const activeToken = sessionToken;
             if (foundIndices.length >= 1) return;
-
-            document.querySelectorAll('#memoryChoices .choice-btn.wrong-choice').forEach(btn => {
-                btn.classList.remove('wrong-choice');
-                btn.removeAttribute('aria-invalid');
-            });
-
+            document.querySelectorAll('#memoryChoices .choice-btn.wrong-choice').forEach(btn => btn.classList.remove('wrong-choice'));
             const matchedSlotIndex = hiddenIndices.find(idx => memorySet[idx].name === chosen.name && !foundIndices.includes(idx));
-            const feedback = document.getElementById('memoryFeedback');
             if (matchedSlotIndex !== undefined) {
                 foundIndices.push(matchedSlotIndex);
                 btnElement.disabled = true;
-                btnElement.classList.remove('wrong-choice');
-                btnElement.removeAttribute('aria-invalid');
                 renderMemoryBoardState();
-                if (feedback) feedback.innerText = '';
                 speak('¡Muy bien! Lo hiciste excelente.', { token: activeToken });
                 if (gameNextRoundTimer) clearTimeout(gameNextRoundTimer);
                 gameNextRoundTimer = setTimeout(() => {
                     if (activeToken !== sessionToken) return;
                     initMemoryRound(activeToken);
-                }, 3000);
+                }, 2800);
             } else {
-                if (btnElement) {
-                    btnElement.classList.add('wrong-choice');
-                    btnElement.setAttribute('aria-invalid', 'true');
-                }
-                const errorMsg = buildWrongChoiceMessage(chosen.name, chosen.gender, 'Inténtalo otra vez.');
-                if (feedback) feedback.innerText = '';
-                speak(errorMsg, { token: activeToken });
+                if (btnElement) btnElement.classList.add('wrong-choice');
+                speak(buildWrongChoiceMessage(chosen.name, chosen.gender, 'Inténtalo otra vez.'), { token: activeToken });
             }
         }
 
@@ -3873,33 +3248,6 @@
                     { icon: '☀️', name: 'Sol', gender: 'el' },
                     { icon: '🌙', name: 'Luna', gender: 'la' }
                 ]
-            },
-            {
-                seq: ['🚗', '🚌', '🚗', '🚌'],
-                answer: { icon: '🚗', name: 'Auto', gender: 'el' },
-                options: [
-                    { icon: '🚗', name: 'Auto', gender: 'el' },
-                    { icon: '🚲', name: 'Bicicleta', gender: 'la' },
-                    { icon: '✈️', name: 'Avión', gender: 'el' }
-                ]
-            },
-            {
-                seq: ['🔵', '🟡', '🔵', '🟡'],
-                answer: { icon: '🔵', name: 'Círculo azul', gender: 'el' },
-                options: [
-                    { icon: '🔵', name: 'Círculo azul', gender: 'el' },
-                    { icon: '🔴', name: 'Círculo rojo', gender: 'el' },
-                    { icon: '🟢', name: 'Círculo verde', gender: 'el' }
-                ]
-            },
-            {
-                seq: ['⚽', '🏀', '⚽', '🏀'],
-                answer: { icon: '⚽', name: 'Pelota de fútbol', gender: 'la' },
-                options: [
-                    { icon: '⚽', name: 'Pelota de fútbol', gender: 'la' },
-                    { icon: '🎾', name: 'Pelota de tenis', gender: 'la' },
-                    { icon: '🎈', name: 'Globo', gender: 'el' }
-                ]
             }
         ];
 
@@ -3912,8 +3260,6 @@
             lastSeriesIndex = nextIdx;
             currentSeriesIndex = nextIdx;
             const puzzle = seriesPuzzles[currentSeriesIndex];
-            const feedbackEl = document.getElementById('seriesFeedback');
-            if (feedbackEl) feedbackEl.innerText = '';
             const promptEl = document.getElementById('seriesPrompt');
             if (promptEl) promptEl.innerText = '¿Qué elemento continúa la serie?';
             speak('¿Qué elemento continúa la serie?', { token: activeToken });
@@ -3930,11 +3276,11 @@
             mysterySlot.className = 'seq-slot mystery';
             mysterySlot.innerText = '?';
             board.appendChild(mysterySlot);
+
             const choicesDiv = document.getElementById('seriesChoices');
             if (!choicesDiv) return;
             choicesDiv.innerHTML = '';
-            const shuffledOptions = [...puzzle.options].sort(() => Math.random() - 0.5);
-            shuffledOptions.forEach(opt => {
+            [...puzzle.options].sort(() => Math.random() - 0.5).forEach(opt => {
                 const btn = document.createElement('button');
                 btn.type = 'button';
                 btn.className = 'choice-btn';
@@ -3947,15 +3293,9 @@
 
         function checkSeriesChoice(chosen, btnElement) {
             const activeToken = sessionToken;
-            document.querySelectorAll('#seriesChoices .choice-btn.wrong-choice').forEach(btn => {
-                btn.classList.remove('wrong-choice');
-                btn.removeAttribute('aria-invalid');
-            });
-
+            document.querySelectorAll('#seriesChoices .choice-btn.wrong-choice').forEach(btn => btn.classList.remove('wrong-choice'));
             const puzzle = seriesPuzzles[currentSeriesIndex];
-            const feedback = document.getElementById('seriesFeedback');
             if (chosen.name === puzzle.answer.name) {
-                if (feedback) feedback.innerText = '';
                 speak('¡Excelente! Lo hiciste muy bien.', { token: activeToken });
                 if (gameNextRoundTimer) clearTimeout(gameNextRoundTimer);
                 gameNextRoundTimer = setTimeout(() => {
@@ -3963,13 +3303,8 @@
                     initSeriesRound(activeToken);
                 }, 2500);
             } else {
-                if (btnElement) {
-                    btnElement.classList.add('wrong-choice');
-                    btnElement.setAttribute('aria-invalid', 'true');
-                }
-                const msg = buildWrongChoiceMessage(chosen.name, chosen.gender, 'Inténtalo otra vez.');
-                if (feedback) feedback.innerText = '';
-                speak(msg, { token: activeToken });
+                if (btnElement) btnElement.classList.add('wrong-choice');
+                speak(buildWrongChoiceMessage(chosen.name, chosen.gender, 'Inténtalo otra vez.'), { token: activeToken });
             }
         }
 
@@ -3984,8 +3319,7 @@
             const promptEl = document.getElementById('findPrompt');
             const promptText = '¿Dónde está ' + (targetFindAnimal.gender === 'la' ? 'la ' : 'el ') + targetFindAnimal.name + '?';
             if (promptEl) promptEl.innerText = promptText;
-            const feedback = document.getElementById('findFeedback');
-            if (feedback) feedback.innerText = '';
+
             const grid = document.getElementById('findGrid');
             if (!grid) return;
             grid.innerHTML = '';
@@ -4003,20 +3337,11 @@
 
         function checkFindChoice(chosenAnimal, cardElement) {
             const activeToken = sessionToken;
-            const feedback = document.getElementById('findFeedback');
             const targetArticle = targetFindAnimal.gender === 'la' ? 'la ' : 'el ';
-
-            document.querySelectorAll('#findGrid .find-card.tried-incorrect').forEach(card => {
-                card.classList.remove('tried-incorrect');
-                card.removeAttribute('aria-invalid');
-                card.style.opacity = '';
-                card.style.border = '';
-                card.style.backgroundColor = '';
-            });
+            document.querySelectorAll('#findGrid .find-card.tried-incorrect').forEach(card => card.classList.remove('tried-incorrect'));
 
             if (chosenAnimal.name === targetFindAnimal.name) {
                 cardElement.classList.add('found-correct');
-                if (feedback) feedback.innerText = '';
                 speak('¡Muy bien! Lo encontraste.', { token: activeToken });
                 if (gameNextRoundTimer) clearTimeout(gameNextRoundTimer);
                 gameNextRoundTimer = setTimeout(() => {
@@ -4025,26 +3350,20 @@
                 }, 2500);
             } else {
                 cardElement.classList.add('tried-incorrect');
-                cardElement.setAttribute('aria-invalid', 'true');
-                const baseMsg = buildWrongChoiceMessage(chosenAnimal.name, chosenAnimal.gender, '');
-                const msg = `${baseMsg} Sigamos buscando ${targetArticle}${targetFindAnimal.name}.`;
-                if (feedback) feedback.innerText = '';
-                speak(msg, { token: activeToken });
+                speak(`${buildWrongChoiceMessage(chosenAnimal.name, chosenAnimal.gender, '')} Sigamos buscando ${targetArticle}${targetFindAnimal.name}.`, { token: activeToken });
             }
         }
 
-        // ===== SECCIÓN DIBUJAR LETRAS =====
+        /* Dibujar letras */
         const letters = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'Ñ', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z'];
         let currentLetterIndex = 12;
         let isDrawing = false;
         let hasDrawn = false;
-        let lastOutsideWarningTime = 0;
         let letterCelebrated = false;
 
         function initDrawCanvas() {
             const canvas = document.getElementById('drawCanvas');
             if (!canvas) return;
-
             const container = canvas.parentElement;
             canvas.width = container.offsetWidth || 300;
             canvas.height = container.offsetHeight || 300;
@@ -4067,19 +3386,7 @@
                 };
             }
 
-            canvas.removeEventListener('pointerdown', startDraw);
-            canvas.removeEventListener('pointermove', draw);
-            canvas.removeEventListener('pointerup', stopDraw);
-            canvas.removeEventListener('pointerleave', stopDraw);
-            canvas.removeEventListener('pointercancel', stopDraw);
-
-            canvas.addEventListener('pointerdown', startDraw);
-            canvas.addEventListener('pointermove', draw);
-            canvas.addEventListener('pointerup', stopDraw);
-            canvas.addEventListener('pointerleave', stopDraw);
-            canvas.addEventListener('pointercancel', stopDraw);
-
-            function startDraw(e) {
+            canvas.onpointerdown = function(e) {
                 e.preventDefault();
                 clearFinishCheckTimer();
                 isDrawing = true;
@@ -4087,386 +3394,73 @@
                 const pos = getPos(e);
                 ctx.beginPath();
                 ctx.moveTo(pos.x, pos.y);
-            }
+            };
 
-            function draw(e) {
+            canvas.onpointermove = function(e) {
                 if (!isDrawing) return;
                 e.preventDefault();
                 const pos = getPos(e);
                 ctx.lineTo(pos.x, pos.y);
                 ctx.stroke();
-            }
+            };
 
-            function stopDraw(e) {
+            canvas.onpointerup = canvas.onpointerleave = canvas.onpointercancel = function(e) {
                 if (!isDrawing) return;
                 e.preventDefault();
                 isDrawing = false;
                 clearFinishCheckTimer();
                 const activeToken = sessionToken;
-
                 finishCheckTimer = setTimeout(() => {
-                    if (activeToken !== sessionToken || isDrawing || letterCelebrated) return;
-
-                    const status = evaluateDrawing();
-                    const now = Date.now();
-
-                    if (status === 'good') {
-                        letterCelebrated = true;
-                        const letter = letters[currentLetterIndex];
-                        showFeedbackMessage(
-                            'green',
-                            '',
-                            `¡Muy bien! Escribiste la letra ${letter}`,
-                            activeToken
-                        );
-                        return;
-                    }
-
-                    if (status === 'far_outside' && now - lastOutsideWarningTime > 4500) {
-                        lastOutsideWarningTime = now;
-                        showFeedbackMessage(
-                            'orange',
-                            '',
-                            'Nos salimos un poquito de la letra. Probamos de nuevo.',
-                            activeToken
-                        );
-                    }
+                    if (activeToken !== sessionToken || isDrawing || letterCelebrated || !hasDrawn) return;
+                    letterCelebrated = true;
+                    speak(`¡Muy bien! Practicaste la letra ${letters[currentLetterIndex]}.`, { token: activeToken });
                 }, 950);
-            }
+            };
         }
 
         function clearCanvas(silent = false) {
             const canvas = document.getElementById('drawCanvas');
             if (!canvas) return;
             const ctx = canvas.getContext('2d');
-
             clearFinishCheckTimer();
             ctx.clearRect(0, 0, canvas.width, canvas.height);
             hasDrawn = false;
             letterCelebrated = false;
-            const feedback = document.getElementById('drawFeedback');
-            if (feedback) {
-                feedback.innerText = '';
-                feedback.style.display = 'none';
-            }
             if (!silent) {
                 speak('Dibujo borrado. Puedes empezar de nuevo.', { token: sessionToken });
             }
         }
 
-        function evaluateDrawing() {
-            const canvas = document.getElementById('drawCanvas');
-            const ctx = canvas.getContext('2d');
-            const letter = letters[currentLetterIndex];
-
-            const userData = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
-            let userPixelsCount = 0;
-            let templatePixelsCount = 0;
-
-            const tempCanvas = document.createElement('canvas');
-            tempCanvas.width = canvas.width;
-            tempCanvas.height = canvas.height;
-            const tempCtx = tempCanvas.getContext('2d');
-
-            const fontSize = canvas.height * 0.75;
-            tempCtx.font = `bold ${fontSize}px Quicksand, Arial, sans-serif`;
-            tempCtx.textAlign = 'center';
-            tempCtx.textBaseline = 'middle';
-            tempCtx.fillStyle = 'black';
-            tempCtx.fillText(letter, canvas.width / 2, canvas.height / 2);
-
-            const templateData = tempCtx.getImageData(0, 0, canvas.width, canvas.height).data;
-
-            const zoneCanvas = document.createElement('canvas');
-            zoneCanvas.width = canvas.width;
-            zoneCanvas.height = canvas.height;
-            const zoneCtx = zoneCanvas.getContext('2d');
-            zoneCtx.drawImage(tempCanvas, 0, 0);
-            zoneCtx.lineWidth = Math.max(54, canvas.width * 0.16);
-            zoneCtx.lineJoin = 'round';
-            zoneCtx.strokeStyle = 'black';
-            zoneCtx.strokeText(letter, canvas.width / 2, canvas.height / 2);
-
-            const zoneData = zoneCtx.getImageData(0, 0, canvas.width, canvas.height).data;
-
-            let overlapPixels = 0;
-            let farOutsidePixels = 0;
-
-            for (let i = 0; i < templateData.length; i += 4) {
-                const isTemplate = templateData[i + 3] > 100;
-                const isUser = userData[i + 3] > 0;
-
-                if (isTemplate) {
-                    templatePixelsCount++;
-                }
-
-                if (isUser) {
-                    userPixelsCount++;
-                    if (isTemplate) overlapPixels++;
-                    if (zoneData[i + 3] === 0) farOutsidePixels++;
-                }
-            }
-
-            if (userPixelsCount < 350) return 'empty';
-
-            const outsideRatio = farOutsidePixels / userPixelsCount;
-            const coverageRatio = templatePixelsCount > 0 ? (overlapPixels / templatePixelsCount) : 0;
-
-            if (outsideRatio > 0.88) {
-                return 'far_outside';
-            }
-
-            if (userPixelsCount >= 1100 && overlapPixels >= 180 && coverageRatio >= 0.18 && outsideRatio <= 0.72) {
-                return 'good';
-            }
-
-            return 'bad';
-        }
-
-        function showFeedbackMessage(color, text, speechText, activeToken = sessionToken) {
-            const feedback = document.getElementById('drawFeedback');
-            if (feedback) {
-                feedback.innerText = '';
-                feedback.style.display = 'none';
-            }
-
-            speak(speechText, { token: activeToken });
-        }
-
         function randomLetter() {
-            const activeToken = sessionToken;
-            const currentLetter = letters[currentLetterIndex];
-
-            const goNextLetter = () => {
-                if (activeToken !== sessionToken) return;
-                let newIndex;
-                do {
-                    newIndex = Math.floor(Math.random() * letters.length);
-                } while (newIndex === currentLetterIndex && letters.length > 1);
-
-                currentLetterIndex = newIndex;
-                updateDrawLetter(activeToken);
-            };
-
-            if (letterCelebrated) {
-                goNextLetter();
-                return;
-            }
-
-            if (!hasDrawn) {
-                showFeedbackMessage('orange', '', 'Primero intenta dibujar la letra, ¡tú puedes!', activeToken);
-                return;
-            }
-
-            const result = evaluateDrawing();
-
-            if (result === 'far_outside') {
-                showFeedbackMessage('orange', '', 'Nos salimos un poquito de la letra. Probamos de nuevo.', activeToken);
-                return;
-            }
-
-            if (result === 'bad') {
-                showFeedbackMessage('orange', '', 'Casi, casi. Intenta tocar la letra gris.', activeToken);
-                return;
-            }
-
-            if (result === 'good') {
-                letterCelebrated = true;
-                showFeedbackMessage('green', '', `¡Muy bien! Escribiste la letra ${currentLetter}`, activeToken);
-                if (gameNextRoundTimer) clearTimeout(gameNextRoundTimer);
-                gameNextRoundTimer = setTimeout(goNextLetter, 2500);
-            }
+            let newIndex;
+            do {
+                newIndex = Math.floor(Math.random() * letters.length);
+            } while (newIndex === currentLetterIndex && letters.length > 1);
+            currentLetterIndex = newIndex;
+            updateDrawLetter(sessionToken);
         }
 
         function updateDrawLetter(activeToken = sessionToken) {
             if (activeToken !== sessionToken) return;
             const letter = letters[currentLetterIndex];
             const guideEl = document.getElementById('guideLetter');
-
             clearFinishCheckTimer();
             if (guideEl) guideEl.textContent = letter;
             letterCelebrated = false;
             clearCanvas(true);
-
-            if (gameNextRoundTimer) clearTimeout(gameNextRoundTimer);
-            gameNextRoundTimer = setTimeout(() => {
-                if (activeToken !== sessionToken) return;
-                speak('Aprendo a escribir las letras. Letra ' + letter + '. Vamos a escribirla.', { token: activeToken });
-            }, 300);
-        }
-
-        // ===== EXPLORACIÓN GUIADA POR VOZ (MOUSE, TABULADOR Y TÁCTIL) =====
-        let hoverExploreTimer = null;
-        let lastExploredEl = null;
-        let lastExploredTime = 0;
-        let lastTouchPreviewEl = null;
-        let lastTouchPreviewTime = 0;
-
-        function getElementExploreText(el) {
-            if (!el) return '';
-            if (el.id === 'speechToggle') {
-                return speechEnabled ? 'Voz encendida' : 'Voz apagada';
-            }
-
-            const ariaLabel = el.getAttribute('aria-label');
-            if (ariaLabel && ariaLabel.trim()) {
-                return ariaLabel.trim();
-            }
-
-            const ariaLabelledBy = el.getAttribute('aria-labelledby');
-            if (ariaLabelledBy) {
-                const text = ariaLabelledBy
-                    .split(/\s+/)
-                    .map(id => {
-                        const ref = document.getElementById(id);
-                        return ref ? ref.textContent.trim() : '';
-                    })
-                    .filter(Boolean)
-                    .join('. ');
-                if (text) return text;
-            }
-
-            const clone = el.cloneNode(true);
-            clone.querySelectorAll('[aria-hidden="true"], svg').forEach(node => node.remove());
-            return (clone.textContent || '').replace(/\s+/g, ' ').trim();
-        }
-
-        function canAnnounceExploration(el) {
-            if (!el || !speechEnabled || !isVisibleControl(el)) return false;
-            if (typeof isPlayingFullStory !== 'undefined' && isPlayingFullStory && !isStoryPaused) {
-                return false;
-            }
-            if (el.closest('#drawCanvas')) return false;
-            return true;
-        }
-
-        function announceElementExploration(el, source = 'focus') {
-            if (!canAnnounceExploration(el)) return;
-            const text = getElementExploreText(el);
-            if (!text) return;
-
-            const now = Date.now();
-            if (el === lastExploredEl && (now - lastExploredTime) < 1200) {
-                return;
-            }
-
-            lastExploredEl = el;
-            lastExploredTime = now;
-            speak(text, { token: sessionToken });
-        }
-
-        function setupExplorationSpeech() {
-            const interactiveSelector = 'button, a[href], [role="button"], [tabindex]:not([tabindex="-1"])';
-
-            document.addEventListener('focusin', function(e) {
-                const target = e.target.closest(interactiveSelector);
-                if (!target) return;
-                if (Date.now() - lastTouchPreviewTime < 350 && target === lastTouchPreviewEl) return;
-                announceElementExploration(target, 'focus');
-            });
-
-            document.addEventListener('touchmove', function(e) {
-                if (!e.touches || !e.touches.length) return;
-                const touch = e.touches[0];
-                const elAtPoint = document.elementFromPoint(touch.clientX, touch.clientY);
-                const target = elAtPoint ? elAtPoint.closest(interactiveSelector) : null;
-                if (!target || target === lastTouchPreviewEl) return;
-
-                lastTouchPreviewEl = target;
-                lastTouchPreviewTime = Date.now();
-                announceElementExploration(target, 'touchmove');
-            }, { passive: true });
-
-            document.addEventListener('touchend', function() {
-                lastTouchPreviewEl = null;
-            }, { passive: true });
-        }
-
-        // ===== INICIALIZACIÓN GENERAL Y NAVEGACIÓN DE FOCO =====
-        function isVisibleControl(el) {
-            if (!el || el.disabled) return false;
-            let curr = el;
-            while (curr && curr !== document.body && curr !== document.documentElement) {
-                const st = window.getComputedStyle(curr);
-                if (st.display === 'none' || st.visibility === 'hidden') return false;
-                curr = curr.parentElement;
-            }
-            return true;
-        }
-
-        function getFirstHeaderControl() {
-            const backBtn = document.getElementById('headerBackToPanelBtn');
-            if (backBtn && isVisibleControl(backBtn)) {
-                return backBtn;
-            }
-            const controls = Array.from(document.querySelectorAll('header button, header [href], header [tabindex]:not([tabindex="-1"])'));
-            return controls.find(isVisibleControl) || null;
-        }
-
-        function focusHeaderAfterScrollUp() {
-            const firstControl = getFirstHeaderControl();
-            if (!firstControl) return;
-
-            setTimeout(function() {
-                firstControl.focus();
-            }, 60);
+            speak('Aprendo a escribir las letras. Letra ' + letter + '. Vamos a escribirla.', { token: activeToken });
         }
 
         (function() {
             function runInit() {
                 if (window.__appInitDone) return;
                 window.__appInitDone = true;
-
                 loadSavedRoutines();
                 renderLearnTab('abecedario');
                 renderAnimals();
                 renderFood('fruta');
                 renderNumbers100();
                 initVividColorsGame(false, sessionToken);
-                setupExplorationSpeech();
-
-                document.addEventListener('click', function(e) {
-                    const candidate = e.target.closest('button, a, [role="button"]');
-                    if (!candidate) return;
-
-                    const label = (candidate.textContent || '').trim().toLowerCase();
-                    const isUpControl =
-                        candidate.id === 'backToTopBtn' ||
-                        /subir|arriba|volver arriba/i.test(label) ||
-                        /subir|top|up/i.test(candidate.id || '');
-
-                    if (!isUpControl) return;
-
-                    const backBtn = document.getElementById('headerBackToPanelBtn');
-                    if (!backBtn || !isVisibleControl(backBtn)) return;
-
-                    focusHeaderAfterScrollUp();
-                });
-
-                document.addEventListener('keydown', function(e) {
-                    if (e.key !== 'Tab' || e.shiftKey) return;
-
-                    const backBtn = document.getElementById('headerBackToPanelBtn');
-                    const sectionOpen = backBtn && isVisibleControl(backBtn);
-                    if (!sectionOpen) return;
-
-                    const activeBefore = document.activeElement;
-                    if (activeBefore && activeBefore.closest('header')) {
-                        return;
-                    }
-
-                    const isUpControl =
-                        activeBefore &&
-                        (activeBefore.id === 'backToTopBtn' ||
-                        /subir|arriba|volver arriba/i.test((activeBefore.textContent || '').trim()));
-
-                    if (activeBefore && (activeBefore.tagName === 'H2' || isUpControl)) {
-                        const firstBtn = getFirstHeaderControl();
-                        if (!firstBtn) return;
-                        e.preventDefault();
-                        firstBtn.focus();
-                    }
-                }, true);
             }
 
             if (document.readyState === 'loading') {
