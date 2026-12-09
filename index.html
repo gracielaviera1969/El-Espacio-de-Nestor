@@ -954,6 +954,12 @@
             margin: 0;
         }
 
+        .builder-words {
+            margin-top: 22px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(148, 163, 184, 0.55);
+        }
+
         .builder-card {
             min-height: 118px;
             padding: 12px;
@@ -1295,35 +1301,40 @@
             </div>
         </div>
         <div id="messageBuilder" class="message-builder" aria-label="Tarjetas para construir frases">
-            <div class="builder-group" role="group" aria-label="Palabras e ideas">
+            <div class="builder-group builder-prompts" role="group" aria-label="Expresiones para comenzar">
                 <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Quiero')"><span class="builder-icon" aria-hidden="true">❤️</span><span>Quiero</span></button>
                 <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'No quiero')"><span class="builder-icon" aria-hidden="true">✋</span><span>No quiero</span></button>
                 <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Necesito')"><span class="builder-icon" aria-hidden="true">🙋</span><span>Necesito</span></button>
                 <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Me gusta')"><span class="builder-icon" aria-hidden="true">👍</span><span>Me gusta</span></button>
-                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Estoy')"><span class="builder-icon" aria-hidden="true">💬</span><span>Estoy</span></button>
-                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Agua')"><span class="builder-icon" aria-hidden="true">🥤</span><span>Agua</span></button>
-                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Comer')"><span class="builder-icon" aria-hidden="true">🍌</span><span>Comer</span></button>
-                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Jugar')"><span class="builder-icon" aria-hidden="true">🧸</span><span>Jugar</span></button>
-                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Cantar')"><span class="builder-icon" aria-hidden="true">🎤</span><span>Cantar</span></button>
-                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Bailar')"><span class="builder-icon" aria-hidden="true">💃</span><span>Bailar</span></button>
-                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Colegio')"><span class="builder-icon" aria-hidden="true">🎒</span><span>Colegio</span></button>
-                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Dibujar')"><span class="builder-icon" aria-hidden="true">🖍️</span><span>Dibujar</span></button>
-                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Leer')"><span class="builder-icon" aria-hidden="true">📚</span><span>Leer</span></button>
-                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Música')"><span class="builder-icon" aria-hidden="true">🎵</span><span>Música</span></button>
-                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Descansar')"><span class="builder-icon" aria-hidden="true">🛏️</span><span>Descansar</span></button>
-                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Ayuda')"><span class="builder-icon" aria-hidden="true">🆘</span><span>Ayuda</span></button>
-                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Ir al baño')"><span class="builder-icon" aria-hidden="true">🚽</span><span>Ir al baño</span></button>
-                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Un abrazo')"><span class="builder-icon" aria-hidden="true">🫂</span><span>Un abrazo</span></button>
-                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Silencio')"><span class="builder-icon" aria-hidden="true">🤫</span><span>Silencio</span></button>
-                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Contento')"><span class="builder-icon" aria-hidden="true">😃</span><span>Contento</span></button>
-                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Triste')"><span class="builder-icon" aria-hidden="true">😢</span><span>Triste</span></button>
-                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Cansado')"><span class="builder-icon" aria-hidden="true">😴</span><span>Cansado</span></button>
-                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Enojado')"><span class="builder-icon" aria-hidden="true">😠</span><span>Enojado</span></button>
-                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Tengo miedo')"><span class="builder-icon" aria-hidden="true">😟</span><span>Tengo miedo</span></button>
-                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Parque')"><span class="builder-icon" aria-hidden="true">🛝</span><span>Parque</span></button>
-                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Juguetes')"><span class="builder-icon" aria-hidden="true">🧩</span><span>Juguetes</span></button>
-                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Con mamá')"><span class="builder-icon" aria-hidden="true">👩</span><span>Con mamá</span></button>
-                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Con papá')"><span class="builder-icon" aria-hidden="true">👨</span><span>Con papá</span></button>
+            </div>
+            <div class="builder-group builder-words" role="group" aria-label="Acciones, actividades y cosas para completar el mensaje">
+                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'tomar agua')"><span class="builder-icon" aria-hidden="true">🥤</span><span>Tomar agua</span></button>
+                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'comer')"><span class="builder-icon" aria-hidden="true">🍎</span><span>Comer</span></button>
+                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'jugar')"><span class="builder-icon" aria-hidden="true">🧸</span><span>Jugar</span></button>
+                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'cantar')"><span class="builder-icon" aria-hidden="true">🎤</span><span>Cantar</span></button>
+                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'bailar')"><span class="builder-icon" aria-hidden="true">💃</span><span>Bailar</span></button>
+                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'ir al colegio')"><span class="builder-icon" aria-hidden="true">🎒</span><span>Ir al colegio</span></button>
+                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'dibujar')"><span class="builder-icon" aria-hidden="true">🖍️</span><span>Dibujar</span></button>
+                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'leer un cuento')"><span class="builder-icon" aria-hidden="true">📚</span><span>Leer un cuento</span></button>
+                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'escuchar música')"><span class="builder-icon" aria-hidden="true">🎵</span><span>Escuchar música</span></button>
+                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'descansar')"><span class="builder-icon" aria-hidden="true">🛏️</span><span>Descansar</span></button>
+                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'pedir ayuda')"><span class="builder-icon" aria-hidden="true">🆘</span><span>Pedir ayuda</span></button>
+                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'ir al baño')"><span class="builder-icon" aria-hidden="true">🚽</span><span>Ir al baño</span></button>
+                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'recibir un abrazo')"><span class="builder-icon" aria-hidden="true">🫂</span><span>Un abrazo</span></button>
+                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'estar en silencio')"><span class="builder-icon" aria-hidden="true">🤫</span><span>Estar en silencio</span></button>
+                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'ir al parque')"><span class="builder-icon" aria-hidden="true">🛝</span><span>Ir al parque</span></button>
+                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'jugar con juguetes')"><span class="builder-icon" aria-hidden="true">🧩</span><span>Jugar con juguetes</span></button>
+                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'estar con mamá')"><span class="builder-icon" aria-hidden="true">👩</span><span>Estar con mamá</span></button>
+                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'estar con papá')"><span class="builder-icon" aria-hidden="true">👨</span><span>Estar con papá</span></button>
+                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'pintar')"><span class="builder-icon" aria-hidden="true">🎨</span><span>Pintar</span></button>
+                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'saltar')"><span class="builder-icon" aria-hidden="true">🤸</span><span>Saltar</span></button>
+                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'correr')"><span class="builder-icon" aria-hidden="true">🏃</span><span>Correr</span></button>
+                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'andar en bicicleta')"><span class="builder-icon" aria-hidden="true">🚲</span><span>Andar en bicicleta</span></button>
+                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'jugar con la pelota')"><span class="builder-icon" aria-hidden="true">⚽</span><span>Jugar con la pelota</span></button>
+                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'ver dibujos')"><span class="builder-icon" aria-hidden="true">📺</span><span>Ver dibujos</span></button>
+                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'ir a casa')"><span class="builder-icon" aria-hidden="true">🏠</span><span>Ir a casa</span></button>
+                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'salir a pasear')"><span class="builder-icon" aria-hidden="true">🚶</span><span>Salir a pasear</span></button>
+                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'jugar con amigos')"><span class="builder-icon" aria-hidden="true">🧒</span><span>Jugar con amigos</span></button>
             </div>
         </div>
         <div class="section-footer-up">
@@ -2085,12 +2096,58 @@
             speak(phrase, { token: activeToken });
         }
 
-        // ===== SELECCIÓN DE TARJETAS PARA CONSTRUIR FRASES =====
+        // ===== CONSTRUCCIÓN Y LECTURA DE FRASES =====
+        let selectedBuilderPrompt = null;
+        let selectedBuilderWord = null;
+        let builderSpeaking = false;
+
+        function clearBuilderSelection() {
+            document.querySelectorAll('#messageBuilder .builder-card').forEach(card => {
+                card.classList.remove('selected-part');
+                card.setAttribute('aria-pressed', 'false');
+            });
+            selectedBuilderPrompt = null;
+            selectedBuilderWord = null;
+            builderSpeaking = false;
+        }
+
         function addMessagePart(card, word) {
-            if (!card || !word) return;
-            card.classList.toggle('selected-part');
-            card.setAttribute('aria-pressed', String(card.classList.contains('selected-part')));
-            speak(word);
+            if (!card || !word || builderSpeaking) return;
+
+            const isPrompt = card.closest('.builder-prompts') !== null;
+            if (isPrompt) {
+                if (selectedBuilderPrompt === card) {
+                    card.classList.remove('selected-part');
+                    card.setAttribute('aria-pressed', 'false');
+                    selectedBuilderPrompt = null;
+                    return;
+                }
+                if (selectedBuilderPrompt) {
+                    selectedBuilderPrompt.classList.remove('selected-part');
+                    selectedBuilderPrompt.setAttribute('aria-pressed', 'false');
+                }
+                selectedBuilderPrompt = card;
+            } else {
+                if (selectedBuilderWord) {
+                    selectedBuilderWord.classList.remove('selected-part');
+                    selectedBuilderWord.setAttribute('aria-pressed', 'false');
+                }
+                selectedBuilderWord = card;
+            }
+
+            card.classList.add('selected-part');
+            card.setAttribute('aria-pressed', 'true');
+
+            // La voz se activa cuando están elegidas una expresión inicial y una palabra.
+            if (selectedBuilderPrompt && selectedBuilderWord) {
+                const start = selectedBuilderPrompt.querySelector('span:last-child')?.textContent.trim() || '';
+                const ending = selectedBuilderWord.querySelector('span:last-child')?.textContent.trim() || word;
+                const sentence = `${start} ${ending.toLowerCase()}.`;
+                builderSpeaking = true;
+                speak(sentence, {
+                    onEnd: () => clearBuilderSelection()
+                });
+            }
         }
 
         function selectEmotion(message, btn) {
