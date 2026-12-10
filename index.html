@@ -7,7 +7,7 @@
     <title>El espacio de Néstor</title>
     <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
     <style>
-        /* Variables de color y diseño oscuro de alto contraste */
+        /* Variables de color y diseño oscuro de alto contraste para Néstor */
         :root {
             --bg-color: #0F172A;
             --card-bg: #1E293B;
@@ -31,7 +31,7 @@
             --radius: 24px;
         }
 
-        /* Enlace de salto al contenido principal para accesibilidad */
+        /* Enlace de salto al contenido principal para navegación por teclado/lector */
         .skip-link {
             position: absolute;
             left: -9999px;
@@ -219,7 +219,7 @@
             color: #FFFFFF;
         }
 
-        /* Etiqueta guía discreta arriba del título para orientar al adulto */
+        /* Etiqueta guía arriba del título para orientar al adulto (alineada con aria-label según WCAG 2.5.3) */
         .module-adult-guide {
             font-size: 0.9rem;
             font-weight: 700;
@@ -403,7 +403,7 @@
             justify-content: center;
         }
 
-        /* Pestañas (.cat-btn) en oscuro en reposo y azul al seleccionarse */
+        /* Pestañas (.cat-btn) */
         .category-selector {
             display: flex;
             flex-wrap: wrap;
@@ -693,6 +693,13 @@
             opacity: 0.6;
         }
 
+        #seriesChoices .choice-btn.correct-choice {
+            background-color: var(--vivid-green-bg);
+            border-color: var(--vivid-green);
+            color: #FFFFFF;
+            opacity: 1 !important;
+        }
+
         .choice-label {
             font-size: 1.15rem;
             font-weight: 700;
@@ -859,41 +866,7 @@
         .draw-btn.erase { background: #DC2626; }
         .draw-btn.next { background: #15803D; }
 
-        /* Aviso visual en naranja cuando el trazo sale fuera de la zona guía */
-        #drawFeedback.draw-warning-banner {
-            display: block !important;
-            width: 100%;
-            max-width: 420px;
-            margin-top: 8px;
-            padding: 16px 20px;
-            border-radius: 16px;
-            background-color: #9A3412 !important;
-            border: 3px solid #FB923C !important;
-            color: #FFFFFF !important;
-            font-size: 1.2rem;
-            font-weight: 700;
-            text-align: center;
-            line-height: 1.45;
-        }
-
-        /* Aviso visual en verde cuando se completa correctamente el trazo de la letra */
-        #drawFeedback.draw-success-banner {
-            display: block !important;
-            width: 100%;
-            max-width: 420px;
-            margin-top: 8px;
-            padding: 16px 20px;
-            border-radius: 16px;
-            background-color: var(--vivid-green-bg) !important;
-            border: 3px solid var(--vivid-green) !important;
-            color: #FFFFFF !important;
-            font-size: 1.2rem;
-            font-weight: 700;
-            text-align: center;
-            line-height: 1.45;
-        }
-
-        /* Historias de anticipación: botón Escuchar oscuro y textos alineados a la izquierda */
+        /* Historias de anticipación */
         .anticipation-layout {
             display: block;
             width: 100%;
@@ -998,7 +971,7 @@
             }
         }
 
-        /* Aventuras: botón Escuchar oscuro y cuadrícula de escenas alineadas a la izquierda */
+        /* Aventuras */
         #storyView .audiobook-controls {
             display: flex;
             flex-wrap: wrap;
@@ -1183,7 +1156,7 @@
             .builder-group { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
 
-        /* Pie de página discreto con crédito de autoría */
+        /* Pie de página con crédito de autoría */
         .app-footer {
             width: 100%;
             max-width: 1100px;
@@ -1205,7 +1178,7 @@
             <div class="brand-badge" aria-hidden="true">👦🏻</div>
             <div>
                 <h1 class="brand-title">El espacio de Néstor</h1>
-                <p class="brand-sub">Panel interactivo</p>
+                <p class="brand-sub">Panel interactivo · Desarrollado por Graciela Viera</p>
             </div>
         </div>
         <nav class="audio-controls" aria-label="Navegación y controles">
@@ -1222,63 +1195,64 @@
         </nav>
     </header>
 
+    <!-- Menú principal con 12 tarjetas alineadas a WCAG 2.5.3 (etiqueta guía + título visible en aria-label) -->
     <main class="main-container" id="mainMenu" tabindex="-1" aria-label="Menú principal de actividades">
-        <button type="button" class="module-card blue" onclick="showView('routineView')" aria-label="Mi rutina">
+        <button type="button" class="module-card blue" onclick="showView('routineView')" aria-label="Orden del día. Mi rutina">
             <span class="module-icon-wrap" aria-hidden="true">📅</span>
             <span class="module-adult-guide">Orden del día</span>
             <span class="module-title">Mi rutina</span>
         </button>
-        <button type="button" class="module-card cyan" onclick="showView('autonomyView')" aria-label="Me visto y peino">
+        <button type="button" class="module-card cyan" onclick="showView('autonomyView')" aria-label="Autonomía. Me visto y peino">
             <span class="module-icon-wrap" aria-hidden="true">👕</span>
             <span class="module-adult-guide">Autonomía</span>
             <span class="module-title">Me visto y peino</span>
         </button>
-        <button type="button" class="module-card cyan" onclick="showView('commView')" aria-label="Quiero">
+        <button type="button" class="module-card cyan" onclick="showView('commView')" aria-label="Pedidos básicos. Quiero">
             <span class="module-icon-wrap" aria-hidden="true">💬</span>
             <span class="module-adult-guide">Pedidos básicos</span>
             <span class="module-title">Quiero</span>
         </button>
-        <button type="button" class="module-card green" onclick="showView('buildPhraseView')" aria-label="Construir frases">
+        <button type="button" class="module-card green" onclick="showView('buildPhraseView')" aria-label="Armar oraciones. Construir frases">
             <span class="module-icon-wrap" aria-hidden="true">🗒️</span>
             <span class="module-adult-guide">Armar oraciones</span>
             <span class="module-title">Construir frases</span>
         </button>
-        <button type="button" class="module-card cyan" onclick="showView('anticipateView')" aria-label="Historias">
+        <button type="button" class="module-card cyan" onclick="showView('anticipateView')" aria-label="Anticipación. Historias">
             <span class="module-icon-wrap" aria-hidden="true">🖼️</span>
             <span class="module-adult-guide">Anticipación</span>
             <span class="module-title">Historias</span>
         </button>
-        <button type="button" class="module-card purple" onclick="showView('storyView')" aria-label="Aventuras">
+        <button type="button" class="module-card purple" onclick="showView('storyView')" aria-label="Cuentos. Aventuras">
             <span class="module-icon-wrap" aria-hidden="true">📖</span>
             <span class="module-adult-guide">Cuentos</span>
             <span class="module-title">Aventuras</span>
         </button>
-        <button type="button" class="module-card green" onclick="showView('parkView')" aria-label="Tiempo libre">
+        <button type="button" class="module-card green" onclick="showView('parkView')" aria-label="Paseo y juego. Tiempo libre">
             <span class="module-icon-wrap" aria-hidden="true">🌳</span>
             <span class="module-adult-guide">Paseo y juego</span>
             <span class="module-title">Tiempo libre</span>
         </button>
-        <button type="button" class="module-card pink" onclick="showView('colorsLearnView')" aria-label="Aprender">
+        <button type="button" class="module-card pink" onclick="showView('colorsLearnView')" aria-label="Letras, colores y números. Aprender">
             <span class="module-icon-wrap" aria-hidden="true">🧠</span>
             <span class="module-adult-guide">Letras, colores y números</span>
             <span class="module-title">Aprender</span>
         </button>
-        <button type="button" class="module-card yellow" onclick="showView('animalsView')" aria-label="Animales">
+        <button type="button" class="module-card yellow" onclick="showView('animalsView')" aria-label="Seres vivos. Animales">
             <span class="module-icon-wrap" aria-hidden="true">🦁</span>
             <span class="module-adult-guide">Seres vivos</span>
             <span class="module-title">Animales</span>
         </button>
-        <button type="button" class="module-card green" onclick="showView('foodView')" aria-label="Alimentos">
+        <button type="button" class="module-card green" onclick="showView('foodView')" aria-label="Comidas. Alimentos">
             <span class="module-icon-wrap" aria-hidden="true">🥗</span>
             <span class="module-adult-guide">Comidas</span>
             <span class="module-title">Alimentos</span>
         </button>
-        <button type="button" class="module-card red" onclick="showView('gameView')" aria-label="Juegos y retos">
+        <button type="button" class="module-card red" onclick="showView('gameView')" aria-label="Desafíos visuales. Juegos y retos">
             <span class="module-icon-wrap" aria-hidden="true">⚡</span>
             <span class="module-adult-guide">Desafíos visuales</span>
             <span class="module-title">Juegos y retos</span>
         </button>
-        <button type="button" class="module-card teal" onclick="showView('emotionView')" aria-label="¿Cómo me siento hoy?">
+        <button type="button" class="module-card teal" onclick="showView('emotionView')" aria-label="Emociones. ¿Cómo me siento hoy?">
             <span class="module-icon-wrap" aria-hidden="true">💙</span>
             <span class="module-adult-guide">Emociones</span>
             <span class="module-title">¿Cómo me siento hoy?</span>
@@ -1403,7 +1377,7 @@
         <div class="view-header">
             <div>
                 <h2 id="buildPhraseHeading">Construir frases</h2>
-                <p class="section-subtitle">Elige las palabras que querés usar.</p>
+                <p class="section-subtitle">Elige las palabras para formar tu frase.</p>
             </div>
         </div>
         <div id="messageBuilder" class="message-builder" role="group" aria-label="Tarjetas para construir frases">
@@ -1414,22 +1388,23 @@
                 <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Me gusta')"><span class="builder-icon" aria-hidden="true">👍</span><span>Me gusta</span></button>
             </div>
             <div class="builder-group builder-words" role="group" aria-label="Acciones, actividades y cosas para completar el mensaje">
-                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'tomar agua')"><span class="builder-icon" aria-hidden="true">🥤</span><span>Tomar agua</span></button>
-                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'comer')"><span class="builder-icon" aria-hidden="true">🍎</span><span>Comer</span></button>
-                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'jugar')"><span class="builder-icon" aria-hidden="true">🧸</span><span>Jugar</span></button>
-                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'cantar')"><span class="builder-icon" aria-hidden="true">🎤</span><span>Cantar</span></button>
-                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'bailar')"><span class="builder-icon" aria-hidden="true">💃</span><span>Bailar</span></button>
-                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'ir al colegio')"><span class="builder-icon" aria-hidden="true">🎒</span><span>Ir al colegio</span></button>
-                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'dibujar')"><span class="builder-icon" aria-hidden="true">🖍️</span><span>Dibujar</span></button>
-                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'leer un cuento')"><span class="builder-icon" aria-hidden="true">📚</span><span>Leer un cuento</span></button>
-                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'escuchar música')"><span class="builder-icon" aria-hidden="true">🎵</span><span>Escuchar música</span></button>
-                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'descansar')"><span class="builder-icon" aria-hidden="true">🛏️</span><span>Descansar</span></button>
-                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'pedir ayuda')"><span class="builder-icon" aria-hidden="true">🆘</span><span>Pedir ayuda</span></button>
-                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'ir al baño')"><span class="builder-icon" aria-hidden="true">🚽</span><span>Ir al baño</span></button>
-                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'recibir un abrazo')"><span class="builder-icon" aria-hidden="true">🫂</span><span>Un abrazo</span></button>
-                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'estar en silencio')"><span class="builder-icon" aria-hidden="true">🤫</span><span>Estar en silencio</span></button>
-                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'ir al parque')"><span class="builder-icon" aria-hidden="true">🛝</span><span>Ir al parque</span></button>
-                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'jugar con juguetes')"><span class="builder-icon" aria-hidden="true">🧩</span><span>Jugar con juguetes</span></button>
+                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Jugar')"><span class="builder-icon" aria-hidden="true">🧸</span><span>Jugar</span></button>
+                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Dibujar')"><span class="builder-icon" aria-hidden="true">🖍️</span><span>Dibujar</span></button>
+                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Caminar')"><span class="builder-icon" aria-hidden="true">🚶</span><span>Caminar</span></button>
+                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Leer un cuento')"><span class="builder-icon" aria-hidden="true">📚</span><span>Leer un cuento</span></button>
+                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Pintar')"><span class="builder-icon" aria-hidden="true">🖌️</span><span>Pintar</span></button>
+                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Bailar')"><span class="builder-icon" aria-hidden="true">💃</span><span>Bailar</span></button>
+                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Leer')"><span class="builder-icon" aria-hidden="true">📖</span><span>Leer</span></button>
+                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Descansar')"><span class="builder-icon" aria-hidden="true">🛏️</span><span>Descansar</span></button>
+                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Saltar')"><span class="builder-icon" aria-hidden="true">🦘</span><span>Saltar</span></button>
+                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Correr')"><span class="builder-icon" aria-hidden="true">🏃‍♂️</span><span>Correr</span></button>
+                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Cantar')"><span class="builder-icon" aria-hidden="true">🎤</span><span>Cantar</span></button>
+                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Comer')"><span class="builder-icon" aria-hidden="true">🍎</span><span>Comer</span></button>
+                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Tomar agua')"><span class="builder-icon" aria-hidden="true">🥤</span><span>Tomar agua</span></button>
+                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Ir al colegio')"><span class="builder-icon" aria-hidden="true">🎒</span><span>Ir al colegio</span></button>
+                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Escuchar música')"><span class="builder-icon" aria-hidden="true">🎵</span><span>Escuchar música</span></button>
+                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Un abrazo')"><span class="builder-icon" aria-hidden="true">🫂</span><span>Un abrazo</span></button>
+                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Ir al parque')"><span class="builder-icon" aria-hidden="true">🛝</span><span>Ir al parque</span></button>
             </div>
         </div>
         <div class="section-footer-up">
@@ -1688,13 +1663,15 @@
             </div>
             <div class="draw-section">
                 <div class="canvas-container">
-                    <div class="guide-letter" id="guideLetter">M</div>
+                    <div class="guide-letter" id="guideLetter" aria-hidden="true"></div>
                     <canvas id="drawCanvas" aria-label="Área para escribir la letra"></canvas>
                 </div>
                 <div class="draw-controls">
                     <button type="button" class="draw-btn erase" onclick="clearCanvas()" aria-label="Borrar">🗑️ Borrar</button>
                     <button type="button" class="draw-btn next" onclick="randomLetter()" aria-label="Otra letra">🎲 Otra letra</button>
                 </div>
+                <!-- Contenedor reservado sin texto visual de retroalimentación de trazo -->
+                <div id="drawFeedback" class="feedback-banner" role="status" aria-live="polite" style="display: none !important;"></div>
             </div>
         </div>
         <div id="numbersLearnPanel" style="display: none;">
@@ -1869,7 +1846,7 @@
         const submarinoSvg = `<svg width="45" height="45" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h20M12 2v4M8 6h8l2 6H6l2-6zM15 12v3l3 2v2H6v-2l3-2v-3"></path></svg>`;
         const xilofonoSvg = `<svg width="45" height="45" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l16-3v14L4 16z"></path><line x1="8" y1="7" x2="8" y2="17"></line><line x1="12" y1="6" x2="12" y2="18"></line><line x1="16" y1="5.5" x2="16" y2="18.5"></line></svg>`;
 
-        /* Ilustraciones SVG exactas de los 11 dinosaurios del fragmento */
+        /* Ilustraciones SVG de los 11 dinosaurios */
         const dinoSvgs = {
             tiranosaurio: `<svg viewBox="0 0 80 80" width="76" height="76" aria-hidden="true"><path fill="#E65100" stroke="#212121" stroke-width="2.5" stroke-linejoin="round" d="M42 12c12 0 22 6 22 14 0 5-4 8-10 9h-8l2 5H42v6h6v4h-6v16h-7V52h-5v14h-7V48c-6 0-12-3-16-9 5 1 10 0 14-3 4-4 7-12 9-18 2-4 6-6 12-6z"></path><path fill="#FFFFFF" d="M51 31l2 4 2-4 2 4 2-4z"></path><circle cx="52" cy="19" r="3" fill="#FFFFFF"></circle><circle cx="53" cy="19" r="1.5" fill="#212121"></circle></svg>`,
             triceratops: `<svg viewBox="0 0 80 80" width="76" height="76" aria-hidden="true"><path fill="#D84315" stroke="#212121" stroke-width="2.5" stroke-linejoin="round" d="M12 48c0-11 9-18 21-18h8l4-10c6 2 10 8 9 16l6 4v8H48v14h-7V50H27v12h-7V50c-5 0-8-1-8-2z"></path><path fill="#FFF8E1" stroke="#212121" stroke-width="2" stroke-linejoin="round" d="M54 32l15-7-11 11zm2 8l13-1-12 5zm-9-11l8-11-3 12z"></path><circle cx="48" cy="36" r="2.8" fill="#FFFFFF"></circle><circle cx="49" cy="36" r="1.4" fill="#212121"></circle></svg>`,
@@ -2017,7 +1994,11 @@
             if (token !== sessionToken) {
                 return;
             }
-            if (!speechEnabled || !('speechSynthesis' in window) || !text) {
+            if (!speechEnabled || !text) {
+                if (token === sessionToken && typeof onEnd === 'function') onEnd();
+                return;
+            }
+            if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
                 if (token === sessionToken && typeof onEnd === 'function') onEnd();
                 return;
             }
@@ -2036,35 +2017,35 @@
                 }
             } catch (e) {}
 
-            const utterance = new SpeechSynthesisUtterance(text);
-            currentUtterance = utterance;
-            utterance.lang = 'es-ES';
-            utterance.rate = 0.92;
-            utterance.pitch = 1.0;
-
-            if (!selectedVoice) loadVoices();
-            if (selectedVoice) utterance.voice = selectedVoice;
-
-            utterance.onstart = function() {
-                if (token !== sessionToken) return;
-                startSpeechKeepAlive();
-            };
-
-            utterance.onend = function() {
-                clearSpeechKeepAlive();
-                try { window.speechSynthesis.resume(); } catch (e) {}
-                if (currentUtterance === utterance) currentUtterance = null;
-                if (token === sessionToken && typeof onEnd === 'function') onEnd();
-            };
-
-            utterance.onerror = function() {
-                clearSpeechKeepAlive();
-                try { window.speechSynthesis.resume(); } catch (e) {}
-                if (currentUtterance === utterance) currentUtterance = null;
-                if (token === sessionToken && typeof onEnd === 'function') onEnd();
-            };
-
             try {
+                const utterance = new SpeechSynthesisUtterance(text);
+                currentUtterance = utterance;
+                utterance.lang = 'es-ES';
+                utterance.rate = 0.92;
+                utterance.pitch = 1.0;
+
+                if (!selectedVoice) loadVoices();
+                if (selectedVoice) utterance.voice = selectedVoice;
+
+                utterance.onstart = function() {
+                    if (token !== sessionToken) return;
+                    startSpeechKeepAlive();
+                };
+
+                utterance.onend = function() {
+                    clearSpeechKeepAlive();
+                    try { window.speechSynthesis.resume(); } catch (e) {}
+                    if (currentUtterance === utterance) currentUtterance = null;
+                    if (token === sessionToken && typeof onEnd === 'function') onEnd();
+                };
+
+                utterance.onerror = function() {
+                    clearSpeechKeepAlive();
+                    try { window.speechSynthesis.resume(); } catch (e) {}
+                    if (currentUtterance === utterance) currentUtterance = null;
+                    if (token === sessionToken && typeof onEnd === 'function') onEnd();
+                };
+
                 window.speechSynthesis.speak(utterance);
             } catch (e) {
                 clearSpeechKeepAlive();
@@ -2087,13 +2068,15 @@
         }
 
         function loadSavedRoutines() {
-            document.querySelectorAll('#routineGrid .item-card, #autonomyGrid .item-card').forEach(card => {
-                const key = card.getAttribute('data-key');
-                if (key && localStorage.getItem(key) === 'true') {
-                    card.classList.add('completed');
-                    card.setAttribute('aria-pressed', 'true');
-                }
-            });
+            try {
+                document.querySelectorAll('#routineGrid .item-card, #autonomyGrid .item-card').forEach(card => {
+                    const key = card.getAttribute('data-key');
+                    if (key && localStorage.getItem(key) === 'true') {
+                        card.classList.add('completed');
+                        card.setAttribute('aria-pressed', 'true');
+                    }
+                });
+            } catch (e) {}
         }
 
         function toggleRoutine(element, text) {
@@ -2101,7 +2084,9 @@
             const isCompleted = element.classList.toggle('completed');
             element.setAttribute('aria-pressed', isCompleted);
             const key = element.getAttribute('data-key');
-            if (key) localStorage.setItem(key, isCompleted);
+            try {
+                if (key) localStorage.setItem(key, isCompleted);
+            } catch (e) {}
 
             if (isCompleted) {
                 speak(text + ' ¡Muy bien! Lo hiciste excelente.', { token: activeToken });
@@ -2117,7 +2102,9 @@
                 card.classList.remove('completed');
                 card.setAttribute('aria-pressed', 'false');
                 const key = card.getAttribute('data-key');
-                if (key) localStorage.removeItem(key);
+                try {
+                    if (key) localStorage.removeItem(key);
+                } catch (e) {}
             });
             speak('Día reiniciado. Vamos a empezar de nuevo.', { token: activeToken });
         }
@@ -2213,7 +2200,7 @@
             speak(phrase, { token: activeToken });
         }
 
-        /* Construcción y lectura de frases */
+        /* Construcción y lectura de frases: locución secuencial al tocar cada palabra y de la oración completa */
         let selectedBuilderPrompt = null;
         let selectedBuilderWord = null;
         let builderSpeaking = false;
@@ -2230,6 +2217,7 @@
 
         function addMessagePart(card, word) {
             if (!card || !word || builderSpeaking) return;
+            const activeToken = sessionToken;
 
             const isPrompt = card.closest('.builder-prompts') !== null;
             if (isPrompt) {
@@ -2255,14 +2243,26 @@
             card.classList.add('selected-part');
             card.setAttribute('aria-pressed', 'true');
 
+            const spokenPart = card.querySelector('span:last-child')?.textContent.trim() || word;
+
             if (selectedBuilderPrompt && selectedBuilderWord) {
                 const start = selectedBuilderPrompt.querySelector('span:last-child')?.textContent.trim() || '';
-                const ending = selectedBuilderWord.querySelector('span:last-child')?.textContent.trim() || word;
-                const sentence = `${start} ${ending.toLowerCase()}.`;
+                const ending = selectedBuilderWord.querySelector('span:last-child')?.textContent.trim() || '';
+                const fullSentence = `${start} ${ending.toLowerCase()}.`;
                 builderSpeaking = true;
-                speak(sentence, {
-                    onEnd: () => clearBuilderSelection()
+
+                speak(spokenPart, {
+                    token: activeToken,
+                    onEnd: () => {
+                        if (activeToken !== sessionToken || !builderSpeaking) return;
+                        speak(fullSentence, {
+                            token: activeToken,
+                            onEnd: () => clearBuilderSelection()
+                        });
+                    }
                 });
+            } else {
+                speak(spokenPart, { token: activeToken });
             }
         }
 
@@ -2540,6 +2540,7 @@
             speak(message, { token: activeToken });
         }
 
+        /* 40 animales con emojis, géneros y descripciones */
         const animalDatabase = [
             { name: 'Perro', gender: 'el', icon: '🐶', action: 'El perro es un gran compañero en el hogar.' },
             { name: 'Gato', gender: 'el', icon: '🐱', action: 'El gato vive en el hogar con cariño.' },
@@ -2610,6 +2611,7 @@
             });
         }
 
+        /* 57 alimentos en 5 categorías */
         const foodDatabase = [
             { name: 'Plátano', icon: '🍌', category: 'fruta', desc: 'Plátano dulce y rico.' },
             { name: 'Manzana', icon: '🍎', category: 'fruta', desc: 'Manzana roja crujiente.' },
@@ -3001,7 +3003,7 @@
             }
         }
 
-        /* Cuentos y aventuras */
+        /* Cuentos y aventuras ("Las aventuras de Néstor y la Mani" con 4 escenas por cuento, incluyendo Parque) */
         const stories = {
             aeropuerto: [
                 { icon: '✈️', title: '¡Despegue desde Uruguay!', text: 'Abróchense los cinturones porque empieza el viaje. Desde Uruguay, la Mani despega hacia las nubes para cruzar todo el océano Atlántico. Cada hora de vuelo la acerca un poco más a Gran Canaria y a un reencuentro que lleva mucho tiempo esperando.' },
@@ -3532,9 +3534,21 @@
 
         function checkSeriesChoice(chosen, btnElement) {
             const activeToken = sessionToken;
-            document.querySelectorAll('#seriesChoices .choice-btn.wrong-choice').forEach(btn => btn.classList.remove('wrong-choice'));
+            const allBtns = document.querySelectorAll('#seriesChoices .choice-btn');
+            allBtns.forEach(btn => btn.classList.remove('wrong-choice', 'correct-choice'));
             const puzzle = seriesPuzzles[currentSeriesIndex];
             if (chosen.name === puzzle.answer.name) {
+                if (btnElement) {
+                    btnElement.classList.add('correct-choice');
+                }
+                allBtns.forEach(btn => {
+                    btn.disabled = true;
+                });
+                const mysterySlot = document.querySelector('#seriesBoard .seq-slot.mystery');
+                if (mysterySlot) {
+                    mysterySlot.classList.remove('mystery');
+                    mysterySlot.innerText = puzzle.answer.icon;
+                }
                 speak('¡Excelente! Lo hiciste muy bien.', { token: activeToken });
                 if (gameNextRoundTimer) clearTimeout(gameNextRoundTimer);
                 gameNextRoundTimer = setTimeout(() => {
@@ -3593,7 +3607,7 @@
             }
         }
 
-        /* Dibujar letras con detección estricta de trazos fuera de la guía */
+        /* Dibujar letras con validación estricta del trazo (far_outside) exclusivamente por voz sin texto visual */
         const letters = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'Ñ', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z'];
         let currentLetterIndex = 12;
         let isDrawing = false;
@@ -3602,32 +3616,12 @@
         let drawnPoints = [];
         let drawWarningShown = false;
 
-        function setDrawWarningBanner(message) {
+        function clearDrawFeedbackText() {
             const banner = document.getElementById('drawFeedback');
             if (!banner) return;
-            if (message) {
-                banner.className = 'feedback-banner draw-warning-banner';
-                banner.textContent = message;
-                banner.style.display = 'block';
-            } else {
-                banner.className = 'feedback-banner';
-                banner.textContent = '';
-                banner.style.display = 'none';
-            }
-        }
-
-        function setDrawSuccessBanner(message) {
-            const banner = document.getElementById('drawFeedback');
-            if (!banner) return;
-            if (message) {
-                banner.className = 'feedback-banner draw-success-banner';
-                banner.textContent = message;
-                banner.style.display = 'block';
-            } else {
-                banner.className = 'feedback-banner';
-                banner.textContent = '';
-                banner.style.display = 'none';
-            }
+            banner.className = 'feedback-banner';
+            banner.textContent = '';
+            banner.style.display = 'none';
         }
 
         function getGuideBounds(canvas) {
@@ -3805,8 +3799,7 @@
             canvas.onpointerdown = function(e) {
                 e.preventDefault();
                 clearFinishCheckTimer();
-                setDrawWarningBanner('');
-                setDrawSuccessBanner('');
+                clearDrawFeedbackText();
                 drawWarningShown = false;
                 isDrawing = true;
                 hasDrawn = true;
@@ -3830,17 +3823,17 @@
                 e.preventDefault();
                 isDrawing = false;
                 clearFinishCheckTimer();
+                clearDrawFeedbackText();
                 const activeToken = sessionToken;
                 finishCheckTimer = setTimeout(() => {
                     if (activeToken !== sessionToken || isDrawing || !hasDrawn) return;
+                    clearDrawFeedbackText();
                     const evaluation = evaluateDrawing(canvas);
 
                     if (evaluation.status === 'far_outside') {
                         if (!drawWarningShown) {
                             drawWarningShown = true;
-                            const warningMsg = 'Nos salimos un poquito de la letra. Probamos de nuevo.';
-                            setDrawWarningBanner('');
-                            speak(warningMsg, { token: activeToken });
+                            speak('Nos salimos un poquito de la letra. Probamos de nuevo.', { token: activeToken });
                         }
                         return;
                     }
@@ -3848,19 +3841,14 @@
                     if (evaluation.status === 'insufficient') {
                         if (!drawWarningShown) {
                             drawWarningShown = true;
-                            const touchMsg = 'Casi, casi. Intenta tocar la letra gris.';
-                            setDrawWarningBanner('');
-                            speak(touchMsg, { token: activeToken });
+                            speak('Casi, casi. Intenta tocar la letra gris.', { token: activeToken });
                         }
                         return;
                     }
 
-                    setDrawWarningBanner('');
                     if (!letterCelebrated) {
                         letterCelebrated = true;
-                        const okMsg = `¡Muy bien! Practicaste la letra ${letters[currentLetterIndex]}.`;
-                        setDrawSuccessBanner('');
-                        speak(okMsg, { token: activeToken });
+                        speak(`¡Muy bien! Practicaste la letra ${letters[currentLetterIndex]}.`, { token: activeToken });
                     }
                 }, 850);
             };
@@ -3876,8 +3864,7 @@
             letterCelebrated = false;
             drawnPoints = [];
             drawWarningShown = false;
-            setDrawWarningBanner('');
-            setDrawSuccessBanner('');
+            clearDrawFeedbackText();
             if (!silent) {
                 speak('Dibujo borrado. Puedes empezar de nuevo.', { token: sessionToken });
             }
