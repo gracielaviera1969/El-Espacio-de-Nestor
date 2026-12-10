@@ -859,6 +859,40 @@
         .draw-btn.erase { background: #DC2626; }
         .draw-btn.next { background: #15803D; }
 
+        /* Aviso visual en naranja cuando el trazo sale fuera de la zona guía */
+        #drawFeedback.draw-warning-banner {
+            display: block !important;
+            width: 100%;
+            max-width: 420px;
+            margin-top: 8px;
+            padding: 16px 20px;
+            border-radius: 16px;
+            background-color: #9A3412 !important;
+            border: 3px solid #FB923C !important;
+            color: #FFFFFF !important;
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-align: center;
+            line-height: 1.45;
+        }
+
+        /* Aviso visual en verde cuando se completa correctamente el trazo de la letra */
+        #drawFeedback.draw-success-banner {
+            display: block !important;
+            width: 100%;
+            max-width: 420px;
+            margin-top: 8px;
+            padding: 16px 20px;
+            border-radius: 16px;
+            background-color: var(--vivid-green-bg) !important;
+            border: 3px solid var(--vivid-green) !important;
+            color: #FFFFFF !important;
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-align: center;
+            line-height: 1.45;
+        }
+
         /* Historias de anticipación: botón Escuchar oscuro y textos alineados a la izquierda */
         .anticipation-layout {
             display: block;
@@ -1661,7 +1695,7 @@
                     <button type="button" class="draw-btn erase" onclick="clearCanvas()" aria-label="Borrar">🗑️ Borrar</button>
                     <button type="button" class="draw-btn next" onclick="randomLetter()" aria-label="Otra letra">🎲 Otra letra</button>
                 </div>
-                <div id="drawFeedback" class="feedback-banner" role="status" aria-live="polite" style="display: none !important;"></div>
+                <div id="drawFeedback" class="feedback-banner" role="status" aria-live="polite"></div>
             </div>
         </div>
         <div id="numbersLearnPanel" style="display: none;">
@@ -1835,6 +1869,21 @@
 
         const submarinoSvg = `<svg width="45" height="45" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h20M12 2v4M8 6h8l2 6H6l2-6zM15 12v3l3 2v2H6v-2l3-2v-3"></path></svg>`;
         const xilofonoSvg = `<svg width="45" height="45" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l16-3v14L4 16z"></path><line x1="8" y1="7" x2="8" y2="17"></line><line x1="12" y1="6" x2="12" y2="18"></line><line x1="16" y1="5.5" x2="16" y2="18.5"></line></svg>`;
+
+        /* Ilustraciones SVG exactas de los 11 dinosaurios del fragmento */
+        const dinoSvgs = {
+            tiranosaurio: `<svg viewBox="0 0 80 80" width="76" height="76" aria-hidden="true"><path fill="#E65100" stroke="#212121" stroke-width="2.5" stroke-linejoin="round" d="M42 12c12 0 22 6 22 14 0 5-4 8-10 9h-8l2 5H42v6h6v4h-6v16h-7V52h-5v14h-7V48c-6 0-12-3-16-9 5 1 10 0 14-3 4-4 7-12 9-18 2-4 6-6 12-6z"></path><path fill="#FFFFFF" d="M51 31l2 4 2-4 2 4 2-4z"></path><circle cx="52" cy="19" r="3" fill="#FFFFFF"></circle><circle cx="53" cy="19" r="1.5" fill="#212121"></circle></svg>`,
+            triceratops: `<svg viewBox="0 0 80 80" width="76" height="76" aria-hidden="true"><path fill="#D84315" stroke="#212121" stroke-width="2.5" stroke-linejoin="round" d="M12 48c0-11 9-18 21-18h8l4-10c6 2 10 8 9 16l6 4v8H48v14h-7V50H27v12h-7V50c-5 0-8-1-8-2z"></path><path fill="#FFF8E1" stroke="#212121" stroke-width="2" stroke-linejoin="round" d="M54 32l15-7-11 11zm2 8l13-1-12 5zm-9-11l8-11-3 12z"></path><circle cx="48" cy="36" r="2.8" fill="#FFFFFF"></circle><circle cx="49" cy="36" r="1.4" fill="#212121"></circle></svg>`,
+            estegosaurio: `<svg viewBox="0 0 80 80" width="76" height="76" aria-hidden="true"><path fill="#FFB300" stroke="#212121" stroke-width="2.2" stroke-linejoin="round" d="M22 36l5-13 6 11zm12-3l6-14 6 13zm12 2l6-12 5 13z"></path><path fill="#8D6E63" stroke="#212121" stroke-width="2.5" stroke-linejoin="round" d="M10 46l10-8c7-5 19-6 29-2l12 4c4 1 7 4 7 7s-3 5-7 5H52v12h-7V52H31v12h-7V52H14l-6 4 2-6-6-2z"></path><path fill="#FFF8E1" stroke="#212121" stroke-width="1.8" d="M10 46l-6-5 8 2zm1 4l-7 3 7 1z"></path><circle cx="60" cy="44" r="2.5" fill="#FFFFFF"></circle><circle cx="61" cy="44" r="1.3" fill="#212121"></circle></svg>`,
+            diplodocus: `<svg viewBox="0 0 80 80" width="76" height="76" aria-hidden="true"><path fill="#0288D1" stroke="#212121" stroke-width="2.5" stroke-linejoin="round" d="M6 52c8 0 14-5 19-10 4-3 10-4 15-3l14-25c2-4 7-5 11-3s5 6 2 9l-5 4-11 24v16h-6V50H32v14h-6V50c-6 3-13 5-20 2z"></path><circle cx="60" cy="15" r="2.5" fill="#FFFFFF"></circle><circle cx="61" cy="15" r="1.3" fill="#212121"></circle></svg>`,
+            pterodactilo: `<svg viewBox="0 0 80 80" width="76" height="76" aria-hidden="true"><path fill="#7B1FA2" stroke="#212121" stroke-width="2.5" stroke-linejoin="round" d="M4 32c12-6 23-4 30 3l5-9-9-6 14 2 5 8 23 5-22 6-5 6 5 13-10-9-10 9 5-13-4-4C22 45 11 41 4 32z"></path><path fill="#FFB300" stroke="#212121" stroke-width="2" d="M49 30l23 5-22 5z"></path><circle cx="45" cy="31" r="2.5" fill="#FFFFFF"></circle><circle cx="46" cy="31" r="1.3" fill="#212121"></circle></svg>`,
+            braquiosaurio: `<svg viewBox="0 0 80 80" width="76" height="76" aria-hidden="true"><path fill="#F57C00" stroke="#212121" stroke-width="2.5" stroke-linejoin="round" d="M12 52l9-6c5-3 11-4 17-3l8-28c1-4 5-6 9-5 5 1 8 5 6 9l-4 3-7 26v18h-7V50H29v14h-6V52l-11 3z"></path><circle cx="53" cy="15" r="2.5" fill="#FFFFFF"></circle><circle cx="54" cy="15" r="1.3" fill="#212121"></circle></svg>`,
+            parasaurio: `<svg viewBox="0 0 80 80" width="76" height="76" aria-hidden="true"><path fill="#C2185B" stroke="#212121" stroke-width="2.5" stroke-linejoin="round" d="M10 52l11-7c6-4 13-5 20-3l7-14c-6-4-13-6-20-4 4-6 13-8 21-4 5 3 8 8 7 14l7 4v6H52v18h-7V50H32v12h-6V50l-16 5z"></path><circle cx="51" cy="31" r="2.5" fill="#FFFFFF"></circle><circle cx="52" cy="31" r="1.3" fill="#212121"></circle></svg>`,
+            anquilosaurio: `<svg viewBox="0 0 80 80" width="76" height="76" aria-hidden="true"><path fill="#6D4C41" stroke="#212121" stroke-width="2.5" stroke-linejoin="round" d="M16 48l10-2c4-10 15-16 27-14 8 1 14 6 16 14v6H56v10h-7V52H35v10h-7V52H16z"></path><circle cx="12" cy="48" r="6" fill="#FFB300" stroke="#212121" stroke-width="2.5"></circle><path fill="#FFF8E1" stroke="#212121" stroke-width="1.8" d="M32 35l3-6 3 5zm10-2l3-6 3 6zm10 2l3-6 3 6z"></path><circle cx="62" cy="43" r="2.5" fill="#FFFFFF"></circle><circle cx="63" cy="43" r="1.3" fill="#212121"></circle></svg>`,
+            espinosaurio: `<svg viewBox="0 0 80 80" width="76" height="76" aria-hidden="true"><path fill="#FFCA28" stroke="#212121" stroke-width="2.5" stroke-linejoin="round" d="M24 40c2-18 11-26 20-26s14 10 12 26z"></path><path fill="#D32F2F" stroke="#212121" stroke-width="2.5" stroke-linejoin="round" d="M8 50l13-7c8-3 18-4 28-3l23-3c3 0 5 2 5 5s-2 4-5 4H54v18h-7V50H35v14h-7V50l-20 4z"></path><circle cx="62" cy="40" r="2.5" fill="#FFFFFF"></circle><circle cx="63" cy="40" r="1.3" fill="#212121"></circle></svg>`,
+            brontosaurio: `<svg viewBox="0 0 80 80" width="76" height="76" aria-hidden="true"><path fill="#5E35B1" stroke="#212121" stroke-width="2.5" stroke-linejoin="round" d="M8 54l12-7c6-4 15-5 23-3l9-22c2-4 7-6 11-4s6 6 3 10l-4 3-8 21v14h-7V52H31v14h-7V52L8 57z"></path><circle cx="58" cy="21" r="2.5" fill="#FFFFFF"></circle><circle cx="59" cy="21" r="1.3" fill="#212121"></circle></svg>`,
+            bebedino: `<svg viewBox="0 0 80 80" width="76" height="76" aria-hidden="true"><path fill="#FF7043" stroke="#212121" stroke-width="2.5" stroke-linejoin="round" d="M29 36c0-9 5-15 11-15s11 6 11 15v6H29z"></path><circle cx="36" cy="30" r="2.5" fill="#FFFFFF"></circle><circle cx="36.5" cy="30" r="1.3" fill="#212121"></circle><circle cx="44" cy="30" r="2.5" fill="#FFFFFF"></circle><circle cx="44.5" cy="30" r="1.3" fill="#212121"></circle><path fill="#FFF8E1" stroke="#212121" stroke-width="2.5" stroke-linejoin="round" d="M21 40l7 5 6-5 6 5 6-5 7 5c1 14-7 24-16 24S20 54 21 40z"></path></svg>`
+        };
 
         function clearSpeechKeepAlive() {
             if (speechKeepAliveTimer) {
@@ -2282,18 +2331,30 @@
             { name: 'Naranja', hex: '#F97316', desc: 'Cálido como las naranjas.' },
             { name: 'Violeta', hex: '#A855F7', desc: 'Como las uvas.' },
             { name: 'Rosa', hex: '#EC4899', desc: 'Suave y tierno.' },
-            { name: 'Celeste', hex: '#38BDF8', desc: 'Suave como el agua clara.' }
+            { name: 'Celeste', hex: '#38BDF8', desc: 'Suave como el agua clara.' },
+            { name: 'Marrón', hex: '#92400E', desc: 'Como el tronco de los árboles y el chocolate.' },
+            { name: 'Blanco', hex: '#F8FAFC', desc: 'Luminoso como las nubes y la leche.' },
+            { name: 'Negro', hex: '#111827', desc: 'Profundo como la noche oscura.' },
+            { name: 'Gris', hex: '#6B7280', desc: 'Sereno como las piedras y las nubes suaves.' },
+            { name: 'Turquesa', hex: '#14B8A6', desc: 'Fresco como el agua del mar en la costa.' },
+            { name: 'Lila', hex: '#C084FC', desc: 'Delicado como las flores suaves.' },
+            { name: 'Azul Marino', hex: '#1E3A8A', desc: 'Intenso como el mar profundo.' },
+            { name: 'Beige', hex: '#D6C7B2', desc: 'Cálido y suave como la arena tranquila.' }
         ];
 
         const transportDatabase = [
             { name: 'Tren', icon: '🚂', isSvg: false, desc: 'Viaja por las vías sobre ruedas.' },
             { name: 'Taxi', icon: '🚕', isSvg: false, desc: 'Nos lleva de paseo por la ciudad.' },
             { name: 'Autobús', icon: '🚌', isSvg: false, desc: 'Lleva a muchas personas juntas.' },
+            { name: 'Lancha', icon: '🚤', isSvg: false, desc: 'Navega rápido por el agua.' },
             { name: 'Barco', icon: '🚢', isSvg: false, desc: 'Es grande y navega por el mar.' },
             { name: 'Avión', icon: '✈️', isSvg: false, desc: 'Vuela muy alto por el cielo.' },
             { name: 'Bicicleta', icon: '🚲', isSvg: false, desc: 'Se mueve pedaleando.' },
             { name: 'Auto', icon: '🚗', isSvg: false, desc: 'Viaja por la calle.' },
-            { name: 'Submarino', icon: submarinoSvg, isSvg: true, desc: 'Navega por debajo del agua.' }
+            { name: 'Moto', icon: '🏍️', isSvg: false, desc: 'Tiene dos ruedas y se mueve rápido.' },
+            { name: 'Helicóptero', icon: '🚁', isSvg: false, desc: 'Vuela en el aire con sus hélices.' },
+            { name: 'Submarino', icon: submarinoSvg, isSvg: true, desc: 'Navega por debajo del agua.' },
+            { name: 'Cohete', icon: '🚀', isSvg: false, desc: 'Viaja muy lejos hacia el espacio.' }
         ];
 
         const alphabetData = [
@@ -2327,10 +2388,17 @@
         ];
 
         const dinosaurDatabase = [
-            { name: 'Tiranosaurio', desc: 'Dinosaurio grande, camina en dos patas y come carne.', icon: '🦖' },
-            { name: 'Triceratops', desc: 'Tiene tres cuernos en la cara y come plantas.', icon: '🦕' },
-            { name: 'Estegosaurio', desc: 'Tiene placas en la espalda y come plantas.', icon: '🦴' },
-            { name: 'Diplodocus', desc: 'Tiene cuello y cola muy largos y come hojas.', icon: '🌿' }
+            { name: 'Tiranosaurio', desc: 'Dinosaurio grande, camina en dos patas, tiene brazos chiquitos y come carne.', svg: dinoSvgs.tiranosaurio },
+            { name: 'Triceratops', desc: 'Tiene tres cuernos en la cara, un escudo en el cuello y come plantas.', svg: dinoSvgs.triceratops },
+            { name: 'Estegosaurio', desc: 'Tiene puntas en la espalda, pinchos en la cola y come plantas.', svg: dinoSvgs.estegosaurio },
+            { name: 'Diplodocus', desc: 'Tiene cuello y cola muy largos y come hojas de los árboles.', svg: dinoSvgs.diplodocus },
+            { name: 'Pterodáctilo', desc: 'Vuela por el cielo con alas grandes y come peces y bichitos.', svg: dinoSvgs.pterodactilo },
+            { name: 'Braquiosaurio', desc: 'Es bien alto, tiene cuello largo y come hojas de arriba de los árboles.', svg: dinoSvgs.braquiosaurio },
+            { name: 'Parasaurio', desc: 'Tiene una cresta larga en la cabeza y come hojas y plantas.', svg: dinoSvgs.parasaurio },
+            { name: 'Anquilosaurio', desc: 'Tiene una capa dura en el lomo, una bola en la cola y come plantas.', svg: dinoSvgs.anquilosaurio },
+            { name: 'Espinosaurio', desc: 'Tiene una aleta grande en la espalda, le gusta el agua y come peces.', svg: dinoSvgs.espinosaurio },
+            { name: 'Brontosaurio', desc: 'Es enorme y tranquilo, tiene cuello largo y come muchas plantas.', svg: dinoSvgs.brontosaurio },
+            { name: 'Bebé dino', desc: 'Es chiquito, sale del huevo y come hojitas tiernas.', svg: dinoSvgs.bebedino }
         ];
 
         function switchLearnTab(tabType, event) {
@@ -2450,7 +2518,7 @@
                     card.onclick = () => seleccionarTarjeta(card, item.name + '. ' + item.desc);
                     card.innerHTML = `
                         <span class="card-top-label">${item.name}</span>
-                        <span class="item-icon" aria-hidden="true">${item.icon}</span>
+                        <div class="item-icon" aria-hidden="true">${item.svg}</div>
                     `;
                     grid.appendChild(card);
                 });
@@ -2530,18 +2598,57 @@
             { name: 'Naranja', icon: '🍊', category: 'fruta', desc: 'Naranja jugosa.' },
             { name: 'Uvas', icon: '🍇', category: 'fruta', desc: 'Uvas dulces.' },
             { name: 'Sandía', icon: '🍉', category: 'fruta', desc: 'Sandía fresca.' },
+            { name: 'Pera', icon: '🍐', category: 'fruta', desc: 'Pera jugosa y dulce.' },
+            { name: 'Kiwi', icon: '🥝', category: 'fruta', desc: 'Kiwi verde y refrescante.' },
+            { name: 'Piña', icon: '🍍', category: 'fruta', desc: 'Piña dulce y tropical.' },
+            { name: 'Melón', icon: '🍈', category: 'fruta', desc: 'Melón dulce y fresco.' },
+            { name: 'Cereza', icon: '🍒', category: 'fruta', desc: 'Cereza pequeña y dulce.' },
+            { name: 'Melocotón', icon: '🍑', category: 'fruta', desc: 'Melocotón suave y jugoso.' },
+            { name: 'Limón', icon: '🍋', category: 'fruta', desc: 'Limón amarillo y ácido.' },
+            { name: 'Mandarina', icon: '🍊', category: 'fruta', desc: 'Mandarina fácil de pelar y dulce.' },
+            { name: 'Arándanos', icon: '🫐', category: 'fruta', desc: 'Arándanos pequeños y sabrosos.' },
+            { name: 'Mango', icon: '🥭', category: 'fruta', desc: 'Mango dulce y aromático.' },
             { name: 'Lechuga', icon: '🥬', category: 'verdura', desc: 'Lechuga fresca para ensaladas.' },
             { name: 'Tomate', icon: '🍅', category: 'verdura', desc: 'Tomate rojo y fresco.' },
             { name: 'Zanahoria', icon: '🥕', category: 'verdura', desc: 'Zanahoria crujiente y sana.' },
             { name: 'Brócoli', icon: '🥦', category: 'verdura', desc: 'Brócoli verde nutritivo.' },
+            { name: 'Patata', icon: '🥔', category: 'verdura', desc: 'Patata versátil para preparar de muchas formas.' },
+            { name: 'Calabaza', icon: '🎃', category: 'verdura', desc: 'Calabaza suave y nutritiva.' },
+            { name: 'Maíz', icon: '🌽', category: 'verdura', desc: 'Maíz dorado y sabroso.' },
+            { name: 'Palta', icon: '🥑', category: 'verdura', desc: 'Palta cremosa y nutritiva.' },
+            { name: 'Pepino', icon: '🥒', category: 'verdura', desc: 'Pepino fresco y crujiente.' },
+            { name: 'Berenjena', icon: '🍆', category: 'verdura', desc: 'Berenjena morada y sabrosa.' },
+            { name: 'Ajo', icon: '🧄', category: 'verdura', desc: 'Ajo que da aroma a las comidas.' },
+            { name: 'Cebolla', icon: '🧅', category: 'verdura', desc: 'Cebolla para cocinar platos ricos.' },
             { name: 'Carne', icon: '🥩', category: 'carne', desc: 'Carne tierna y rica.' },
             { name: 'Pollo', icon: '🍗', category: 'carne', desc: 'Pollo tierno y sabroso.' },
+            { name: 'Jamón', icon: '🥓', category: 'carne', desc: 'Jamón sabroso para acompañar.' },
+            { name: 'Salchicha', icon: '🌭', category: 'carne', desc: 'Salchicha rica y práctica.' },
+            { name: 'Chuleta', icon: '🍖', category: 'carne', desc: 'Chuleta tierna para compartir.' },
+            { name: 'Hamburguesa', icon: '🍔', category: 'carne', desc: 'Hamburguesa sabrosa.' },
             { name: 'Pescado', icon: '🐟', category: 'pescado', desc: 'Pescado fresco del mar.' },
+            { name: 'Atún', icon: '🐠', category: 'pescado', desc: 'Atún nutritivo y sabroso.' },
             { name: 'Camarón', icon: '🍤', category: 'pescado', desc: 'Camarón sabroso.' },
+            { name: 'Langosta', icon: '🦞', category: 'pescado', desc: 'Langosta del mar.' },
+            { name: 'Cangrejo', icon: '🦀', category: 'pescado', desc: 'Cangrejo de la costa.' },
+            { name: 'Ostras', icon: '🦪', category: 'pescado', desc: 'Ostras del mar.' },
             { name: 'Sopa', icon: '🍲', category: 'comida', desc: 'Sopa calentita y reconfortante.' },
             { name: 'Arroz', icon: '🍚', category: 'comida', desc: 'Arroz blanco calentito.' },
+            { name: 'Puré', icon: '🥔', category: 'comida', desc: 'Puré suave y calentito.' },
             { name: 'Pasta', icon: '🍝', category: 'comida', desc: 'Pasta rica con salsa.' },
-            { name: 'Pan', icon: '🍞', category: 'comida', desc: 'Pan tierno y fresco.' }
+            { name: 'Pizza', icon: '🍕', category: 'comida', desc: 'Pizza para compartir.' },
+            { name: 'Huevo', icon: '🥚', category: 'comida', desc: 'Huevo nutritivo para distintas comidas.' },
+            { name: 'Pan', icon: '🍞', category: 'comida', desc: 'Pan tierno y fresco.' },
+            { name: 'Yogur', icon: '🥛', category: 'comida', desc: 'Yogur suave y fresco.' },
+            { name: 'Agua', icon: '💧', category: 'comida', desc: 'Agua fresca para hidratarnos.' },
+            { name: 'Jugo', icon: '🧃', category: 'comida', desc: 'Jugo rico y refrescante.' },
+            { name: 'Queso', icon: '🧀', category: 'comida', desc: 'Queso sabroso.' },
+            { name: 'Helado', icon: '🍨', category: 'comida', desc: 'Helado frío y dulce.' },
+            { name: 'Tarta', icon: '🍰', category: 'comida', desc: 'Tarta dulce para celebrar.' },
+            { name: 'Galletas', icon: '🍪', category: 'comida', desc: 'Galletas crujientes y dulces.' },
+            { name: 'Chocolate', icon: '🍫', category: 'comida', desc: 'Chocolate dulce y rico.' },
+            { name: 'Café', icon: '☕', category: 'comida', desc: 'Café calentito.' },
+            { name: 'Té', icon: '🍵', category: 'comida', desc: 'Té calentito y reconfortante.' }
         ];
 
         function renderFood(category) {
@@ -2609,7 +2716,7 @@
             }
         }
 
-        /* Historias de anticipación (7 historias completas sin numeración de pasos; Supermercado unificado; Salimos a pasear sin oración final) */
+        /* Historias de anticipación */
         const anticipationData = {
             medico: {
                 title: 'Voy al médico',
@@ -2875,7 +2982,7 @@
             }
         }
 
-        /* Cuentos y aventuras (5 cuentos completos sin prefijos de escena; Parque con 4 escenas y cierre original) */
+        /* Cuentos y aventuras */
         const stories = {
             aeropuerto: [
                 { icon: '✈️', title: '¡Despegue desde Uruguay!', text: 'Abróchense los cinturones porque empieza el viaje. Desde Uruguay, la Mani despega hacia las nubes para cruzar todo el océano Atlántico. Cada hora de vuelo la acerca un poco más a Gran Canaria y a un reencuentro que lleva mucho tiempo esperando.' },
@@ -3467,12 +3574,189 @@
             }
         }
 
-        /* Dibujar letras */
+        /* Dibujar letras con detección estricta de trazos fuera de la guía */
         const letters = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'Ñ', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z'];
         let currentLetterIndex = 12;
         let isDrawing = false;
         let hasDrawn = false;
         let letterCelebrated = false;
+        let drawnPoints = [];
+        let drawWarningShown = false;
+
+        function setDrawWarningBanner(message) {
+            const banner = document.getElementById('drawFeedback');
+            if (!banner) return;
+            if (message) {
+                banner.className = 'feedback-banner draw-warning-banner';
+                banner.textContent = message;
+                banner.style.display = 'block';
+            } else {
+                banner.className = 'feedback-banner';
+                banner.textContent = '';
+                banner.style.display = 'none';
+            }
+        }
+
+        function setDrawSuccessBanner(message) {
+            const banner = document.getElementById('drawFeedback');
+            if (!banner) return;
+            if (message) {
+                banner.className = 'feedback-banner draw-success-banner';
+                banner.textContent = message;
+                banner.style.display = 'block';
+            } else {
+                banner.className = 'feedback-banner';
+                banner.textContent = '';
+                banner.style.display = 'none';
+            }
+        }
+
+        function getGuideBounds(canvas) {
+            const w = canvas.width || 300;
+            const h = canvas.height || 300;
+            const guideEl = document.getElementById('guideLetter');
+            if (guideEl) {
+                const containerRect = canvas.parentElement.getBoundingClientRect();
+                const guideRect = guideEl.getBoundingClientRect();
+                if (containerRect.width > 0 && containerRect.height > 0 && guideRect.width > 0 && guideRect.height > 0) {
+                    const scaleX = w / containerRect.width;
+                    const scaleY = h / containerRect.height;
+                    const padX = (guideRect.width * scaleX) * 0.08;
+                    const padY = (guideRect.height * scaleY) * 0.08;
+                    return {
+                        left: (guideRect.left - containerRect.left) * scaleX - padX,
+                        right: (guideRect.right - containerRect.left) * scaleX + padX,
+                        top: (guideRect.top - containerRect.top) * scaleY - padY,
+                        bottom: (guideRect.bottom - containerRect.top) * scaleY + padY
+                    };
+                }
+            }
+            return {
+                left: w * 0.25,
+                right: w * 0.75,
+                top: h * 0.22,
+                bottom: h * 0.78
+            };
+        }
+
+        function getGuideLetterMaskSample(canvas, bounds) {
+            const letter = letters[currentLetterIndex] || 'M';
+            const offscreen = document.createElement('canvas');
+            const size = 140;
+            offscreen.width = size;
+            offscreen.height = size;
+            const octx = offscreen.getContext('2d');
+            if (!octx) return null;
+
+            const boxW = Math.max(20, bounds.right - bounds.left);
+            const boxH = Math.max(20, bounds.bottom - bounds.top);
+            const centerX = (bounds.left + bounds.right) / 2;
+            const centerY = (bounds.top + bounds.bottom) / 2;
+            const fontSize = Math.min(size * 0.86, Math.max(size * 0.55, (boxH / (canvas.height || 300)) * size * 0.92));
+
+            octx.fillStyle = '#000000';
+            octx.font = `700 ${fontSize}px 'Quicksand', sans-serif`;
+            octx.textAlign = 'center';
+            octx.textBaseline = 'middle';
+            octx.fillText(letter, size / 2, size / 2);
+
+            const imgData = octx.getImageData(0, 0, size, size).data;
+            const hitRadius = Math.max(4, size * 0.055);
+            return {
+                imgData,
+                size,
+                centerX,
+                centerY,
+                boxW,
+                boxH,
+                hitRadius
+            };
+        }
+
+        function isPointNearGuideGlyph(pt, maskInfo) {
+            if (!maskInfo) return true;
+            const normX = ((pt.x - maskInfo.centerX) / maskInfo.boxW) * (maskInfo.size * 0.76) + (maskInfo.size / 2);
+            const normY = ((pt.y - maskInfo.centerY) / maskInfo.boxH) * (maskInfo.size * 0.76) + (maskInfo.size / 2);
+            const r = Math.ceil(maskInfo.hitRadius);
+            const minX = Math.max(0, Math.floor(normX - r));
+            const maxX = Math.min(maskInfo.size - 1, Math.ceil(normX + r));
+            const minY = Math.max(0, Math.floor(normY - r));
+            const maxY = Math.min(maskInfo.size - 1, Math.ceil(normY + r));
+            const rSq = maskInfo.hitRadius * maskInfo.hitRadius;
+
+            for (let y = minY; y <= maxY; y++) {
+                for (let x = minX; x <= maxX; x++) {
+                    const dx = x - normX;
+                    const dy = y - normY;
+                    if (dx * dx + dy * dy <= rSq) {
+                        const alpha = maskInfo.imgData[(y * maskInfo.size + x) * 4 + 3];
+                        if (alpha > 30) return true;
+                    }
+                }
+            }
+            return false;
+        }
+
+        function evaluateDrawing(canvas) {
+            if (!drawnPoints.length) {
+                return { status: 'insufficient', outsideRatio: 1, insideCount: 0, glyphHits: 0 };
+            }
+
+            const bounds = getGuideBounds(canvas);
+            const margin = Math.min(canvas.width, canvas.height) * 0.04;
+            const maskInfo = getGuideLetterMaskSample(canvas, bounds);
+
+            let farOutsideCount = 0;
+            let insideCount = 0;
+            let glyphHits = 0;
+            let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+
+            for (let i = 0; i < drawnPoints.length; i++) {
+                const pt = drawnPoints[i];
+                if (pt.x < minX) minX = pt.x;
+                if (pt.x > maxX) maxX = pt.x;
+                if (pt.y < minY) minY = pt.y;
+                if (pt.y > maxY) maxY = pt.y;
+
+                const isFarOutside =
+                    pt.x < bounds.left - margin ||
+                    pt.x > bounds.right + margin ||
+                    pt.y < bounds.top - margin ||
+                    pt.y > bounds.bottom + margin;
+
+                if (isFarOutside) {
+                    farOutsideCount++;
+                } else {
+                    insideCount++;
+                }
+
+                if (isPointNearGuideGlyph(pt, maskInfo)) {
+                    glyphHits++;
+                }
+            }
+
+            const outsideRatio = farOutsideCount / drawnPoints.length;
+            const glyphHitRatio = glyphHits / drawnPoints.length;
+            const spanW = maxX - minX;
+            const spanH = maxY - minY;
+            const minStrokeSpan = Math.min(canvas.width, canvas.height) * 0.14;
+
+            if (outsideRatio > 0.88) {
+                return { status: 'far_outside', outsideRatio, insideCount, glyphHits, glyphHitRatio };
+            }
+
+            if (
+                drawnPoints.length < 10 ||
+                insideCount < 6 ||
+                glyphHits < 5 ||
+                glyphHitRatio < 0.25 ||
+                (spanW < minStrokeSpan && spanH < minStrokeSpan)
+            ) {
+                return { status: 'insufficient', outsideRatio, insideCount, glyphHits, glyphHitRatio };
+            }
+
+            return { status: 'ok', outsideRatio, insideCount, glyphHits, glyphHitRatio };
+        }
 
         function initDrawCanvas() {
             const canvas = document.getElementById('drawCanvas');
@@ -3502,9 +3786,13 @@
             canvas.onpointerdown = function(e) {
                 e.preventDefault();
                 clearFinishCheckTimer();
+                setDrawWarningBanner('');
+                setDrawSuccessBanner('');
+                drawWarningShown = false;
                 isDrawing = true;
                 hasDrawn = true;
                 const pos = getPos(e);
+                drawnPoints.push(pos);
                 ctx.beginPath();
                 ctx.moveTo(pos.x, pos.y);
             };
@@ -3513,6 +3801,7 @@
                 if (!isDrawing) return;
                 e.preventDefault();
                 const pos = getPos(e);
+                drawnPoints.push(pos);
                 ctx.lineTo(pos.x, pos.y);
                 ctx.stroke();
             };
@@ -3524,10 +3813,37 @@
                 clearFinishCheckTimer();
                 const activeToken = sessionToken;
                 finishCheckTimer = setTimeout(() => {
-                    if (activeToken !== sessionToken || isDrawing || letterCelebrated || !hasDrawn) return;
-                    letterCelebrated = true;
-                    speak(`¡Muy bien! Practicaste la letra ${letters[currentLetterIndex]}.`, { token: activeToken });
-                }, 950);
+                    if (activeToken !== sessionToken || isDrawing || !hasDrawn) return;
+                    const evaluation = evaluateDrawing(canvas);
+
+                    if (evaluation.status === 'far_outside') {
+                        if (!drawWarningShown) {
+                            drawWarningShown = true;
+                            const warningMsg = 'Nos salimos un poquito de la letra. Probamos de nuevo.';
+                            setDrawWarningBanner(warningMsg);
+                            speak(warningMsg, { token: activeToken });
+                        }
+                        return;
+                    }
+
+                    if (evaluation.status === 'insufficient') {
+                        if (!drawWarningShown) {
+                            drawWarningShown = true;
+                            const touchMsg = 'Casi, casi. Intenta tocar la letra gris.';
+                            setDrawWarningBanner(touchMsg);
+                            speak(touchMsg, { token: activeToken });
+                        }
+                        return;
+                    }
+
+                    setDrawWarningBanner('');
+                    if (!letterCelebrated) {
+                        letterCelebrated = true;
+                        const okMsg = `¡Muy bien! Practicaste la letra ${letters[currentLetterIndex]}.`;
+                        setDrawSuccessBanner(okMsg);
+                        speak(okMsg, { token: activeToken });
+                    }
+                }, 850);
             };
         }
 
@@ -3539,6 +3855,10 @@
             ctx.clearRect(0, 0, canvas.width, canvas.height);
             hasDrawn = false;
             letterCelebrated = false;
+            drawnPoints = [];
+            drawWarningShown = false;
+            setDrawWarningBanner('');
+            setDrawSuccessBanner('');
             if (!silent) {
                 speak('Dibujo borrado. Puedes empezar de nuevo.', { token: sessionToken });
             }
