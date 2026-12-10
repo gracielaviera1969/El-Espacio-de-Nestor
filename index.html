@@ -1695,7 +1695,6 @@
                     <button type="button" class="draw-btn erase" onclick="clearCanvas()" aria-label="Borrar">🗑️ Borrar</button>
                     <button type="button" class="draw-btn next" onclick="randomLetter()" aria-label="Otra letra">🎲 Otra letra</button>
                 </div>
-                <div id="drawFeedback" class="feedback-banner" role="status" aria-live="polite"></div>
             </div>
         </div>
         <div id="numbersLearnPanel" style="display: none;">
@@ -2558,10 +2557,30 @@
             { name: 'Mono', gender: 'el', icon: '🐵', action: 'El mono trepa por los árboles.' },
             { name: 'Jirafa', gender: 'la', icon: '🦒', action: 'La jirafa es un animal muy alto.' },
             { name: 'Oso', gender: 'el', icon: '🐻', action: 'El oso camina por el bosque.' },
+            { name: 'Tigre', gender: 'el', icon: '🐯', action: 'El tigre tiene rayas hermosas.' },
+            { name: 'Cebra', gender: 'la', icon: '🦓', action: 'La cebra tiene rayas blancas y negras.' },
             { name: 'Pez', gender: 'el', icon: '🐠', action: 'El pez nada feliz bajo el agua.' },
             { name: 'Ballena', gender: 'la', icon: '🐳', action: 'La ballena nada por el mar profundo.' },
             { name: 'Delfín', gender: 'el', icon: '🐬', action: 'El delfín salta sobre las olas del agua.' },
-            { name: 'Rana', gender: 'la', icon: '🐸', action: 'La rana salta sobre las hojas.' }
+            { name: 'Tiburón', gender: 'el', icon: '🦈', action: 'El tiburón nada en el mar.' },
+            { name: 'Ratón', gender: 'el', icon: '🐭', action: 'El ratón es pequeño y curioso.' },
+            { name: 'Zorro', gender: 'el', icon: '🦊', action: 'El zorro camina por el bosque.' },
+            { name: 'Koala', gender: 'el', icon: '🐨', action: 'El koala descansa en los árboles.' },
+            { name: 'Panda', gender: 'el', icon: '🐼', action: 'El oso panda come bambú.' },
+            { name: 'Rinoceronte', gender: 'el', icon: '🦏', action: 'El rinoceronte camina fuerte.' },
+            { name: 'Hipopótamo', gender: 'el', icon: '🦛', action: 'El hipopótamo nada en el río.' },
+            { name: 'Canguro', gender: 'el', icon: '🦘', action: 'El canguro salta muy alto.' },
+            { name: 'Búho', gender: 'el', icon: '🦉', action: 'El búho abre sus grandes ojos de noche.' },
+            { name: 'Rana', gender: 'la', icon: '🐸', action: 'La rana salta sobre las hojas.' },
+            { name: 'Pingüino', gender: 'el', icon: '🐧', action: 'El pingüino camina en el hielo.' },
+            { name: 'Camello', gender: 'el', icon: '🐪', action: 'El camello camina por el desierto.' },
+            { name: 'Serpiente', gender: 'la', icon: '🐍', action: 'La serpiente se desliza suavemente.' },
+            { name: 'Águila', gender: 'el', icon: '🦅', action: 'El águila vuela alto en el cielo.' },
+            { name: 'Pulpo', gender: 'el', icon: '🐙', action: 'El pulpo vive bajo el mar.' },
+            { name: 'Cangrejo', gender: 'el', icon: '🦀', action: 'El cangrejo camina en la arena.' },
+            { name: 'Mariposa', gender: 'la', icon: '🦋', action: 'La mariposa vuela de flor en flor.' },
+            { name: 'Abeja', gender: 'la', icon: '🐝', action: 'La abeja vuela entre las flores.' },
+            { name: 'Caracol', gender: 'el', icon: '🐌', action: 'El caracol avanza muy despacito.' }
         ];
 
         function renderAnimals() {
@@ -3820,7 +3839,7 @@
                         if (!drawWarningShown) {
                             drawWarningShown = true;
                             const warningMsg = 'Nos salimos un poquito de la letra. Probamos de nuevo.';
-                            setDrawWarningBanner(warningMsg);
+                            setDrawWarningBanner('');
                             speak(warningMsg, { token: activeToken });
                         }
                         return;
@@ -3830,7 +3849,7 @@
                         if (!drawWarningShown) {
                             drawWarningShown = true;
                             const touchMsg = 'Casi, casi. Intenta tocar la letra gris.';
-                            setDrawWarningBanner(touchMsg);
+                            setDrawWarningBanner('');
                             speak(touchMsg, { token: activeToken });
                         }
                         return;
@@ -3840,7 +3859,7 @@
                     if (!letterCelebrated) {
                         letterCelebrated = true;
                         const okMsg = `¡Muy bien! Practicaste la letra ${letters[currentLetterIndex]}.`;
-                        setDrawSuccessBanner(okMsg);
+                        setDrawSuccessBanner('');
                         speak(okMsg, { token: activeToken });
                     }
                 }, 850);
