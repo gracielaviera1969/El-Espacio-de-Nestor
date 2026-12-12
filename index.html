@@ -110,16 +110,24 @@
         }
 
         .brand-badge {
-            width: 64px;
-            height: 64px;
-            border-radius: 18px;
-            background: var(--vivid-blue-bg);
-            border: 3px solid #FFFFFF;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 2.2rem;
-        }
+    width: 96px;
+    height: 96px;
+    flex-shrink: 0;
+    border-radius: 18px;
+    background: var(--vivid-blue-bg);
+    border: 3px solid #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.2rem;
+}
+
+@media (max-width: 600px) {
+    .brand-badge {
+        width: 72px;
+        height: 72px;
+    }
+}
 
         .brand-title {
             font-size: 2rem;
@@ -1381,7 +1389,7 @@
         </div>
     </section>
 
-    <section id="buildPhraseView" class="view-section" tabindex="-1" aria-labelledby="buildPhraseHeading">
+<section id="buildPhraseView" class="view-section" tabindex="-1" aria-labelledby="buildPhraseHeading">
         <div class="view-header">
             <div>
                 <h2 id="buildPhraseHeading">Construir frases</h2>
@@ -1402,17 +1410,21 @@
                 <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Leer un cuento')"><span class="builder-icon" aria-hidden="true">📚</span><span>Leer un cuento</span></button>
                 <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Pintar')"><span class="builder-icon" aria-hidden="true">🖌️</span><span>Pintar</span></button>
                 <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Bailar')"><span class="builder-icon" aria-hidden="true">💃</span><span>Bailar</span></button>
-                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Leer')"><span class="builder-icon" aria-hidden="true">📖</span><span>Leer</span></button>
-                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Descansar')"><span class="builder-icon" aria-hidden="true">🛏️</span><span>Descansar</span></button>
                 <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Saltar')"><span class="builder-icon" aria-hidden="true">🦘</span><span>Saltar</span></button>
-                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Correr')"><span class="builder-icon" aria-hidden="true">🏃‍♂️</span><span>Correr</span></button>
+                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Correr')"><span class="builder-icon" aria-hidden="true">🏃</span><span>Correr</span></button>
                 <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Cantar')"><span class="builder-icon" aria-hidden="true">🎤</span><span>Cantar</span></button>
                 <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Comer')"><span class="builder-icon" aria-hidden="true">🍎</span><span>Comer</span></button>
                 <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Tomar agua')"><span class="builder-icon" aria-hidden="true">🥤</span><span>Tomar agua</span></button>
                 <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Ir al colegio')"><span class="builder-icon" aria-hidden="true">🎒</span><span>Ir al colegio</span></button>
                 <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Escuchar música')"><span class="builder-icon" aria-hidden="true">🎵</span><span>Escuchar música</span></button>
-                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Un abrazo')"><span class="builder-icon" aria-hidden="true">🫂</span><span>Un abrazo</span></button>
                 <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Ir al parque')"><span class="builder-icon" aria-hidden="true">🛝</span><span>Ir al parque</span></button>
+                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Ir a la playa')"><span class="builder-icon" aria-hidden="true">🏖️</span><span>Ir a la playa</span></button>
+                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Hacer un rompecabezas')"><span class="builder-icon" aria-hidden="true">🧩</span><span>Hacer un rompecabezas</span></button>
+                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Jugar con pelota')"><span class="builder-icon" aria-hidden="true">⚽</span><span>Jugar con pelota</span></button>
+                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Salir a pasear')"><span class="builder-icon" aria-hidden="true">🌳</span><span>Salir a pasear</span></button>
+                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Hacer burbujas')"><span class="builder-icon" aria-hidden="true">🫧</span><span>Hacer burbujas</span></button>
+                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Hacer manualidades')"><span class="builder-icon" aria-hidden="true">✂️</span><span>Hacer manualidades</span></button>
+                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Andar en bici')"><span class="builder-icon" aria-hidden="true">🚲</span><span>Andar en bici</span></button>
             </div>
         </div>
         <div class="section-footer-up">
@@ -1446,9 +1458,9 @@
                 <span class="item-icon" aria-hidden="true">👖</span>
                 <span>Ponerse la ropa</span>
             </button>
-            <button type="button" class="item-card" data-key="auto-zapatos" aria-pressed="false" onclick="toggleRoutine(this, 'Zapatos. Nos ponemos los zapatos listos para caminar. Después toca peinarse.')">
+            <button type="button" class="item-card" data-key="auto-zapatos" aria-pressed="false" onclick="toggleRoutine(this, 'Ponerse los zapatos. Nos ponemos los zapatos listos para caminar. Después toca peinarse.')">
                 <span class="item-icon" aria-hidden="true">👟</span>
-                <span>Zapatos</span>
+                <span>Ponerse los zapatos</span>
             </button>
             <button type="button" class="item-card" data-key="auto-peinarse" aria-pressed="false" onclick="toggleRoutine(this, 'Peinarse. Nos peinamos y acomodamos el pelo re lindo. Después toca mirarse al espejo.')">
                 <span class="item-icon" aria-hidden="true">🪮</span>
@@ -1458,7 +1470,7 @@
                 <span class="item-icon" aria-hidden="true">🪞</span>
                 <span>Mirarse al espejo</span>
             </button>
-            <button type="button" class="item-card" data-key="auto-ropa-sucia" aria-pressed="false" onclick="toggleRoutine(this, 'Guardar la ropa sucia. Llevamos la ropa que sacamos a su canasto. Terminamos este paso.')">
+            <button type="button" class="item-card" data-key="auto-ropa-sucia" aria-pressed="false" onclick="toggleRoutine(this, 'Guardar la ropa sucia. Llevamos la ropa que sacamos a su canasto. ¡Muy bien, terminamos este paso!')">
                 <span class="item-icon" aria-hidden="true">🧺</span>
                 <span>Guardar la ropa sucia</span>
             </button>
@@ -1549,9 +1561,23 @@
                 <span class="item-icon" aria-hidden="true">🏖️</span>
                 <span>Jugar en la arena</span>
             </button>
-            <button type="button" class="item-card" aria-pressed="false" aria-label="Andar en bicicleta o triciclo. Pedaleamos sintiendo el viento en la cara." onclick="selectParkActivity(this, 'Andar en bicicleta o triciclo. Pedaleamos sintiendo el viento en la cara.')">
-                <span class="item-icon" aria-hidden="true">🚲</span>
-                <span>Andar en bicicleta o triciclo</span>
+            <button type="button" class="item-card" aria-pressed="false" aria-label="Andar en triciclo. Pedaleamos sintiendo el viento en la cara." onclick="selectParkActivity(this, 'Andar en triciclo. Pedaleamos sintiendo el viento en la cara.')">
+                <span class="item-icon" aria-hidden="true">
+                    <svg width="56" height="56" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="35" cy="34" r="7" fill="#37474F" stroke="#263238" stroke-width="2.5"/>
+                        <circle cx="35" cy="34" r="3" fill="#FDD835"/>
+                        <circle cx="13" cy="35" r="5.5" fill="#37474F" stroke="#263238" stroke-width="2.5"/>
+                        <circle cx="13" cy="35" r="2.2" fill="#FDD835"/>
+                        <circle cx="19" cy="35" r="5.5" fill="#37474F" stroke="#263238" stroke-width="2.5"/>
+                        <circle cx="19" cy="35" r="2.2" fill="#FDD835"/>
+                        <path d="M16 31L24 20H34L35 34" stroke="#E53935" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M24 20L21 13H15" stroke="#E53935" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <ellipse cx="17" cy="12.5" rx="5" ry="2.5" fill="#FFA726"/>
+                        <path d="M33 20L31 12H27" stroke="#E53935" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <line x1="26" y1="12" x2="35" y2="12" stroke="#FDD835" stroke-width="3" stroke-linecap="round"/>
+                    </svg>
+                </span>
+                <span>Andar en triciclo</span>
             </button>
             <button type="button" class="item-card" aria-pressed="false" aria-label="Correr. Corremos por el césped sintiéndonos libres y felices." onclick="selectParkActivity(this, 'Correr. Corremos por el césped sintiéndonos libres y felices.')">
                 <span class="item-icon" aria-hidden="true">🏃‍♂️</span>
@@ -1580,10 +1606,6 @@
             <button type="button" class="item-card" aria-pressed="false" aria-label="Jugar en el patio. Jugamos en el patio al aire libre." onclick="selectParkActivity(this, 'Jugar en el patio. Jugamos en el patio al aire libre.')">
                 <span class="item-icon" aria-hidden="true">🏡</span>
                 <span>Jugar en el patio</span>
-            </button>
-            <button type="button" class="item-card" aria-pressed="false" aria-label="Hacer burbujas. Soplamos suave y vemos flotar las burbujas." onclick="selectParkActivity(this, 'Hacer burbujas. Soplamos suave y vemos flotar las burbujas.')">
-                <span class="item-icon" aria-hidden="true">🫧</span>
-                <span>Hacer burbujas</span>
             </button>
             <button type="button" class="item-card" aria-pressed="false" aria-label="Bailar con música. Escuchamos música y nos movemos a nuestro ritmo." onclick="selectParkActivity(this, 'Bailar con música. Escuchamos música y nos movemos a nuestro ritmo.')">
                 <span class="item-icon" aria-hidden="true">💃</span>
