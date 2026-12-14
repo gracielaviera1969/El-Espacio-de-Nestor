@@ -1379,70 +1379,71 @@
         </nav>
     </header>
 
-    <!-- Menú principal con 12 tarjetas alineadas a WCAG 2.5.3 (etiqueta guía + título visible en aria-label) -->
-    <main class="main-container" id="mainMenu" tabindex="-1" aria-label="Menú principal de actividades">
-        <button type="button" class="module-card blue" onclick="showView('routineView')" aria-label="Orden del día. Mi rutina">
-            <span class="module-icon-wrap" aria-hidden="true">📅</span>
-            <span class="module-adult-guide">Orden del día</span>
-            <span class="module-title">Mi rutina</span>
-        </button>
-        <button type="button" class="module-card cyan" onclick="showView('autonomyView')" aria-label="Autonomía. Me visto y peino">
-            <span class="module-icon-wrap" aria-hidden="true">👕</span>
-            <span class="module-adult-guide">Autonomía</span>
-            <span class="module-title">Me visto y peino</span>
-        </button>
-        <button type="button" class="module-card cyan" onclick="showView('commView')" aria-label="Pedidos básicos. Quiero">
-            <span class="module-icon-wrap" aria-hidden="true">💬</span>
-            <span class="module-adult-guide">Pedidos básicos</span>
-            <span class="module-title">Quiero</span>
-        </button>
-        <button type="button" class="module-card green" onclick="showView('buildPhraseView')" aria-label="Armar oraciones. Construir frases">
-            <span class="module-icon-wrap" aria-hidden="true">🗒️</span>
-            <span class="module-adult-guide">Armar oraciones</span>
-            <span class="module-title">Construir frases</span>
-        </button>
-        <button type="button" class="module-card cyan" onclick="showView('anticipateView')" aria-label="Anticipación. Historias">
-            <span class="module-icon-wrap" aria-hidden="true">🖼️</span>
-            <span class="module-adult-guide">Anticipación</span>
-            <span class="module-title">Historias</span>
-        </button>
-        <button type="button" class="module-card purple" onclick="showView('storyView')" aria-label="Cuentos. Aventuras">
-            <span class="module-icon-wrap" aria-hidden="true" style="overflow: hidden; padding: 0;">
-                <img src="nestorylamani.jpeg" alt="" style="width: 100%; height: 100%; object-fit: contain; object-position: center top; border-radius: inherit; display: block;">
-            </span>
-            <span class="module-adult-guide">Cuentos</span>
-            <span class="module-title">Aventuras</span>
-        </button>
-        <button type="button" class="module-card green" onclick="showView('parkView')" aria-label="Paseo y juego. Tiempo libre">
-            <span class="module-icon-wrap" aria-hidden="true">🌳</span>
-            <span class="module-adult-guide">Paseo y juego</span>
-            <span class="module-title">Tiempo libre</span>
-        </button>
-        <button type="button" class="module-card pink" onclick="showView('colorsLearnView')" aria-label="Letras, colores y números. Aprender">
-            <span class="module-icon-wrap" aria-hidden="true">🧠</span>
-            <span class="module-adult-guide">Letras, colores y números</span>
-            <span class="module-title">Aprender</span>
-        </button>
-        <button type="button" class="module-card yellow" onclick="showView('animalsView')" aria-label="Seres vivos. Animales">
-            <span class="module-icon-wrap" aria-hidden="true">🦁</span>
-            <span class="module-adult-guide">Seres vivos</span>
-            <span class="module-title">Animales</span>
-        </button>
-        <button type="button" class="module-card green" onclick="showView('foodView')" aria-label="Comidas. Alimentos">
-            <span class="module-icon-wrap" aria-hidden="true">🥗</span>
-            <span class="module-adult-guide">Comidas</span>
-            <span class="module-title">Alimentos</span>
-        </button>
-        <button type="button" class="module-card red" onclick="showView('gameView')" aria-label="Desafíos visuales. Juegos y retos">
-            <span class="module-icon-wrap" aria-hidden="true">⚡</span>
-            <span class="module-adult-guide">Desafíos visuales</span>
-            <span class="module-title">Juegos y retos</span>
-        </button>
-        <button type="button" class="module-card teal" onclick="showView('emotionView')" aria-label="Emociones. ¿Cómo me siento hoy?">
-            <span class="module-icon-wrap" aria-hidden="true">💙</span>
-            <span class="module-adult-guide">Emociones</span>
-            <span class="module-title">¿Cómo me siento hoy?</span>
-        </button>
+<!-- Menú principal con 12 tarjetas alineadas a WCAG 2.5.3 (nombre accesible derivado del texto visible) -->
+<main class="main-container" id="mainMenu" tabindex="-1" aria-label="Menú principal de actividades">
+    <button type="button" class="module-card blue" onclick="showView('routineView')">
+        <span class="module-icon-wrap" aria-hidden="true">📅</span>
+        <span class="module-adult-guide">Orden del día</span>
+        <span class="module-title">Mi rutina</span>
+    </button>
+    <button type="button" class="module-card cyan" onclick="showView('autonomyView')">
+        <span class="module-icon-wrap" aria-hidden="true">👕</span>
+        <span class="module-adult-guide">Autonomía</span>
+        <span class="module-title">Me visto y peino</span>
+    </button>
+    <button type="button" class="module-card cyan" onclick="showView('commView')">
+        <span class="module-icon-wrap" aria-hidden="true">💬</span>
+        <span class="module-adult-guide">Pedidos básicos</span>
+        <span class="module-title">Quiero</span>
+    </button>
+    <button type="button" class="module-card green" onclick="showView('buildPhraseView')">
+        <span class="module-icon-wrap" aria-hidden="true">🗒️</span>
+        <span class="module-adult-guide">Armar oraciones</span>
+        <span class="module-title">Construir frases</span>
+    </button>
+    <button type="button" class="module-card cyan" onclick="showView('anticipateView')">
+        <span class="module-icon-wrap" aria-hidden="true">🖼️</span>
+        <span class="module-adult-guide">Anticipación</span>
+        <span class="module-title">Historias</span>
+    </button>
+    <button type="button" class="module-card purple" onclick="showView('storyView')">
+        <span class="module-icon-wrap" aria-hidden="true" style="overflow: hidden; padding: 0;">
+            <img src="nestorylamani.jpeg" alt="" style="width: 100%; height: 100%; object-fit: contain; object-position: center top; border-radius: inherit; display: block;">
+        </span>
+        <span class="module-adult-guide">Cuentos</span>
+        <span class="module-title">Aventuras</span>
+    </button>
+    <button type="button" class="module-card green" onclick="showView('parkView')">
+        <span class="module-icon-wrap" aria-hidden="true">🌳</span>
+        <span class="module-adult-guide">Paseo y juego</span>
+        <span class="module-title">Tiempo libre</span>
+    </button>
+    <button type="button" class="module-card pink" onclick="showView('colorsLearnView')">
+        <span class="module-icon-wrap" aria-hidden="true">🧠</span>
+        <span class="module-adult-guide">Letras, colores y números</span>
+        <span class="module-title">Aprender</span>
+    </button>
+    <button type="button" class="module-card yellow" onclick="showView('animalsView')">
+        <span class="module-icon-wrap" aria-hidden="true">🦁</span>
+        <span class="module-adult-guide">Seres vivos</span>
+        <span class="module-title">Animales</span>
+    </button>
+    <button type="button" class="module-card green" onclick="showView('foodView')">
+        <span class="module-icon-wrap" aria-hidden="true">🥗</span>
+        <span class="module-adult-guide">Comidas</span>
+        <span class="module-title">Alimentos</span>
+    </button>
+    <button type="button" class="module-card red" onclick="showView('gameView')">
+        <span class="module-icon-wrap" aria-hidden="true">⚡</span>
+        <span class="module-adult-guide">Desafíos visuales</span>
+        <span class="module-title">Juegos y retos</span>
+    </button>
+    <button type="button" class="module-card teal" onclick="showView('emotionView')">
+        <span class="module-icon-wrap" aria-hidden="true">💙</span>
+        <span class="module-adult-guide">Emociones</span>
+        <span class="module-title">¿Cómo me siento hoy?</span>
+    </button>
+</main>
     </main>
 
     <section id="routineView" class="view-section" tabindex="-1" aria-labelledby="routineHeading">
