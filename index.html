@@ -694,12 +694,14 @@
         }
 
         .sum-group-caption {
+            display: block;
             font-size: 1.15rem;
             font-weight: 700;
             color: var(--vivid-cyan);
         }
 
         .sum-operator {
+            display: inline-block;
             font-size: clamp(2.2rem, 5vw, 3.2rem);
             font-weight: 700;
             color: var(--vivid-yellow);
@@ -714,7 +716,7 @@
             border-radius: 18px;
             background: var(--card-bg);
             border: 3px dashed var(--vivid-yellow);
-            display: flex;
+            display: inline-flex;
             align-items: center;
             justify-content: center;
         }
@@ -726,6 +728,7 @@
         }
 
         .sum-result-number {
+            display: block;
             font-size: clamp(2.2rem, 5vw, 3rem);
             font-weight: 700;
             color: #FFFFFF;
@@ -2507,7 +2510,6 @@
 
             if (viewId === 'mainMenu') {
                 mainMenu.classList.remove('hidden');
-                mainMenu.focus({ preventScroll: true });
                 speak('Menú principal. Elige una actividad.', { token: activeToken });
             } else {
                 mainMenu.classList.add('hidden');
@@ -2520,16 +2522,16 @@
                 const subtitleElement = targetSection.querySelector('.section-subtitle');
                 const subtitleText = subtitleElement ? '. ' + subtitleElement.innerText : '';
                 if (viewId === 'anticipateView') {
+                    loadAnticipation('medico', null, activeToken);
                     speak('Historias. Elige una situación. Puedes escuchar la historia completa o tocar cada escena.', { token: activeToken });
                 } else if (viewId === 'storyView') {
+                    loadStory('aeropuerto', null, activeToken);
                     speak('Las aventuras de Néstor y la Mani. Cuentos para compartir para escuchar y leer juntos.', { token: activeToken });
                 } else if (title) {
                     speak(title + subtitleText, { token: activeToken });
                 }
 
-                if (viewId === 'anticipateView') loadAnticipation('medico', null, activeToken);
-                else if (viewId === 'storyView') loadStory('aeropuerto', null, activeToken);
-                else if (viewId === 'gameView') {
+                if (viewId === 'gameView') {
                     document.querySelectorAll('#gameView .cat-btn').forEach((t, idx) => {
                         t.classList.toggle('active-cat', idx === 0);
                         t.setAttribute('aria-pressed', String(idx === 0));
@@ -3098,8 +3100,6 @@
             if (resultNum) resultNum.textContent = String(chosenNum);
 
             const readout = document.getElementById('sumWrongReadout');
-            const badge = document.getElementById('sumWrongNumberBadge');
-            const textEl = document.getElementById('sumWrongText');
 
             if (chosenNum === total) {
                 sumSolved = true;
@@ -3508,17 +3508,19 @@
         let anticipationIndex = 0;
         let anticipationToken = 0;
 
-        function stopAnticipationAudio() {
+        function stopAnticipationAudio(cancelBrowserSpeech = true) {
             anticipationPlaying = false;
             anticipationPaused = false;
             anticipationToken++;
             clearSpeechKeepAlive();
-            try {
-                if ('speechSynthesis' in window) {
-                    if (window.speechSynthesis.paused) window.speechSynthesis.resume();
-                    window.speechSynthesis.cancel();
-                }
-            } catch (e) {}
+            if (cancelBrowserSpeech) {
+                try {
+                    if ('speechSynthesis' in window) {
+                        if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+                        window.speechSynthesis.cancel();
+                    }
+                } catch (e) {}
+            }
             syncAnticipationAudioButton();
         }
 
@@ -3659,8 +3661,9 @@
         }
 
         function loadAnticipation(key, event, externalToken = null) {
-            stopAnticipationAudio();
-            if (event && event.currentTarget) {
+            const isTabClick = Boolean(event && event.currentTarget);
+            stopAnticipationAudio(isTabClick);
+            if (isTabClick) {
                 stopAllSpeechAndTimers(true);
             }
             const activeToken = externalToken !== null ? externalToken : sessionToken;
@@ -3675,7 +3678,7 @@
 
             renderAnticipationScenes(validKey);
             const data = anticipationData[validKey];
-            if (data && event && event.currentTarget) {
+            if (data && isTabClick) {
                 speak(`${data.title}. ${data.intro}`, { token: activeToken });
             }
         }
@@ -3759,7 +3762,7 @@
             });
         }
 
-        function stopStoryAudio() {
+        function stopStoryAudio(cancelBrowserSpeech = true) {
             isPlayingFullStory = false;
             isStoryPaused = false;
             storyPausedSceneIndex = 0;
@@ -3773,12 +3776,14 @@
                 clearTimeout(storyVisualTimer);
                 storyVisualTimer = null;
             }
-            try {
-                if ('speechSynthesis' in window) {
-                    if (window.speechSynthesis.paused) window.speechSynthesis.resume();
-                    window.speechSynthesis.cancel();
-                }
-            } catch (e) {}
+            if (cancelBrowserSpeech) {
+                try {
+                    if ('speechSynthesis' in window) {
+                        if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+                        window.speechSynthesis.cancel();
+                    }
+                } catch (e) {}
+            }
             updateStoryStatus('');
             syncStoryToggleButton();
         }
@@ -3860,8 +3865,9 @@
         }
 
         function loadStory(storyKey, event, externalToken = null) {
-            stopStoryAudio();
-            if (event && event.currentTarget) stopAllSpeechAndTimers(true);
+            const isTabClick = Boolean(event && event.currentTarget);
+            stopStoryAudio(isTabClick);
+            if (isTabClick) stopAllSpeechAndTimers(true);
             const activeToken = externalToken !== null ? externalToken : sessionToken;
             currentStoryKey = stories[storyKey] ? storyKey : 'aeropuerto';
             currentStoryIndex = 0;
@@ -3870,7 +3876,7 @@
                 t.classList.remove('active-cat');
                 t.setAttribute('aria-pressed', 'false');
             });
-            const clickedBtn = event && event.currentTarget ? event.currentTarget : document.getElementById(`tab-${currentStoryKey}`);
+            const clickedBtn = isTabClick ? event.currentTarget : document.getElementById(`tab-${currentStoryKey}`);
             if (clickedBtn) {
                 clickedBtn.classList.add('active-cat');
                 clickedBtn.setAttribute('aria-pressed', 'true');
@@ -3923,7 +3929,7 @@
             container.appendChild(liveStatus);
 
             syncStoryToggleButton();
-            if (event && event.currentTarget) {
+            if (isTabClick) {
                 const label = event.currentTarget.getAttribute('aria-label');
                 if (label) speak(label, { token: activeToken });
             }
