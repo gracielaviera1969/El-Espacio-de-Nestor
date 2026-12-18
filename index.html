@@ -74,6 +74,7 @@
         .grid-card,
         .choice-btn,
         .find-card,
+        .pair-card,
         .draw-btn,
         .builder-card,
         .anticipation-card,
@@ -708,7 +709,6 @@
             line-height: 1;
         }
 
-        /* Slot de total: estrictamente solo número, sin imágenes ni emojis */
         .sum-result-slot {
             min-width: 96px;
             min-height: 96px;
@@ -743,7 +743,6 @@
             text-align: center;
         }
 
-        /* Botones numéricos del 1 al 10 debajo de la suma */
         .sum-number-pad {
             display: grid;
             grid-template-columns: repeat(5, minmax(64px, 1fr));
@@ -847,6 +846,12 @@
             margin: 0 auto;
         }
 
+        @media (min-width: 640px) {
+            .color-options {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+            }
+        }
+
         .game-shape-item {
             position: relative;
             width: 100%;
@@ -861,7 +866,11 @@
         }
 
         .game-shape-item.shape-circle {
-            border-radius: 999px;
+            aspect-ratio: 1 / 1;
+            width: min(100%, 148px);
+            height: auto;
+            margin: 0 auto;
+            border-radius: 50%;
         }
 
         .game-shape-item.shape-rectangle {
@@ -869,7 +878,41 @@
         }
 
         .game-shape-item.shape-triangle {
-            background-color: #0F172A;
+            background: transparent !important;
+            background-color: transparent !important;
+            border: none !important;
+            border-radius: 0 !important;
+            box-shadow: none !important;
+            min-height: 0;
+            aspect-ratio: 1 / 1;
+            width: min(100%, 148px);
+            height: auto;
+            margin: 0 auto;
+            padding: 0;
+            overflow: visible;
+        }
+
+        .game-shape-item.shape-triangle svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+            overflow: visible;
+            filter: drop-shadow(0 0 2px #FFFFFF) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.5));
+        }
+
+        .game-shape-item.shape-triangle.selected-correct,
+        .game-shape-item.shape-triangle.selected-wrong {
+            border: none !important;
+            box-shadow: none !important;
+            background: transparent !important;
+        }
+
+        .game-shape-item.shape-triangle.selected-correct svg {
+            filter: drop-shadow(0 0 3px #22C55E) drop-shadow(0 0 8px rgba(34, 197, 94, 0.9));
+        }
+
+        .game-shape-item.shape-triangle.selected-wrong svg {
+            filter: drop-shadow(0 0 3px #FACC15) drop-shadow(0 0 8px rgba(250, 204, 21, 0.9));
         }
 
         .game-shape-item.selected-correct::after,
@@ -1012,6 +1055,86 @@
             position: relative;
         }
 
+        /* Estilos del juego de Pares */
+        .pairs-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+            width: 100%;
+            max-width: 680px;
+            margin: 20px auto 0 auto;
+        }
+
+        .pair-card {
+            background: var(--bg-color);
+            border: 3px solid #E2E8F0;
+            border-radius: 20px;
+            min-height: 130px;
+            padding: 12px 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            cursor: pointer;
+            color: #FFFFFF;
+            font-size: 2.8rem;
+            font-weight: 700;
+            position: relative;
+            transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+        }
+
+        .pair-card:hover:not(:disabled) {
+            background: #1E293B;
+            border-color: #FFFFFF;
+        }
+
+        .pair-card:focus-visible {
+            outline: 4px solid var(--vivid-yellow) !important;
+            outline-offset: 4px !important;
+        }
+
+        .pair-card.flipped {
+            background: var(--vivid-blue-bg);
+            border-color: var(--vivid-cyan);
+            transform: scale(1.03);
+        }
+
+        .pair-card.matched {
+            background: var(--vivid-green-bg);
+            border-color: var(--vivid-green);
+            color: #FFFFFF;
+            opacity: 1 !important;
+            cursor: default;
+        }
+
+        .pair-card.matched::after {
+            content: "✓";
+            position: absolute;
+            top: 8px;
+            right: 10px;
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #FFFFFF;
+        }
+
+        .pair-card.mismatch {
+            background: #fef3c7 !important;
+            border-color: #d97706 !important;
+            color: #0f172a !important;
+        }
+        @media (min-width: 640px) {
+            .color-options {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 639px) {
+            .game-shape-item.shape-circle {
+                max-width: 132px;
+            }
+        }
+
         @media (max-width: 480px) {
             .sequence-board {
                 gap: 10px;
@@ -1119,7 +1242,9 @@
             transform: translate(-50%, -50%);
             font-size: min(16rem, 45vw);
             font-weight: 700;
-            color: rgba(100, 116, 139, 0.35);
+            color: #FFFFFF;
+            -webkit-text-stroke: 3px #0F172A;
+            text-shadow: 0 2px 10px rgba(15, 23, 42, 0.45);
             pointer-events: none;
             line-height: 1;
             z-index: 1;
@@ -2007,7 +2132,7 @@
         <div id="learnDrawPanel" style="display: none;">
             <div class="view-header">
                 <div>
-                    <h3>Aprendo a escribir las letras</h3>
+                    <h3 style="color: #FFFFFF;">Aprendo a escribir las letras</h3>
                 </div>
             </div>
             <div class="draw-section">
@@ -2114,6 +2239,7 @@
             <button type="button" class="cat-btn" id="gtab-memory" aria-pressed="false" onclick="switchGameTab('memory', event)" aria-label="2. Memoria. Vamos a jugar a recordar animales.">2. Memoria</button>
             <button type="button" class="cat-btn" id="gtab-series" aria-pressed="false" onclick="switchGameTab('series', event)" aria-label="3. Series. Vamos a completar las series.">3. Series</button>
             <button type="button" class="cat-btn" id="gtab-find" aria-pressed="false" onclick="switchGameTab('find', event)" aria-label="4. Buscar. Vamos a buscar al animal escondido.">4. Buscar</button>
+            <button type="button" class="cat-btn" id="gtab-pairs" aria-pressed="false" onclick="switchGameTab('pairs', event)" aria-label="5. Pares. Vamos a encontrar los pares iguales.">5. Pares</button>
         </div>
 
         <div id="panel-colors" class="game-panel active-game">
@@ -2143,6 +2269,12 @@
             <h3 id="findPrompt" class="game-prompt">¿Dónde está el animal?</h3>
             <div class="find-grid" id="findGrid"></div>
             <p id="findFeedback" class="game-feedback-text" role="status" aria-live="polite"></p>
+        </div>
+
+        <div id="panel-pairs" class="game-panel">
+            <h3 id="pairsPrompt" class="game-prompt"></h3>
+            <div class="pairs-grid" id="pairsGrid" role="group" aria-label="Tablero de pares"></div>
+            <p id="pairsFeedback" class="game-feedback-text" role="status" aria-live="polite"></p>
         </div>
 
         <div class="section-footer-up">
@@ -3014,7 +3146,6 @@
         let recentSumIndices = [0];
         let sumSolved = false;
 
-        /* Concordancia exacta en español: 1 -> singular, >1 -> plural */
         function formatGroupLabel(count, itemKey) {
             const info = sumItemsCatalog[itemKey] || sumItemsCatalog.auto;
             const cleanCount = Number(count) === 1 ? 1 : Number(count);
@@ -3161,7 +3292,6 @@
                 general.push(i);
             }
 
-            // Alterna con frecuencia para que aparezcan sumas fáciles con resultados pequeños junto con las sumas hasta 10
             const preferSmall = Math.random() < 0.45;
             let pool;
             if (preferSmall && freshEasySmall.length > 0) {
@@ -3965,6 +4095,9 @@
             } else if (gameKey === 'find') {
                 speak('Buscar animal. Vamos a buscar al animal escondido.', { token: activeToken });
                 initFindAnimalRound(activeToken);
+            } else if (gameKey === 'pairs') {
+                speak('¡A buscar parejas! Toca dos cartas para descubrir si son iguales.', { token: activeToken });
+                initPairsRound(activeToken);
             }
         }
 
@@ -3993,15 +4126,37 @@
             container.innerHTML = '';
 
             const optionsSet = [currentShapeTarget];
-            while (optionsSet.length < 6) {
-                const col = shapeColors[Math.floor(Math.random() * shapeColors.length)];
-                const shp = shapesList[Math.floor(Math.random() * shapesList.length)];
+            const usedShapeTypes = new Set([currentShapeTarget.shape.type]);
+
+            // Priorizar distintas formas y colores para intercalar las opciones
+            while (optionsSet.length < 4) {
+                const availableShapes = shapesList.filter(s => !usedShapeTypes.has(s.type));
+                const shapePool = availableShapes.length > 0 ? availableShapes : shapesList;
+                const shp = shapePool[Math.floor(Math.random() * shapePool.length)];
+                const usedColors = new Set(optionsSet.map(o => o.color.name));
+                const availableColors = shapeColors.filter(c => !usedColors.has(c.name));
+                const colorPool = availableColors.length > 0 ? availableColors : shapeColors;
+                const col = colorPool[Math.floor(Math.random() * colorPool.length)];
+
                 if (!optionsSet.some(o => o.color.name === col.name && o.shape.type === shp.type)) {
                     optionsSet.push({ color: col, shape: shp });
+                    usedShapeTypes.add(shp.type);
                 }
             }
-            optionsSet.sort(() => Math.random() - 0.5);
-            optionsSet.forEach(item => {
+
+            // Intercalar las opciones evitando que figuras consecutivas repitan la misma forma
+            const remaining = [...optionsSet].sort(() => Math.random() - 0.5);
+            const interleavedOptions = [];
+            while (remaining.length > 0) {
+                const lastShape = interleavedOptions.length > 0
+                    ? interleavedOptions[interleavedOptions.length - 1].shape.type
+                    : null;
+                const candidateIdx = remaining.findIndex(item => item.shape.type !== lastShape);
+                const pickIdx = candidateIdx !== -1 ? candidateIdx : 0;
+                interleavedOptions.push(remaining.splice(pickIdx, 1)[0]);
+            }
+
+            interleavedOptions.forEach(item => {
                 const btn = document.createElement('button');
                 btn.type = 'button';
                 btn.className = `game-shape-item shape-${item.shape.type}`;
@@ -4293,6 +4448,283 @@
             }
         }
 
+        /* Lógica del juego de Pares */
+        let pairsCards = [];
+        let pairsFlipped = [];
+        let pairsMatchedCount = 0;
+        let pairsLocked = false;
+        let pairsRoundCategoryIndex = 0;
+
+        // Catálogo por categoría para mezclar animales y otras cosas en cada ronda de Pares
+        const pairsThemeCatalog = [
+            {
+                key: 'animales',
+                label: 'animales',
+                celebration: '¡Qué alegría! Encontraste todos los pares mezclados.',
+                items: () => animalDatabase.map(a => ({
+                    name: a.name,
+                    gender: a.gender,
+                    icon: a.icon,
+                    isSvg: false,
+                    plural: null
+                }))
+            },
+            {
+                key: 'frutas',
+                label: 'frutas',
+                celebration: '¡Qué alegría! Encontraste todos los pares mezclados.',
+                items: () => [
+                    { name: 'Manzana', gender: 'la', icon: '🍎', isSvg: false, plural: 'manzanas' },
+                    { name: 'Plátano', gender: 'el', icon: '🍌', isSvg: false, plural: 'plátanos' },
+                    { name: 'Fresa', gender: 'la', icon: '🍓', isSvg: false, plural: 'fresas' },
+                    { name: 'Pera', gender: 'la', icon: '🍐', isSvg: false, plural: 'peras' },
+                    { name: 'Sandía', gender: 'la', icon: '🍉', isSvg: false, plural: 'sandías' },
+                    { name: 'Uvas', gender: 'las', icon: '🍇', isSvg: false, plural: 'uvas' },
+                    { name: 'Piña', gender: 'la', icon: '🍍', isSvg: false, plural: 'piñas' },
+                    { name: 'Kiwi', gender: 'el', icon: '🥝', isSvg: false, plural: 'kiwis' }
+                ]
+            },
+            {
+                key: 'transportes',
+                label: 'transportes',
+                celebration: '¡Qué alegría! Encontraste todos los pares mezclados.',
+                items: () => [
+                    { name: 'Tren', gender: 'el', icon: '🚂', isSvg: false, plural: 'trenes' },
+                    { name: 'Auto', gender: 'el', icon: '🚗', isSvg: false, plural: 'autos' },
+                    { name: 'Avión', gender: 'el', icon: '✈️', isSvg: false, plural: 'aviones' },
+                    { name: 'Barco', gender: 'el', icon: '🚢', isSvg: false, plural: 'barcos' },
+                    { name: 'Bicicleta', gender: 'la', icon: '🚲', isSvg: false, plural: 'bicicletas' },
+                    { name: 'Cohete', gender: 'el', icon: '🚀', isSvg: false, plural: 'cohetes' },
+                    { name: 'Helicóptero', gender: 'el', icon: '🚁', isSvg: false, plural: 'helicópteros' },
+                    { name: 'Submarino', gender: 'el', icon: submarinoSvg, isSvg: true, plural: 'submarinos' }
+                ]
+            },
+            {
+                key: 'dinosaurios',
+                label: 'dinosaurios',
+                celebration: '¡Qué alegría! Encontraste todos los pares mezclados.',
+                items: () => [
+                    { name: 'Tiranosaurio', gender: 'el', icon: dinoSvgs.tiranosaurio, isSvg: true, plural: 'tiranosaurios' },
+                    { name: 'Triceratops', gender: 'el', icon: dinoSvgs.triceratops, isSvg: true, plural: 'triceratops' },
+                    { name: 'Estegosaurio', gender: 'el', icon: dinoSvgs.estegosaurio, isSvg: true, plural: 'estegosaurios' },
+                    { name: 'Diplodocus', gender: 'el', icon: dinoSvgs.diplodocus, isSvg: true, plural: 'diplodocus' },
+                    { name: 'Braquiosaurio', gender: 'el', icon: dinoSvgs.braquiosaurio, isSvg: true, plural: 'braquiosaurios' },
+                    { name: 'Bebé dinosaurio', gender: 'el', icon: dinoSvgs.bebedino, isSvg: true, plural: 'bebés dinosaurios' }
+                ]
+            },
+            {
+                key: 'objetos',
+                label: 'objetos cotidianos',
+                celebration: '¡Qué alegría! Encontraste todos los pares mezclados.',
+                items: () => [
+                    { name: 'Sol', gender: 'el', icon: '☀️', isSvg: false, plural: 'soles' },
+                    { name: 'Luna', gender: 'la', icon: '🌙', isSvg: false, plural: 'lunas' },
+                    { name: 'Estrella', gender: 'la', icon: '⭐', isSvg: false, plural: 'estrellas' },
+                    { name: 'Flor', gender: 'la', icon: '🌸', isSvg: false, plural: 'flores' },
+                    { name: 'Pelota', gender: 'la', icon: '⚽', isSvg: false, plural: 'pelotas' },
+                    { name: 'Taza', gender: 'la', icon: '☕', isSvg: false, plural: 'tazas' },
+                    { name: 'Libro', gender: 'el', icon: '📘', isSvg: false, plural: 'libros' },
+                    { name: 'Reloj', gender: 'el', icon: '⏰', isSvg: false, plural: 'relojes' }
+                ]
+            }
+        ];
+
+        let currentPairsTheme = pairsThemeCatalog[0];
+
+        // Formatea el nombre de cada carta según género y número en español
+        function formatPairPhrase(item, form = 'indefinite') {
+            const name = (item && item.name ? item.name : '').trim();
+            const lowerName = name.toLowerCase();
+            const gender = (item && item.gender ? item.gender : 'el').toLowerCase();
+
+            const pluralMap = {
+                'perro': 'perros', 'gato': 'gatos', 'conejo': 'conejos', 'pato': 'patos',
+                'tortuga': 'tortugas', 'loro': 'loros', 'vaca': 'vacas', 'oveja': 'ovejas',
+                'caballo': 'caballos', 'cerdo': 'cerdos', 'gallina': 'gallinas', 'león': 'leones',
+                'elefante': 'elefantes', 'mono': 'monos', 'jirafa': 'jirafas', 'oso': 'osos',
+                'tigre': 'tigres', 'cebra': 'cebras', 'pez': 'peces', 'ballena': 'ballenas',
+                'delfín': 'delfines', 'tiburón': 'tiburones', 'ratón': 'ratones', 'zorro': 'zorros',
+                'koala': 'koalas', 'panda': 'pandas', 'rinoceronte': 'rinocerontes',
+                'hipopótamo': 'hipopótamos', 'canguro': 'canguros', 'búho': 'búhos',
+                'rana': 'ranas', 'pingüino': 'pingüinos', 'camello': 'camellos',
+                'serpiente': 'serpientes', 'águila': 'águilas', 'pulpo': 'pulpos',
+                'cangrejo': 'cangrejos', 'mariposa': 'mariposas', 'abeja': 'abejas',
+                'caracol': 'caracoles', 'uvas': 'uvas'
+            };
+
+            const isFeminineNoun = gender === 'la' || gender === 'las' || lowerName === 'águila';
+            const pluralNoun = (item && item.plural) || pluralMap[lowerName] || (
+                /[áéíóú]$/.test(lowerName)
+                    ? `${lowerName}s`
+                    : /[z]$/.test(lowerName)
+                        ? `${lowerName.slice(0, -1)}ces`
+                        : /[aeiou]$/.test(lowerName)
+                            ? `${lowerName}s`
+                            : `${lowerName}es`
+            );
+
+            if (form === 'plural') {
+                return `${isFeminineNoun ? 'las' : 'los'} ${pluralNoun}`;
+            }
+            if (form === 'definite') {
+                return `${gender === 'la' || gender === 'las' ? 'la' : 'el'} ${lowerName}`;
+            }
+            return `${isFeminineNoun ? 'una' : 'un'} ${lowerName}`;
+        }
+
+        function renderPairCardContent(item, isRevealed) {
+            if (!isRevealed) return `<span aria-hidden="true">?</span>`;
+            if (item.isSvg) {
+                return `<span class="item-icon" style="margin-bottom:0;" aria-hidden="true">${item.icon}</span>`;
+            }
+            return `<span aria-hidden="true">${item.icon}</span>`;
+        }
+
+        // Construye cada ronda combinando animales y otras categorías en el mismo tablero
+        function buildMixedPairsSelection(count = 4) {
+            const pickRandom = (arr) => arr[Math.floor(Math.random() * arr.length)];
+            const byKey = {};
+            pairsThemeCatalog.forEach(cat => {
+                byKey[cat.key] = [...cat.items()].sort(() => Math.random() - 0.5);
+            });
+
+            const selected = [];
+            const usedNames = new Set();
+
+            const animalPool = byKey.animales || [];
+            if (animalPool.length > 0) {
+                const firstAnimal = pickRandom(animalPool);
+                selected.push(firstAnimal);
+                usedNames.add(firstAnimal.name);
+            }
+
+            const otherKeys = ['frutas', 'transportes', 'dinosaurios', 'objetos'].sort(() => Math.random() - 0.5);
+            for (const key of otherKeys) {
+                if (selected.length >= count) break;
+                const candidate = (byKey[key] || []).find(item => !usedNames.has(item.name));
+                if (candidate) {
+                    selected.push(candidate);
+                    usedNames.add(candidate.name);
+                }
+            }
+
+            const allPool = pairsThemeCatalog
+                .flatMap(cat => cat.items())
+                .sort(() => Math.random() - 0.5);
+            for (const candidate of allPool) {
+                if (selected.length >= count) break;
+                if (!usedNames.has(candidate.name)) {
+                    selected.push(candidate);
+                    usedNames.add(candidate.name);
+                }
+            }
+
+            return selected.slice(0, count);
+        }
+
+        function initPairsRound(activeToken = sessionToken) {
+            if (activeToken !== sessionToken) return;
+            pairsFlipped = [];
+            pairsMatchedCount = 0;
+            pairsLocked = false;
+
+            currentPairsTheme = {
+                key: 'mixto',
+                label: 'mezclados',
+                celebration: '¡Qué alegría! Encontraste todos los pares mezclados.'
+            };
+            pairsRoundCategoryIndex++;
+
+            const chosen = buildMixedPairsSelection(4);
+            pairsCards = [...chosen, ...chosen]
+                .map((item, idx) => ({ ...item, uid: idx }))
+                .sort(() => Math.random() - 0.5);
+
+            const promptEl = document.getElementById('pairsPrompt');
+            if (promptEl) promptEl.innerText = '';
+
+            const grid = document.getElementById('pairsGrid');
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            pairsCards.forEach((item, index) => {
+                const card = document.createElement('button');
+                card.type = 'button';
+                card.className = 'pair-card';
+                card.setAttribute('aria-label', `Carta ${index + 1}`);
+                card.setAttribute('data-index', String(index));
+                card.innerHTML = renderPairCardContent(item, false);
+                card.onclick = () => flipPairCard(index, card);
+                grid.appendChild(card);
+            });
+        }
+
+        function flipPairCard(index, cardElement) {
+            const activeToken = sessionToken;
+            if (pairsLocked || !cardElement) return;
+            if (cardElement.classList.contains('matched') || cardElement.classList.contains('flipped')) return;
+
+            const item = pairsCards[index];
+            if (!item) return;
+
+            cardElement.classList.add('flipped');
+            cardElement.setAttribute('aria-label', item.name);
+            cardElement.innerHTML = renderPairCardContent(item, true);
+
+            pairsFlipped.push({ index, item, el: cardElement });
+
+            if (pairsFlipped.length === 1) {
+                speak(`¡Mira, ${formatPairPhrase(item, 'indefinite')}! A ver si encuentras su compañera.`, { token: activeToken });
+                return;
+            }
+
+            if (pairsFlipped.length === 2) {
+                pairsLocked = true;
+                const [first, second] = pairsFlipped;
+
+                if (first.item.name === second.item.name) {
+                    first.el.classList.remove('flipped');
+                    second.el.classList.remove('flipped');
+                    first.el.classList.add('matched');
+                    second.el.classList.add('matched');
+                    first.el.setAttribute('aria-label', item.name);
+                    second.el.setAttribute('aria-label', item.name);
+                    first.el.disabled = true;
+                    second.el.disabled = true;
+                    pairsMatchedCount++;
+                    pairsFlipped = [];
+                    pairsLocked = false;
+
+                    if (pairsMatchedCount === 4) {
+                        speak(currentPairsTheme.celebration, { token: activeToken });
+                        if (gameNextRoundTimer) clearTimeout(gameNextRoundTimer);
+                        gameNextRoundTimer = setTimeout(() => {
+                            if (activeToken !== sessionToken) return;
+                            initPairsRound(activeToken);
+                        }, 2500);
+                    } else {
+                        speak(`¡Muy bien! Encontraste ${formatPairPhrase(item, 'plural')}.`, { token: activeToken });
+                    }
+                } else {
+                    first.el.classList.add('mismatch');
+                    second.el.classList.add('mismatch');
+                    speak('Todavía no es pareja, ¡qué lindo intento! Sigamos buscando juntos.', { token: activeToken });
+
+                    setTimeout(() => {
+                        if (activeToken !== sessionToken) return;
+                        first.el.classList.remove('flipped', 'mismatch');
+                        second.el.classList.remove('flipped', 'mismatch');
+                        first.el.setAttribute('aria-label', `Carta ${first.index + 1}`);
+                        second.el.setAttribute('aria-label', `Carta ${second.index + 1}`);
+                        first.el.innerHTML = renderPairCardContent(first.item, false);
+                        second.el.innerHTML = renderPairCardContent(second.item, false);
+                        pairsFlipped = [];
+                        pairsLocked = false;
+                    }, 1200);
+                }
+            }
+        }
+
         /* Dibujar letras */
         const letters = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'Ñ', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z'];
         let currentLetterIndex = 12;
@@ -4482,151 +4914,132 @@
             if (!ctx) return;
             applyCanvasStrokeStyle(ctx);
 
-            const getLocalCoords = (e) => {
+            if (canvas.dataset.initialized === 'true') return;
+            canvas.dataset.initialized = 'true';
+
+            const getPos = (e) => {
                 const rect = canvas.getBoundingClientRect();
-                const scaleX = rect.width ? (canvas.width / rect.width) : 1;
-                const scaleY = rect.height ? (canvas.height / rect.height) : 1;
-                return {
-                    x: (e.clientX - rect.left) * scaleX,
-                    y: (e.clientY - rect.top) * scaleY
-                };
+                const scaleX = canvas.width / (rect.width || 1);
+                const scaleY = canvas.height / (rect.height || 1);
+                const clientX = e.touches && e.touches.length > 0 ? e.touches[0].clientX : e.clientX;
+                const clientY = e.touches && e.touches.length > 0 ? e.touches[0].clientY : e.clientY;
+                return { x: (clientX - rect.left) * scaleX, y: (clientY - rect.top) * scaleY };
             };
 
-            canvas.onpointerdown = function(e) {
-                if (finishCheckTimer) {
-                    clearTimeout(finishCheckTimer);
-                    finishCheckTimer = null;
-                }
+            const startDraw = (e) => {
                 e.preventDefault();
-                e.stopPropagation();
+                if (letterCelebrated) return;
+                const activeToken = sessionToken;
                 isDrawing = true;
                 hasDrawn = true;
-                const pt = getLocalCoords(e);
-                drawnPoints.push(pt);
                 ctx.beginPath();
-                ctx.moveTo(pt.x, pt.y);
+                const pos = getPos(e);
+                ctx.moveTo(pos.x, pos.y);
+                drawnPoints.push(pos);
+                clearDrawFeedbackText();
+                speak('Muy bien', { token: activeToken });
             };
 
-            canvas.onpointermove = function(e) {
+            const moveDraw = (e) => {
+                if (!isDrawing || letterCelebrated) return;
+                e.preventDefault();
+                const pos = getPos(e);
+                applyCanvasStrokeStyle(ctx);
+                ctx.lineTo(pos.x, pos.y);
+                ctx.stroke();
+                drawnPoints.push(pos);
+            };
+
+            const stopDraw = (e) => {
                 if (!isDrawing) return;
                 e.preventDefault();
-                e.stopPropagation();
-                const pt = getLocalCoords(e);
-                drawnPoints.push(pt);
-                ctx.lineTo(pt.x, pt.y);
-                ctx.stroke();
-            };
-
-            const endStroke = function(e) {
-                if (!isDrawing) return;
-                if (e) {
-                    e.preventDefault();
-                    e.stopPropagation();
-                }
                 isDrawing = false;
-                if (hasDrawn && !letterCelebrated) {
-                    if (finishCheckTimer) {
-                        clearTimeout(finishCheckTimer);
-                        finishCheckTimer = null;
-                    }
-                    const currentToken = sessionToken;
-                    finishCheckTimer = setTimeout(() => {
-                        if (isDrawing || letterCelebrated || !hasDrawn || currentToken !== sessionToken) return;
-                        const activeCanvas = document.getElementById('drawCanvas');
-                        if (!activeCanvas) return;
-                        const result = evaluateDrawing(activeCanvas);
-                        if (result.status === 'complete') {
-                            letterCelebrated = true;
-                            drawWarningShown = false;
-                            clearDrawFeedbackText();
-                            speak('¡Muy bien! Lo hiciste excelente.', { token: currentToken });
-                            if (gameNextRoundTimer) clearTimeout(gameNextRoundTimer);
-                            gameNextRoundTimer = setTimeout(() => {
-                                if (currentToken !== sessionToken) return;
-                                randomLetter(currentToken);
-                            }, 2800);
-                        } else if (!drawWarningShown) {
-                            drawWarningShown = true;
-                            speak('Aún no completaste el trazo de la letra. Inténtalo de nuevo.', { token: currentToken });
-                        }
-                    }, 1200);
+                ctx.closePath();
+
+                if (letterCelebrated || !hasDrawn) return;
+
+                const result = evaluateDrawing(canvas);
+                const activeToken = sessionToken;
+
+                if (result.status === 'complete') {
+                    letterCelebrated = true;
+                    const currentLetter = letters[currentLetterIndex];
+                    clearDrawFeedbackText();
+                    speak(`¡Muy bien! Escribiste la letra ${currentLetter}.`, { token: activeToken });
+                } else if (result.status === 'far_outside' && !drawWarningShown) {
+                    drawWarningShown = true;
+                    speak('Intenta trazar sobre la letra.', { token: activeToken });
                 }
             };
 
-            canvas.onpointerup = endStroke;
-            canvas.onpointercancel = endStroke;
-            canvas.onpointerleave = function(e) {
-                if (isDrawing) endStroke(e);
-            };
+            canvas.addEventListener('pointerdown', startDraw, { passive: false });
+            canvas.addEventListener('pointermove', moveDraw, { passive: false });
+            canvas.addEventListener('pointerup', stopDraw, { passive: false });
+            canvas.addEventListener('pointercancel', stopDraw, { passive: false });
+            canvas.addEventListener('pointerleave', stopDraw, { passive: false });
+            canvas.addEventListener('touchstart', startDraw, { passive: false });
+            canvas.addEventListener('touchmove', moveDraw, { passive: false });
+            canvas.addEventListener('touchend', stopDraw, { passive: false });
+            canvas.addEventListener('touchcancel', stopDraw, { passive: false });
         }
 
-        function clearCanvas(speakAction = false, activeToken = sessionToken) {
-            if (finishCheckTimer) {
-                clearTimeout(finishCheckTimer);
-                finishCheckTimer = null;
-            }
-            if (gameNextRoundTimer) {
-                clearTimeout(gameNextRoundTimer);
-                gameNextRoundTimer = null;
-            }
-            isDrawing = false;
+        function clearCanvas() {
+            const activeToken = sessionToken;
+            const canvas = document.getElementById('drawCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
             hasDrawn = false;
             letterCelebrated = false;
             drawnPoints = [];
             drawWarningShown = false;
             clearDrawFeedbackText();
-            const canvas = document.getElementById('drawCanvas');
-            if (canvas) {
-                const ctx = canvas.getContext('2d');
-                if (ctx) {
-                    ctx.clearRect(0, 0, canvas.width, canvas.height);
-                    applyCanvasStrokeStyle(ctx);
-                }
-            }
-            if (speakAction) {
-                speak('Pizarra borrada.', { token: activeToken });
-            }
+            speak('Pizarra limpia. ¡Intenta dibujar la letra de nuevo!', { token: activeToken });
+        }
+
+        function randomLetter() {
+            const activeToken = sessionToken;
+            let nextIdx;
+            do {
+                nextIdx = Math.floor(Math.random() * letters.length);
+            } while (nextIdx === currentLetterIndex && letters.length > 1);
+            currentLetterIndex = nextIdx;
+            updateDrawLetter(activeToken);
+            speak(`Ahora toca dibujar la letra ${letters[currentLetterIndex]}.`, { token: activeToken });
         }
 
         function updateDrawLetter(activeToken = sessionToken) {
-            const letter = letters[currentLetterIndex];
             const guide = document.getElementById('guideLetter');
-            if (guide) guide.textContent = letter;
-            clearCanvas(false, activeToken);
-            initDrawCanvas();
-            speak('Letra ' + letter + '. Escríbela aquí.', { token: activeToken });
-        }
-
-        function randomLetter(activeToken = sessionToken) {
-            if (activeToken !== sessionToken) return;
-            const prevIndex = currentLetterIndex;
-            let nextIndex = Math.floor(Math.random() * letters.length);
-            if (letters.length > 1 && nextIndex === prevIndex) {
-                nextIndex = (prevIndex + 1) % letters.length;
+            if (guide) guide.innerText = letters[currentLetterIndex];
+            const canvas = document.getElementById('drawCanvas');
+            if (canvas) {
+                const ctx = canvas.getContext('2d');
+                if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
             }
-            currentLetterIndex = nextIndex;
-            updateDrawLetter(activeToken);
+            hasDrawn = false;
+            letterCelebrated = false;
+            drawnPoints = [];
+            drawWarningShown = false;
+            clearDrawFeedbackText();
+            initDrawCanvas();
         }
 
-        /* Inicialización al cargar */
-        window.addEventListener('DOMContentLoaded', () => {
-            loadSavedRoutines();
-            renderLearnTab('abecedario', null, sessionToken);
-            renderSumExercise();
-            renderFood('fruta');
-            renderAnimals();
-            loadAnticipation('medico');
-            loadStory('aeropuerto');
-            if (speechEnabled && 'speechSynthesis' in window) {
-                speak('Bienvenido al espacio de Néstor. Toca una tarjeta para comenzar.');
+        window.addEventListener('resize', () => {
+            const learnDrawPanel = document.getElementById('learnDrawPanel');
+            if (learnDrawPanel && learnDrawPanel.style.display !== 'none') {
+                initDrawCanvas();
             }
         });
 
-        window.addEventListener('resize', () => {
-            const drawPanel = document.getElementById('learnDrawPanel');
-            if (drawPanel && drawPanel.style.display !== 'none') {
-                initDrawCanvas();
-            }
+        window.addEventListener('DOMContentLoaded', () => {
+            loadSavedRoutines();
+            initDrawCanvas();
+            renderSumExercise();
+            loadAnticipation('medico');
+            loadStory('aeropuerto');
+            const backBtn = document.getElementById('headerBackToPanelBtn');
+            if (backBtn) backBtn.style.display = 'none';
         });
     </script>
 </body>
