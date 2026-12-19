@@ -12,7 +12,7 @@
             --bg-color: #0F172A;
             --card-bg: #1E293B;
             --text-main: #FFFFFF;
-            --text-secondary: #E2E8F0;
+            --text-secondary: #FFFFFF;
             --vivid-blue: #7DD3FC;
             --vivid-blue-bg: #0369A1;
             --vivid-green: #4ADE80;
@@ -153,7 +153,7 @@
 
         .brand-title {
             font-size: clamp(1.45rem, 3.2vw, 2rem);
-            color: var(--vivid-cyan);
+            color: #FFFFFF;
             font-weight: 700;
             line-height: 1.2;
             overflow-wrap: anywhere;
@@ -269,7 +269,7 @@
             font-size: 0.9rem;
             font-weight: 700;
             letter-spacing: 0.04em;
-            color: var(--text-secondary);
+            color: #FFFFFF;
             background: rgba(15, 23, 42, 0.72);
             border: 1.5px solid rgba(255, 255, 255, 0.35);
             border-radius: 999px;
@@ -346,7 +346,7 @@
         }
 
         .section-subtitle {
-            color: var(--text-secondary);
+            color: #FFFFFF;
             margin-top: 6px;
             font-size: clamp(1.05rem, 2vw, 1.2rem);
             font-weight: 600;
@@ -698,38 +698,12 @@
             display: block;
             font-size: 1.15rem;
             font-weight: 700;
-            color: var(--vivid-cyan);
+            color: #FFFFFF;
         }
 
         .sum-operator {
             display: inline-block;
             font-size: clamp(2.2rem, 5vw, 3.2rem);
-            font-weight: 700;
-            color: var(--vivid-yellow);
-            line-height: 1;
-        }
-
-        .sum-result-slot {
-            min-width: 96px;
-            min-height: 96px;
-            padding: 10px 18px;
-            border-radius: 18px;
-            background: var(--card-bg);
-            border: 3px dashed var(--vivid-yellow);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .sum-result-slot.solved {
-            border-style: solid;
-            border-color: var(--vivid-green);
-            background: var(--vivid-green-bg);
-        }
-
-        .sum-result-number {
-            display: block;
-            font-size: clamp(2.2rem, 5vw, 3rem);
             font-weight: 700;
             color: #FFFFFF;
             line-height: 1;
@@ -833,7 +807,7 @@
         .game-prompt {
             font-size: clamp(1.35rem, 2.8vw, 1.8rem);
             font-weight: 700;
-            color: var(--vivid-yellow);
+            color: #FFFFFF;
             text-align: center;
             margin-bottom: 20px;
         }
@@ -1225,9 +1199,7 @@
             transform: translate(-50%, -50%);
             font-size: min(16rem, 45vw);
             font-weight: 700;
-            color: #FFFFFF;
-            -webkit-text-stroke: 3px #0F172A;
-            text-shadow: 0 2px 10px rgba(15, 23, 42, 0.45);
+            color: rgba(100, 116, 139, 0.35);
             pointer-events: none;
             line-height: 1;
             z-index: 1;
@@ -1283,7 +1255,7 @@
             transform: scale(0.95);
         }
 
-        .draw-btn.erase { background: #DC2626; }
+        .draw-btn.erase { background: #7F1D1D; }
         .draw-btn.next { background: #15803D; }
 
         /* Historias de anticipación */
@@ -1586,7 +1558,7 @@
             margin-top: auto;
             padding: 18px 20px;
             text-align: center;
-            color: var(--text-secondary);
+            color: #FFFFFF;
             font-size: 1rem;
             font-weight: 600;
             border-top: 2px solid #1E293B;
@@ -2125,7 +2097,6 @@
                 </div>
                 <div class="draw-controls">
                     <button type="button" class="draw-btn erase" onclick="clearCanvas()" aria-label="Borrar">🗑️ Borrar</button>
-                    <button type="button" class="draw-btn next" onclick="randomLetter()" aria-label="Otra letra">🎲 Otra letra</button>
                 </div>
                 <div id="drawFeedback" class="feedback-banner" role="status" aria-live="polite" style="display: none !important;"></div>
             </div>
@@ -4813,7 +4784,7 @@
 
         function evaluateDrawing(canvas) {
             if (!drawnPoints.length) {
-                return { status: 'insufficient', outsideRatio: 1, insideCount: 0, glyphHits: 0 };
+                return { status: 'insufficient', outsideRatio: 1, insideCount: 0, glyphHits: 0, glyphCoverage: 0 };
             }
 
             const bounds = getGuideBounds(canvas);
@@ -4824,6 +4795,48 @@
             let insideCount = 0;
             let glyphHits = 0;
             let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+
+            // Contar píxeles totales de la máscara de la letra guía y cuáles fueron cubiertos por el trazo
+            let totalMaskPixels = 0;
+            let coveredMaskPixels = null;
+            if (maskInfo) {
+                const { imgData, size } = maskInfo;
+                coveredMaskPixels = new Uint8Array(size * size);
+                for (let i = 0; i < size * size; i++) {
+                    if (imgData[i * 4 + 3] > 30) {
+                        totalMaskPixels++;
+                    }
+                }
+            }
+
+            const markMaskCoverage = (pt) => {
+                if (!maskInfo || !coveredMaskPixels) return false;
+                const { imgData, size, centerX, centerY, boxW, boxH, hitRadius } = maskInfo;
+                const normX = ((pt.x - centerX) / boxW) * (size * 0.76) + (size / 2);
+                const normY = ((pt.y - centerY) / boxH) * (size * 0.76) + (size / 2);
+                const r = Math.ceil(hitRadius * 1.15);
+                const minMX = Math.max(0, Math.floor(normX - r));
+                const maxMX = Math.min(size - 1, Math.ceil(normX + r));
+                const minMY = Math.max(0, Math.floor(normY - r));
+                const maxMY = Math.min(size - 1, Math.ceil(normY + r));
+                const rSq = (hitRadius * 1.15) * (hitRadius * 1.15);
+                let hit = false;
+
+                for (let y = minMY; y <= maxMY; y++) {
+                    for (let x = minMX; x <= maxMX; x++) {
+                        const dx = x - normX;
+                        const dy = y - normY;
+                        if (dx * dx + dy * dy <= rSq) {
+                            const idx = y * size + x;
+                            if (imgData[idx * 4 + 3] > 30) {
+                                coveredMaskPixels[idx] = 1;
+                                hit = true;
+                            }
+                        }
+                    }
+                }
+                return hit;
+            };
 
             for (let i = 0; i < drawnPoints.length; i++) {
                 const pt = drawnPoints[i];
@@ -4844,32 +4857,61 @@
                     insideCount++;
                 }
 
-                if (isPointNearGuideGlyph(pt, maskInfo)) {
+                if (markMaskCoverage(pt)) {
                     glyphHits++;
                 }
             }
 
+            let coveredCount = 0;
+            if (coveredMaskPixels) {
+                for (let i = 0; i < coveredMaskPixels.length; i++) {
+                    if (coveredMaskPixels[i] === 1) coveredCount++;
+                }
+            }
+
+            const glyphCoverage = totalMaskPixels > 0 ? (coveredCount / totalMaskPixels) : 0;
             const outsideRatio = farOutsideCount / drawnPoints.length;
             const glyphHitRatio = glyphHits / drawnPoints.length;
             const spanW = maxX - minX;
             const spanH = maxY - minY;
-            const minStrokeSpan = Math.min(canvas.width, canvas.height) * 0.14;
+            const guideW = Math.max(20, bounds.right - bounds.left);
+            const guideH = Math.max(20, bounds.bottom - bounds.top);
 
-            if (outsideRatio > 0.88) {
-                return { status: 'far_outside', outsideRatio, insideCount, glyphHits, glyphHitRatio };
+            // Verificar que el trazo cubra zonas clave del glifo (no un garabato en una sola esquina)
+            let activeRegions = 0;
+            if (maskInfo && coveredMaskPixels) {
+                const { size } = maskInfo;
+                const regionHits = [0, 0, 0, 0]; // top-left, top-right, bottom-left, bottom-right
+                const half = Math.floor(size / 2);
+                for (let y = 0; y < size; y++) {
+                    for (let x = 0; x < size; x++) {
+                        if (coveredMaskPixels[y * size + x] === 1) {
+                            const q = (y < half ? 0 : 2) + (x < half ? 0 : 1);
+                            regionHits[q]++;
+                        }
+                    }
+                }
+                activeRegions = regionHits.filter(c => c >= 3).length;
             }
 
+            if (outsideRatio > 0.72 || (drawnPoints.length >= 12 && glyphHitRatio < 0.25)) {
+                return { status: 'far_outside', outsideRatio, insideCount, glyphHits, glyphHitRatio, glyphCoverage, activeRegions };
+            }
+
+            const coversEnoughSpan = spanW >= guideW * 0.65 && spanH >= guideH * 0.65;
             if (
-                drawnPoints.length < 10 ||
-                insideCount < 6 ||
-                glyphHits < 5 ||
-                glyphHitRatio < 0.25 ||
-                (spanW < minStrokeSpan && spanH < minStrokeSpan)
+                drawnPoints.length < 45 ||
+                insideCount < 30 ||
+                glyphHits < 28 ||
+                glyphHitRatio < 0.52 ||
+                !coversEnoughSpan ||
+                glyphCoverage < 0.52 ||
+                activeRegions < 2
             ) {
-                return { status: 'insufficient', outsideRatio, insideCount, glyphHits, glyphHitRatio };
+                return { status: 'insufficient', outsideRatio, insideCount, glyphHits, glyphHitRatio, glyphCoverage, activeRegions };
             }
 
-            return { status: 'complete', outsideRatio, insideCount, glyphHits, glyphHitRatio };
+            return { status: 'complete', outsideRatio, insideCount, glyphHits, glyphHitRatio, glyphCoverage, activeRegions };
         }
 
         function applyCanvasStrokeStyle(ctx) {
@@ -4912,6 +4954,8 @@
             const startDraw = (e) => {
                 e.preventDefault();
                 if (letterCelebrated) return;
+                // Cancelar cualquier validación pendiente si el usuario inicia otro trazo
+                clearFinishCheckTimer();
                 const activeToken = sessionToken;
                 isDrawing = true;
                 hasDrawn = true;
@@ -4920,7 +4964,6 @@
                 ctx.moveTo(pos.x, pos.y);
                 drawnPoints.push(pos);
                 clearDrawFeedbackText();
-                speak('Muy bien', { token: activeToken });
             };
 
             const moveDraw = (e) => {
@@ -4941,18 +4984,40 @@
 
                 if (letterCelebrated || !hasDrawn) return;
 
-                const result = evaluateDrawing(canvas);
                 const activeToken = sessionToken;
+                clearFinishCheckTimer();
+                // Esperar 900 ms antes de validar para dar respuesta rápida entre trazos
+                finishCheckTimer = setTimeout(() => {
+                    if (activeToken !== sessionToken || letterCelebrated || isDrawing || !hasDrawn) return;
+                    const result = evaluateDrawing(canvas);
 
-                if (result.status === 'complete') {
-                    letterCelebrated = true;
-                    const currentLetter = letters[currentLetterIndex];
-                    clearDrawFeedbackText();
-                    speak(`¡Muy bien! Escribiste la letra ${currentLetter}.`, { token: activeToken });
-                } else if (result.status === 'far_outside' && !drawWarningShown) {
-                    drawWarningShown = true;
-                    speak('Intenta trazar sobre la letra.', { token: activeToken });
-                }
+                    if (result.status === 'complete') {
+                        letterCelebrated = true;
+                        const currentLetter = letters[currentLetterIndex];
+                        clearDrawFeedbackText();
+                        const advanceToNextLetter = () => {
+                            if (activeToken !== sessionToken) return;
+                            currentLetterIndex = (currentLetterIndex + 1) % letters.length;
+                            updateDrawLetter(activeToken);
+                            speak(`Ahora toca dibujar la letra ${letters[currentLetterIndex]}.`, { token: activeToken });
+                        };
+                        speak(`¡Muy bien! Escribiste la letra ${currentLetter}.`, {
+                            token: activeToken,
+                            onEnd: () => {
+                                if (gameNextRoundTimer) clearTimeout(gameNextRoundTimer);
+                                gameNextRoundTimer = setTimeout(advanceToNextLetter, 700);
+                            }
+                        });
+                        if (gameNextRoundTimer) clearTimeout(gameNextRoundTimer);
+                        gameNextRoundTimer = setTimeout(advanceToNextLetter, 3200);
+                    } else if (result.status === 'far_outside' || (result.glyphHits === 0 && drawnPoints.length >= 4)) {
+                        drawWarningShown = true;
+                        speak('¡Qué lindo intento! Ahí no es, quedó un poquito lejos de la letra. Probemos juntos sobre la letra.', { token: activeToken });
+                    } else {
+                        drawWarningShown = true;
+                        speak('Casi, pero todavía no se forma bien la letra. Sigamos trazando sobre la guía con cariño.', { token: activeToken });
+                    }
+                }, 900);
             };
 
             canvas.addEventListener('pointerdown', startDraw, { passive: false });
