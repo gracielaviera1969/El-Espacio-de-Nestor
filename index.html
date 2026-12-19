@@ -1133,39 +1133,22 @@
             .game-shape-item.shape-circle {
                 max-width: 132px;
             }
-        }
-
-        @media (max-width: 480px) {
-            .sequence-board {
-                gap: 10px;
-                margin: 18px 0;
-            }
-            .seq-slot {
-                width: 78px;
-                height: 78px;
-                border-radius: 16px;
-                font-size: 2.5rem;
-            }
-            .choice-row {
+            .pairs-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
                 gap: 12px;
+                max-width: 360px;
             }
-            .choice-btn {
-                min-width: 96px;
-                min-height: 98px;
-                font-size: 2.3rem;
-                padding: 10px 12px;
+            .pair-card {
+                aspect-ratio: 1 / 1;
+                height: auto;
+                min-height: 0;
+                width: 100%;
+                padding: 8px;
+                font-size: clamp(2rem, 8vw, 2.8rem);
             }
-            .choice-label {
-                font-size: 1rem;
-            }
-            .find-grid {
-                grid-template-columns: repeat(3, minmax(0, 1fr));
-                gap: 10px;
-            }
-            .find-card {
-                height: 92px;
-                font-size: 2.5rem;
-                border-radius: 16px;
+            .pair-card .item-icon svg {
+                width: min(64%, 72px);
+                height: auto;
             }
         }
 
