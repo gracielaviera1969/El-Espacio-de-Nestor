@@ -219,6 +219,7 @@
             display: none;
         }
 
+        /* Borde unificado en cyan (--vivid-cyan) para todas las tarjetas del inicio */
         .module-card {
             background: var(--card-bg);
             border-radius: var(--radius);
@@ -229,19 +230,11 @@
             align-items: center;
             text-align: center;
             cursor: pointer;
-            border: 3px solid transparent;
+            border: 3px solid var(--vivid-cyan);
+            color: var(--vivid-cyan);
             min-height: 240px;
             width: 100%;
         }
-
-        .module-card.blue { border-color: var(--vivid-blue); color: var(--vivid-blue); }
-        .module-card.pink { border-color: var(--vivid-pink); color: var(--vivid-pink); }
-        .module-card.yellow { border-color: var(--vivid-yellow); color: var(--vivid-yellow); }
-        .module-card.purple { border-color: var(--vivid-purple); color: var(--vivid-purple); }
-        .module-card.cyan { border-color: var(--vivid-cyan); color: var(--vivid-cyan); }
-        .module-card.green { border-color: var(--vivid-green); color: var(--vivid-green); }
-        .module-card.red { border-color: var(--vivid-red); color: var(--vivid-red); }
-        .module-card.teal { border-color: var(--vivid-cyan); color: var(--vivid-cyan); }
 
         .module-icon-wrap {
             width: 96px;
@@ -1097,6 +1090,7 @@
             border-color: #d97706 !important;
             color: #0f172a !important;
         }
+
         @media (min-width: 640px) {
             .color-options {
                 grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1591,29 +1585,29 @@
         </nav>
     </header>
 
-    <!-- Menú principal con 12 tarjetas -->
+    <!-- Menú principal con 12 tarjetas (borde unificado en cyan) -->
     <main class="main-container" id="mainMenu" tabindex="-1" aria-label="Menú principal de actividades">
-        <button type="button" class="module-card blue" onclick="showView('routineView')">
+        <button type="button" class="module-card" onclick="showView('routineView')">
             <span class="module-icon-wrap" aria-hidden="true">📅</span>
             <span class="module-adult-guide">Orden del día</span>
             <span class="module-title">Mi rutina</span>
         </button>
-        <button type="button" class="module-card cyan" onclick="showView('autonomyView')">
+        <button type="button" class="module-card" onclick="showView('autonomyView')">
             <span class="module-icon-wrap" aria-hidden="true">👕</span>
             <span class="module-adult-guide">Autonomía</span>
             <span class="module-title">Me visto y peino</span>
         </button>
-        <button type="button" class="module-card cyan" onclick="showView('commView')">
+        <button type="button" class="module-card" onclick="showView('commView')">
             <span class="module-icon-wrap" aria-hidden="true">🗣️</span>
             <span class="module-adult-guide">Pedidos básicos</span>
             <span class="module-title">Quiero</span>
         </button>
-        <button type="button" class="module-card green" onclick="showView('buildPhraseView')">
+        <button type="button" class="module-card" onclick="showView('buildPhraseView')">
             <span class="module-icon-wrap" aria-hidden="true">🗒️</span>
             <span class="module-adult-guide">Armar oraciones</span>
             <span class="module-title">Construir frases</span>
         </button>
-        <button type="button" class="module-card cyan" onclick="showView('anticipateView')">
+        <button type="button" class="module-card" onclick="showView('anticipateView')">
             <span class="module-icon-wrap" aria-hidden="true">
                 <svg width="60" height="60" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <rect x="4" y="8" width="56" height="22" rx="8" fill="#1E3A8A" stroke="#7DD3FC" stroke-width="2.5"/>
@@ -1629,39 +1623,39 @@
             <span class="module-adult-guide">Anticipación</span>
             <span class="module-title">Historias</span>
         </button>
-        <button type="button" class="module-card purple" onclick="showView('storyView')">
+        <button type="button" class="module-card" onclick="showView('storyView')">
             <span class="module-icon-wrap" aria-hidden="true" style="overflow: hidden; padding: 0;">
                 <img src="nestorylamani.jpeg" alt="" onerror="this.style.display='none'; this.parentElement.textContent='📚';" style="width: 100%; height: 100%; object-fit: contain; object-position: center top; border-radius: inherit; display: block;">
             </span>
             <span class="module-adult-guide">Cuentos</span>
             <span class="module-title">Aventuras</span>
         </button>
-        <button type="button" class="module-card green" onclick="showView('parkView')">
+        <button type="button" class="module-card" onclick="showView('parkView')">
             <span class="module-icon-wrap" aria-hidden="true">🌳</span>
             <span class="module-adult-guide">Paseo y juego</span>
             <span class="module-title">Tiempo libre</span>
         </button>
-        <button type="button" class="module-card pink" onclick="showView('colorsLearnView')">
+        <button type="button" class="module-card" onclick="showView('colorsLearnView')">
             <span class="module-icon-wrap" aria-hidden="true">🧠</span>
             <span class="module-adult-guide">Letras, colores y números</span>
             <span class="module-title">Aprender</span>
         </button>
-        <button type="button" class="module-card yellow" onclick="showView('animalsView')">
+        <button type="button" class="module-card" onclick="showView('animalsView')">
             <span class="module-icon-wrap" aria-hidden="true">🦁</span>
             <span class="module-adult-guide">Seres vivos</span>
             <span class="module-title">Animales</span>
         </button>
-        <button type="button" class="module-card green" onclick="showView('foodView')">
+        <button type="button" class="module-card" onclick="showView('foodView')">
             <span class="module-icon-wrap" aria-hidden="true">🥗</span>
             <span class="module-adult-guide">Comidas</span>
             <span class="module-title">Alimentos</span>
         </button>
-        <button type="button" class="module-card red" onclick="showView('gameView')">
+        <button type="button" class="module-card" onclick="showView('gameView')">
             <span class="module-icon-wrap" aria-hidden="true">⚡</span>
             <span class="module-adult-guide">Desafíos visuales</span>
             <span class="module-title">Juegos y retos</span>
         </button>
-        <button type="button" class="module-card teal" onclick="showView('emotionView')">
+        <button type="button" class="module-card" onclick="showView('emotionView')">
             <span class="module-icon-wrap" aria-hidden="true">💙</span>
             <span class="module-adult-guide">Emociones</span>
             <span class="module-title">¿Cómo me siento hoy?</span>
@@ -4111,7 +4105,6 @@
             const optionsSet = [currentShapeTarget];
             const usedShapeTypes = new Set([currentShapeTarget.shape.type]);
 
-            // Priorizar distintas formas y colores para intercalar las opciones
             while (optionsSet.length < 4) {
                 const availableShapes = shapesList.filter(s => !usedShapeTypes.has(s.type));
                 const shapePool = availableShapes.length > 0 ? availableShapes : shapesList;
@@ -4127,7 +4120,6 @@
                 }
             }
 
-            // Intercalar las opciones evitando que figuras consecutivas repitan la misma forma
             const remaining = [...optionsSet].sort(() => Math.random() - 0.5);
             const interleavedOptions = [];
             while (remaining.length > 0) {
@@ -4438,7 +4430,6 @@
         let pairsLocked = false;
         let pairsRoundCategoryIndex = 0;
 
-        // Catálogo por categoría para mezclar animales y otras cosas en cada ronda de Pares
         const pairsThemeCatalog = [
             {
                 key: 'animales',
@@ -4514,7 +4505,6 @@
 
         let currentPairsTheme = pairsThemeCatalog[0];
 
-        // Formatea el nombre de cada carta según género y número en español
         function formatPairPhrase(item, form = 'indefinite') {
             const name = (item && item.name ? item.name : '').trim();
             const lowerName = name.toLowerCase();
@@ -4563,7 +4553,6 @@
             const promptEl = document.getElementById('pairsPrompt');
             if (!grid) return;
 
-            // Mezcla equilibrada: 2 animales + 2 elementos distintos (frutas, transportes, dinosaurios u objetos)
             const animalPool = pairsThemeCatalog[0].items().sort(() => Math.random() - 0.5).slice(0, 2);
             const otherThemes = pairsThemeCatalog.slice(1);
             const secondaryTheme = otherThemes[pairsRoundCategoryIndex % otherThemes.length];
@@ -4632,179 +4621,184 @@
                     second.btn.classList.add('matched');
                     first.btn.disabled = true;
                     second.btn.disabled = true;
-                    first.btn.setAttribute('aria-label', `${first.cardData.name}, pareja encontrada`);
-                    second.btn.setAttribute('aria-label', `${second.cardData.name}, pareja encontrada`);
-                    pairsMatchedCount++;
+                    pairsMatchedCount += 2;
                     pairsFlipped = [];
                     pairsLocked = false;
 
-                    if (pairsMatchedCount === 4) {
-                        const celebrationText = (currentPairsTheme && currentPairsTheme.celebration)
-                            ? currentPairsTheme.celebration
-                            : '¡Qué alegría! Encontraste todos los pares.';
-                        speak(celebrationText, { token: activeToken });
+                    if (pairsMatchedCount === pairsCards.length) {
+                        speak(`¡Excelente! Formaste el par con ${formatPairPhrase(first.cardData, 'pair')}. ${currentPairsTheme.celebration}`, { token: activeToken });
                         if (gameNextRoundTimer) clearTimeout(gameNextRoundTimer);
                         gameNextRoundTimer = setTimeout(() => {
                             if (activeToken !== sessionToken) return;
                             initPairsRound(activeToken);
-                            speak('¡Ronda nueva! Vamos a buscar más parejas.', { token: activeToken });
-                        }, 3000);
+                        }, 3200);
                     } else {
-                        const remaining = 4 - pairsMatchedCount;
-                        const remainingPhrase = remaining === 1 ? 'Falta una pareja.' : `Faltan ${remaining} parejas.`;
-                        speak(`¡Sí, son ${formatPairPhrase(first.cardData, 'pair')}! ¡Muy bien! ${remainingPhrase}`, { token: activeToken });
+                        speak(`¡Muy bien! Formaste el par con ${formatPairPhrase(first.cardData, 'pair')}.`, { token: activeToken });
                     }
                 } else {
                     first.btn.classList.add('mismatch');
                     second.btn.classList.add('mismatch');
-                    speak(`¡Uy! Salieron ${formatPairPhrase(first.cardData, 'indefinite')} y ${formatPairPhrase(second.cardData, 'indefinite')}. No son iguales, inténtalo de nuevo.`, { token: activeToken });
+                    speak(`¡Casi! Descubriste ${formatPairPhrase(first.cardData, 'indefinite')} y ${formatPairPhrase(second.cardData, 'indefinite')}. No son iguales, ¡sigamos buscando!`, { token: activeToken });
                     if (gameNextRoundTimer) clearTimeout(gameNextRoundTimer);
                     gameNextRoundTimer = setTimeout(() => {
                         if (activeToken !== sessionToken) return;
-                        [first, second].forEach(item => {
-                            item.btn.classList.remove('flipped', 'mismatch');
-                            item.btn.innerHTML = `<span aria-hidden="true">?</span>`;
-                            item.btn.setAttribute('aria-label', `Carta ${item.idx + 1} boca abajo`);
+                        [first, second].forEach(f => {
+                            f.btn.classList.remove('flipped', 'mismatch');
+                            f.btn.innerHTML = `<span aria-hidden="true">?</span>`;
+                            f.btn.setAttribute('aria-label', `Carta ${f.idx + 1} boca abajo`);
                         });
                         pairsFlipped = [];
                         pairsLocked = false;
-                    }, 1600);
+                    }, 1800);
                 }
             }
         }
 
-        /* Pizarra para escribir letras */
-        const drawLettersList = ['A','B','C','D','E','F','G','H','I','J','K','L','M','N','Ñ','O','P','Q','R','S','T','U','V','W','X','Y','Z'];
-        let currentDrawIndex = 0;
-        let hasDrawnStroke = false;
+        /* Dibujar letras en canvas */
         let canvas = null;
         let ctx = null;
         let isDrawing = false;
-        let lastPos = { x: 0, y: 0 };
-        let letterAdvancing = false;
+        let lastX = 0;
+        let lastY = 0;
+        let currentLetterIndex = 0;
+        const lettersToDraw = ['A','B','C','D','E','F','G','H','I','J','K','L','M','N','Ñ','O','P','Q','R','S','T','U','V','W','X','Y','Z'];
+
+        function resizeCanvas() {
+            if (!canvas) canvas = document.getElementById('drawCanvas');
+            if (!canvas) return;
+            const rect = canvas.getBoundingClientRect();
+            const width = rect.width || 420;
+            const height = rect.height || 420;
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+            if (canvas.width !== Math.round(width * dpr) || canvas.height !== Math.round(height * dpr)) {
+                canvas.width = Math.round(width * dpr);
+                canvas.height = Math.round(height * dpr);
+                ctx = canvas.getContext('2d');
+                if (ctx) {
+                    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                    ctx.lineCap = 'round';
+                    ctx.lineJoin = 'round';
+                    ctx.strokeStyle = '#0F172A';
+                    ctx.lineWidth = 18;
+                }
+            }
+        }
 
         function initCanvas() {
             canvas = document.getElementById('drawCanvas');
             if (!canvas) return;
-            const rect = canvas.getBoundingClientRect();
-            const dpr = window.devicePixelRatio || 1;
-            if (rect.width === 0 || rect.height === 0) return;
-
-            canvas.width = rect.width * dpr;
-            canvas.height = rect.height * dpr;
             ctx = canvas.getContext('2d');
-            if (!ctx) return;
+            resizeCanvas();
 
-            ctx.setTransform(1, 0, 0, 1, 0, 0);
-            ctx.scale(dpr, dpr);
-            ctx.lineCap = 'round';
-            ctx.lineJoin = 'round';
-            ctx.strokeStyle = '#0F172A';
-            ctx.lineWidth = 14;
-        }
+            const newCanvas = canvas.cloneNode(true);
+            canvas.parentNode.replaceChild(newCanvas, canvas);
+            canvas = newCanvas;
+            ctx = canvas.getContext('2d');
+            resizeCanvas();
 
-        function getCanvasPoint(e) {
-            if (!canvas) return { x: 0, y: 0 };
-            const rect = canvas.getBoundingClientRect();
-            const clientX = (e.touches && e.touches[0]) ? e.touches[0].clientX : e.clientX;
-            const clientY = (e.touches && e.touches[0]) ? e.touches[0].clientY : e.clientY;
-            return { x: clientX - rect.left, y: clientY - rect.top };
-        }
-
-        function startDraw(e) {
-            clearFinishCheckTimer();
-            isDrawing = true;
-            if (canvas && !ctx) initCanvas();
-            lastPos = getCanvasPoint(e);
-            if (!ctx) return;
-            ctx.beginPath();
-            ctx.moveTo(lastPos.x, lastPos.y);
-            ctx.lineTo(lastPos.x + 0.1, lastPos.y + 0.1);
-            ctx.stroke();
-            hasDrawnStroke = true;
-        }
-
-        function moveDraw(e) {
-            if (!isDrawing || !ctx) return;
-            if (e.cancelable) e.preventDefault();
-            const currentPos = getCanvasPoint(e);
-            ctx.beginPath();
-            ctx.moveTo(lastPos.x, lastPos.y);
-            ctx.lineTo(currentPos.x, currentPos.y);
-            ctx.stroke();
-            lastPos = currentPos;
-            hasDrawnStroke = true;
-        }
-
-        function stopDraw() {
-            if (!isDrawing) return;
-            isDrawing = false;
-            if (ctx) ctx.beginPath();
-            if (hasDrawnStroke && !letterAdvancing) {
-                clearFinishCheckTimer();
-                const activeToken = sessionToken;
-                finishCheckTimer = setTimeout(() => {
-                    if (activeToken !== sessionToken || letterAdvancing) return;
-                    if (!hasDrawnStroke) return;
-                    letterAdvancing = true;
-                    const letter = drawLettersList[currentDrawIndex];
-                    speak(`¡Muy bien! Hiciste la letra ${letter}`, {
-                        token: activeToken,
-                        onEnd: () => {
-                            if (activeToken !== sessionToken) return;
-                            letterAdvancing = false;
-                            nextDrawLetter(activeToken);
-                        }
-                    });
-                }, 1200);
-            }
-        }
-
-        function bindDrawEvents() {
-            const c = document.getElementById('drawCanvas');
-            if (!c) return;
-            c.addEventListener('pointerdown', startDraw);
-            c.addEventListener('pointermove', moveDraw);
-            window.addEventListener('pointerup', stopDraw);
-            c.addEventListener('pointercancel', stopDraw);
-        }
-
-        function clearCanvas(silent = false) {
-            const activeToken = sessionToken;
-            clearFinishCheckTimer();
-            letterAdvancing = false;
-            if (!canvas || !ctx) initCanvas();
-            if (canvas && ctx) {
+            const getPos = (e) => {
                 const rect = canvas.getBoundingClientRect();
-                ctx.clearRect(0, 0, rect.width || canvas.width, rect.height || canvas.height);
-            }
-            hasDrawnStroke = false;
-            if (!silent) speak('Pizarra borrada.', { token: activeToken });
+                const clientX = e.touches && e.touches.length > 0 ? e.touches[0].clientX : e.clientX;
+                const clientY = e.touches && e.touches.length > 0 ? e.touches[0].clientY : e.clientY;
+                return { x: clientX - rect.left, y: clientY - rect.top };
+            };
+
+            const startDrawing = (e) => {
+                resizeCanvas();
+                if (!ctx) return;
+                if (e.cancelable) e.preventDefault();
+                isDrawing = true;
+                const pos = getPos(e);
+                lastX = pos.x;
+                lastY = pos.y;
+                ctx.beginPath();
+                ctx.arc(lastX, lastY, ctx.lineWidth / 2, 0, Math.PI * 2);
+                ctx.fillStyle = ctx.strokeStyle;
+                ctx.fill();
+                ctx.beginPath();
+                ctx.moveTo(lastX, lastY);
+            };
+
+            const draw = (e) => {
+                if (!isDrawing || !ctx) return;
+                if (e.cancelable) e.preventDefault();
+                const pos = getPos(e);
+                ctx.beginPath();
+                ctx.moveTo(lastX, lastY);
+                ctx.lineTo(pos.x, pos.y);
+                ctx.stroke();
+                lastX = pos.x;
+                lastY = pos.y;
+            };
+
+            const stopDrawing = (e) => {
+                if (!isDrawing) return;
+                if (e && e.cancelable) e.preventDefault();
+                isDrawing = false;
+                if (ctx) ctx.beginPath();
+            };
+
+            canvas.addEventListener('pointerdown', (e) => {
+                try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+                startDrawing(e);
+            }, { passive: false });
+            canvas.addEventListener('pointermove', draw, { passive: false });
+            canvas.addEventListener('pointerup', (e) => {
+                try { canvas.releasePointerCapture(e.pointerId); } catch (err) {}
+                stopDrawing(e);
+            });
+            canvas.addEventListener('pointercancel', stopDrawing);
+
+            canvas.addEventListener('touchstart', startDrawing, { passive: false });
+            canvas.addEventListener('touchmove', draw, { passive: false });
+            canvas.addEventListener('touchend', stopDrawing, { passive: false });
+            canvas.addEventListener('touchcancel', stopDrawing, { passive: false });
+
+            canvas.addEventListener('mousedown', startDrawing);
+            canvas.addEventListener('mousemove', draw);
+            window.addEventListener('mouseup', stopDrawing);
+            window.addEventListener('resize', resizeCanvas);
+        }
+
+        function clearCanvas() {
+            const activeToken = sessionToken;
+            resizeCanvas();
+            if (!ctx || !canvas) return;
+            const rect = canvas.getBoundingClientRect();
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            ctx.save();
+            ctx.setTransform(1, 0, 0, 1, 0, 0);
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.restore();
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            speak('Pizarra borrada. Puedes volver a escribir la letra.', { token: activeToken });
         }
 
         function updateDrawLetter(activeToken = sessionToken) {
-            clearCanvas(true);
-            const letter = drawLettersList[currentDrawIndex];
+            const letter = lettersToDraw[currentLetterIndex];
             const guideEl = document.getElementById('guideLetter');
             if (guideEl) guideEl.innerText = letter;
-            setTimeout(() => initCanvas(), 30);
-            speak(`Escribe la letra ${letter}`, { token: activeToken });
+            initCanvas();
+            clearCanvas();
+            const letterItem = alphabetData.find(a => a.char === letter);
+            const speechText = letterItem ? letterItem.speechText : `Letra ${letter}`;
+            speak(speechText, { token: activeToken });
         }
 
-        function nextDrawLetter(activeToken = sessionToken) {
-            currentDrawIndex = (currentDrawIndex + 1) % drawLettersList.length;
+        function nextLetter() {
+            const activeToken = sessionToken;
+            currentLetterIndex = (currentLetterIndex + 1) % lettersToDraw.length;
             updateDrawLetter(activeToken);
         }
 
-        window.addEventListener('resize', () => {
-            if (document.getElementById('learnDrawPanel')?.style.display !== 'none') {
-                initCanvas();
-            }
-        });
-
         window.addEventListener('DOMContentLoaded', () => {
             loadSavedRoutines();
-            bindDrawEvents();
+            renderLearnTab('abecedario');
+            renderFood('fruta');
+            renderAnimals();
+            initCanvas();
+            renderSumExercise();
         });
     </script>
 </body>
