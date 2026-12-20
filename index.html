@@ -1604,7 +1604,7 @@
             <span class="module-title">Me visto y peino</span>
         </button>
         <button type="button" class="module-card cyan" onclick="showView('commView')">
-            <span class="module-icon-wrap" aria-hidden="true">💬</span>
+            <span class="module-icon-wrap" aria-hidden="true">🗣️</span>
             <span class="module-adult-guide">Pedidos básicos</span>
             <span class="module-title">Quiero</span>
         </button>
@@ -1614,7 +1614,18 @@
             <span class="module-title">Construir frases</span>
         </button>
         <button type="button" class="module-card cyan" onclick="showView('anticipateView')">
-            <span class="module-icon-wrap" aria-hidden="true">🖼️</span>
+            <span class="module-icon-wrap" aria-hidden="true">
+                <svg width="60" height="60" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="4" y="8" width="56" height="22" rx="8" fill="#1E3A8A" stroke="#7DD3FC" stroke-width="2.5"/>
+                    <path d="M10 26C14 21 19 20 24 24C29 18 36 18 42 23C47 19 52 21 56 26H10Z" fill="#38BDF8" opacity="0.55"/>
+                    <path d="M22 60L28 28H36L42 60H22Z" fill="#334155" stroke="#E2E8F0" stroke-width="2.5" stroke-linejoin="round"/>
+                    <path d="M10 60L27 28H28L22 60H10Z" fill="#475569"/>
+                    <path d="M54 60L37 28H36L42 60H54Z" fill="#475569"/>
+                    <line x1="32" y1="31" x2="32" y2="37" stroke="#FDE047" stroke-width="3.5" stroke-linecap="round"/>
+                    <line x1="32" y1="42" x2="32" y2="49" stroke="#FDE047" stroke-width="3.5" stroke-linecap="round"/>
+                    <line x1="32" y1="54" x2="32" y2="59" stroke="#FDE047" stroke-width="3.5" stroke-linecap="round"/>
+                </svg>
+            </span>
             <span class="module-adult-guide">Anticipación</span>
             <span class="module-title">Historias</span>
         </button>
@@ -1708,7 +1719,7 @@
     <section id="commView" class="view-section" tabindex="-1" aria-labelledby="commHeading">
         <div class="view-header">
             <div>
-                <h2 id="commHeading">Necesito decir</h2>
+                <h2 id="commHeading">Quiero</h2>
                 <p class="section-subtitle">Toca una tarjeta para que la voz la diga claramente.</p>
             </div>
         </div>
@@ -2246,40 +2257,44 @@
             </div>
         </div>
         <div class="items-grid" role="group" aria-label="Emociones de hoy">
-            <button type="button" class="item-card" aria-pressed="false" aria-label="Contento. Hoy me siento contento." onclick="selectEmotion('Hoy me siento contento. Si quiero compartirlo o jugar, puedo avisar.', this)">
+            <button type="button" class="item-card" data-emotion="contento" aria-pressed="false" aria-label="Contento. Hoy me siento contento." onclick="selectEmotion('Hoy me siento contento. Si quiero compartirlo o jugar, puedo avisar.', this, 'contento')">
                 <span class="item-icon" aria-hidden="true">😄</span>
                 <span>Contento</span>
             </button>
-            <button type="button" class="item-card" aria-pressed="false" aria-label="Tranquilo. Hoy me siento tranquilo." onclick="selectEmotion('Hoy me siento tranquilo. Si necesito seguir en calma, puedo pedir ayuda.', this)">
+            <button type="button" class="item-card" data-emotion="tranquilo" aria-pressed="false" aria-label="Tranquilo. Hoy me siento tranquilo." onclick="selectEmotion('Hoy me siento tranquilo. Si necesito seguir en calma, puedo pedir ayuda.', this, 'tranquilo')">
                 <span class="item-icon" aria-hidden="true">😌</span>
                 <span>Tranquilo</span>
             </button>
-            <button type="button" class="item-card" aria-pressed="false" aria-label="Cansado. Hoy me siento cansado." onclick="selectEmotion('Hoy me siento cansado. Necesito descansar y puedo pedir ayuda.', this)">
-                <span class="item-icon" aria-hidden="true">🥱</span>
+            <button type="button" class="item-card" data-emotion="cansado" aria-pressed="false" aria-label="Cansado. Hoy me siento cansado." onclick="selectEmotion('Hoy me siento cansado. Necesito descansar y puedo pedir ayuda.', this, 'cansado')">
+                <span class="item-icon" aria-hidden="true">😮‍💨</span>
                 <span>Cansado</span>
             </button>
-            <button type="button" class="item-card" aria-pressed="false" aria-label="Enojado. Hoy me siento enojado." onclick="selectEmotion('Hoy me siento enojado. Algo me molestó y puedo pedir ayuda para calmarme.', this)">
+            <button type="button" class="item-card" data-emotion="enojado" aria-pressed="false" aria-label="Enojado. Hoy me siento enojado." onclick="selectEmotion('Hoy me siento enojado. Algo me molestó y puedo pedir ayuda para calmarme.', this, 'enojado')">
                 <span class="item-icon" aria-hidden="true">😠</span>
                 <span>Enojado</span>
             </button>
-            <button type="button" class="item-card" aria-pressed="false" aria-label="Triste. Hoy me siento triste." onclick="selectEmotion('Hoy me siento triste. Necesito un abrazo y puedo pedir ayuda.', this)">
+            <button type="button" class="item-card" data-emotion="triste" aria-pressed="false" aria-label="Triste. Hoy me siento triste." onclick="selectEmotion('Hoy me siento triste. Necesito un abrazo y puedo pedir ayuda.', this, 'triste')">
                 <span class="item-icon" aria-hidden="true">😢</span>
                 <span>Triste</span>
             </button>
-            <button type="button" class="item-card" aria-pressed="false" aria-label="Asustado. Hoy me siento asustado." onclick="selectEmotion('Hoy me siento asustado. Algo me da miedo y puedo pedir ayuda.', this)">
+            <button type="button" class="item-card" data-emotion="asustado" aria-pressed="false" aria-label="Asustado. Hoy me siento asustado." onclick="selectEmotion('Hoy me siento asustado. Algo me da miedo y puedo pedir ayuda.', this, 'asustado')">
                 <span class="item-icon" aria-hidden="true">😨</span>
                 <span>Asustado</span>
             </button>
-            <button type="button" class="item-card" aria-pressed="false" aria-label="Sorprendido. Hoy me siento sorprendido." onclick="selectEmotion('Hoy me siento sorprendido. Pasó algo inesperado y puedo pedir ayuda o contar qué pasó.', this)">
+            <button type="button" class="item-card" data-emotion="sorprendido" aria-pressed="false" aria-label="Sorprendido. Hoy me siento sorprendido." onclick="selectEmotion('Hoy me siento sorprendido. Pasó algo inesperado y puedo pedir ayuda o contar qué pasó.', this, 'sorprendido')">
                 <span class="item-icon" aria-hidden="true">😲</span>
                 <span>Sorprendido</span>
             </button>
-            <button type="button" class="item-card" aria-pressed="false" aria-label="Aburrido. Hoy me siento aburrido." onclick="selectEmotion('Hoy me siento aburrido. No sé qué hacer y puedo pedir ayuda para buscar un juego.', this)">
+            <button type="button" class="item-card" data-emotion="aburrido" aria-pressed="false" aria-label="Aburrido. Hoy me siento aburrido." onclick="selectEmotion('Hoy me siento aburrido. No sé qué hacer y puedo pedir ayuda para buscar un juego.', this, 'aburrido')">
                 <span class="item-icon" aria-hidden="true">😑</span>
                 <span>Aburrido</span>
             </button>
+            <button type="button" class="item-card" data-emotion="nervioso" aria-pressed="false" aria-label="Nervioso. Hoy me siento nervioso." onclick="selectEmotion('Hoy me siento nervioso. Todo está bien, vamos despacito juntos.', this, 'nervioso')">
+                <span class="item-icon" aria-hidden="true">😬</span>
+                <span>Nervioso</span>
+            </button>
         </div>
-        <div id="emotionMessage" class="feedback-banner green-active" role="status" aria-live="polite"></div>
+
         <div class="section-footer-up">
             <button type="button" class="back-btn back-btn--up" onclick="returnToCommTop(this)" aria-label="Subir. Vamos arriba en esta pantalla sin salir de aquí.">
                 <span aria-hidden="true">⬆</span> Subir
@@ -2452,7 +2467,7 @@
         }
 
         function speak(text, options = {}) {
-            const { cancelPrevious = true, onEnd = null, token = sessionToken } = options;
+            const { cancelPrevious = true, onEnd = null, token = sessionToken, rate = 0.92 } = options;
             if (token !== sessionToken) {
                 return;
             }
@@ -2484,7 +2499,7 @@
                 currentUtterance = utterance;
                 if (!selectedVoice) loadVoices();
                 utterance.lang = (selectedVoice && selectedVoice.lang) ? selectedVoice.lang : 'es';
-                utterance.rate = 0.92;
+                utterance.rate = rate;
                 utterance.pitch = 1.0;
 
                 if (selectedVoice) utterance.voice = selectedVoice;
@@ -2729,7 +2744,21 @@
             }
         }
 
-        function selectEmotion(message, btn) {
+        let lastEmotionMessage = '';
+
+        const emotionCalmGuides = {
+            contento: 'Hoy me siento contento. Qué lindo momento. Si quieres compartirlo o jugar tranquilos, puedes avisar.',
+            tranquilo: 'Hoy me siento tranquilo. Qué linda calma. Respira suave y disfruta este ratito.',
+            cansado: 'Hoy me siento cansado. No pasa nada. Puedes descansar un poquito o pedir ayuda.',
+            enojado: 'Hoy me siento enojado. Está bien sentir eso. Tomemos aire despacito... y soltemos.',
+            triste: 'Hoy me siento triste. No estás solo. Si quieres un abrazo o estar cerquita, puedes pedir ayuda.',
+            asustado: 'Hoy me siento asustado. Todo está bien, acá te cuidamos. Respiramos juntos, despacito.',
+            sorprendido: 'Hoy me siento sorprendido. Pasó algo nuevo. Con calma puedes contar o pedir ayuda.',
+            aburrido: 'Hoy me siento aburrido. Podemos buscar algo suave para hacer juntos, sin apuro.',
+            nervioso: 'Hoy me siento nervioso. Vamos despacito, paso a paso. Todo está bien.'
+        };
+
+        function selectEmotion(message, btn, emotionKey) {
             const activeToken = sessionToken;
             const grid = document.querySelector('#emotionView .items-grid');
             if (grid) {
@@ -2742,13 +2771,13 @@
                 btn.classList.add('completed');
                 btn.setAttribute('aria-pressed', 'true');
             }
-            const box = document.getElementById('emotionMessage');
-            if (box) {
-                box.style.display = 'block';
-                box.innerText = message;
-            }
+
+            const key = emotionKey || (btn ? btn.getAttribute('data-emotion') : '');
+            const spokenGuide = (key && emotionCalmGuides[key]) ? emotionCalmGuides[key] : message;
+            lastEmotionMessage = spokenGuide;
+
             if (typeof speak === 'function') {
-                speak(message, { token: activeToken });
+                speak(spokenGuide, { token: activeToken, rate: 0.78 });
             }
         }
 
@@ -3530,7 +3559,7 @@
                 scenes: [
                     { icon: '🎒', text: 'Vamos a viajar en coche. Antes de salir, preparo lo que quiero llevar y voy hasta el vehículo con un adulto.' },
                     { icon: '🚗', text: 'Abro la puerta con ayuda si la necesito y me siento en mi lugar. El adulto comprueba que esté bien sentado.' },
-                    { icon: '🔒', text: 'Antes de comenzar, el adulto coloca y ajusta mi cinturón de seguridad. El coche no empieza el viaje hasta que todos estamos preparados.' },
+                    { icon: '💺', text: 'Antes de comenzar, el adulto coloca y ajusta mi cinturón de seguridad. El coche no empieza el viaje hasta que todos estamos preparados.' },
                     { icon: '🪟', text: 'El coche se mueve y puedo ver casas, árboles y otros vehículos por la ventana. También puedo escuchar el motor, la música o los sonidos de la calle.' },
                     { icon: '🛑', text: 'Si necesito algo, puedo avisar al adulto. El conductor buscará un lugar seguro para detenerse si hace falta. No abrimos la puerta ni nos soltamos del cinturón mientras el coche está en marcha.' },
                     { icon: '🏁', text: 'Cuando el coche se detiene en el destino, el adulto me avisa. Esperamos y bajamos cuando sea seguro. El viaje terminó.' }
@@ -3542,7 +3571,7 @@
                 scenes: [
                     { icon: '👟', text: 'Vamos a salir a pasear. Podemos elegir ropa cómoda y calzado. Un adulto nos acompaña durante el paseo.' },
                     { icon: '🌳', text: 'Caminamos por la vereda junto al adulto. Podemos ver personas, vehículos, árboles y escuchar sonidos de la calle.' },
-                    { icon: '🏞️', text: 'Podemos llegar a una plaza, una rambla o un lugar que elegimos. Allí podemos mirar, caminar, jugar o sentarnos un rato.' },
+                    { icon: '🛤️', text: 'Podemos llegar a una plaza, una rambla o un lugar que elegimos. Allí podemos mirar, caminar, jugar o sentarnos un rato.' },
                     { icon: '🎯', text: 'Podemos probar un juego, observar lo que pasa o descansar. No tenemos que hacer todas las actividades. Podemos elegir entre las opciones disponibles.' },
                     { icon: '🪑', text: 'Si me canso, necesito agua o quiero parar, puedo avisar al adulto. Buscamos un lugar adecuado para descansar.' },
                     { icon: '🏡', text: 'Cuando llega el momento de terminar el paseo, el adulto me avisa. Volvemos a casa o al lugar que sigue en nuestro día.' }
@@ -3789,7 +3818,7 @@
             ],
             cucaracha: [
                 { icon: '🪳👀', title: '¡Aparición sorpresa a toda velocidad!', text: '¡De la nada aparece una cucaracha corriendo como si tuviera prisa! Pasa zigzagueando por el piso a toda marcha y convierte un momento tranquilo en una escena súper movida.' },
-                { icon: '🏃‍♂️💨', title: '¡A seguirle el paso!', text: '¡No se escapa tan fácil! Néstor y la Mani salen tras ella entre miradas cómplices y movimientos rápidos, tratando de adivinar hacia dónde va a doblar en el próximo segundo.' },
+                { icon: '🏃‍♂️🪳', title: '¡A seguirle el paso!', text: '¡No se escapa tan fácil! Néstor y la Mani salen tras ella entre miradas cómplices y movimientos rápidos, tratando de adivinar hacia dónde va a doblar en el próximo segundo.' },
                 { icon: '⚡🌀', title: '¡Giros, fintas y mucha acción!', text: 'La cucaracha acelera, cambia de dirección y se esconde en un abrir y cerrar de ojos, haciendo que la persecución sea pura adrenalina y diversión.' },
                 { icon: '😂👏', title: '¡Final resuelto y a reírse un rato!', text: 'Cuando por fin todo queda bajo control, la tensión se transforma en alivio y risas. ¡Otra anécdota más para contar en el equipo de Néstor y la Mani!' }
             ],
@@ -4506,588 +4535,276 @@
                 'caracol': 'caracoles', 'uvas': 'uvas'
             };
 
-            const isFeminineNoun = gender === 'la' || gender === 'las' || lowerName === 'águila';
-            const pluralNoun = (item && item.plural) || pluralMap[lowerName] || (
-                /[áéíóú]$/.test(lowerName)
-                    ? `${lowerName}s`
-                    : /[z]$/.test(lowerName)
-                        ? `${lowerName.slice(0, -1)}ces`
-                        : /[aeiou]$/.test(lowerName)
-                            ? `${lowerName}s`
-                            : `${lowerName}es`
-            );
+            const isFemininePlural = gender === 'las';
+            const isFeminine = gender === 'la' || gender === 'las';
 
-            if (form === 'plural') {
-                return `${isFeminineNoun ? 'las' : 'los'} ${pluralNoun}`;
-            }
-            if (form === 'definite') {
-                return `${gender === 'la' || gender === 'las' ? 'la' : 'el'} ${lowerName}`;
-            }
-            return `${isFeminineNoun ? 'una' : 'un'} ${lowerName}`;
-        }
-
-        function renderPairCardContent(item, isRevealed) {
-            if (!isRevealed) return `<span aria-hidden="true">?</span>`;
-            if (item.isSvg) {
-                return `<span class="item-icon" style="margin-bottom:0;" aria-hidden="true">${item.icon}</span>`;
-            }
-            return `<span aria-hidden="true">${item.icon}</span>`;
-        }
-
-        // Construye cada ronda combinando animales y otras categorías en el mismo tablero
-        function buildMixedPairsSelection(count = 4) {
-            const pickRandom = (arr) => arr[Math.floor(Math.random() * arr.length)];
-            const byKey = {};
-            pairsThemeCatalog.forEach(cat => {
-                byKey[cat.key] = [...cat.items()].sort(() => Math.random() - 0.5);
-            });
-
-            const selected = [];
-            const usedNames = new Set();
-
-            const animalPool = byKey.animales || [];
-            if (animalPool.length > 0) {
-                const firstAnimal = pickRandom(animalPool);
-                selected.push(firstAnimal);
-                usedNames.add(firstAnimal.name);
+            if (form === 'indefinite') {
+                if (isFemininePlural) return `unas ${lowerName}`;
+                return `${isFeminine ? 'una' : 'un'} ${lowerName}`;
             }
 
-            const otherKeys = ['frutas', 'transportes', 'dinosaurios', 'objetos'].sort(() => Math.random() - 0.5);
-            for (const key of otherKeys) {
-                if (selected.length >= count) break;
-                const candidate = (byKey[key] || []).find(item => !usedNames.has(item.name));
-                if (candidate) {
-                    selected.push(candidate);
-                    usedNames.add(candidate.name);
-                }
+            if (form === 'pair') {
+                if (isFemininePlural) return `dos ${lowerName}`;
+                const plural = item && item.plural ? item.plural : (pluralMap[lowerName] || `${lowerName}s`);
+                return `los dos ${plural}`;
             }
 
-            const allPool = pairsThemeCatalog
-                .flatMap(cat => cat.items())
-                .sort(() => Math.random() - 0.5);
-            for (const candidate of allPool) {
-                if (selected.length >= count) break;
-                if (!usedNames.has(candidate.name)) {
-                    selected.push(candidate);
-                    usedNames.add(candidate.name);
-                }
+            if (form === 'plural-art') {
+                if (isFemininePlural) return `las ${lowerName}`;
+                return `${isFeminine ? 'la' : 'el'} ${lowerName}`;
             }
 
-            return selected.slice(0, count);
+            return lowerName;
         }
 
         function initPairsRound(activeToken = sessionToken) {
             if (activeToken !== sessionToken) return;
+            const grid = document.getElementById('pairsGrid');
+            const promptEl = document.getElementById('pairsPrompt');
+            if (!grid) return;
+
+            // Mezcla equilibrada: 2 animales + 2 elementos distintos (frutas, transportes, dinosaurios u objetos)
+            const animalPool = pairsThemeCatalog[0].items().sort(() => Math.random() - 0.5).slice(0, 2);
+            const otherThemes = pairsThemeCatalog.slice(1);
+            const secondaryTheme = otherThemes[pairsRoundCategoryIndex % otherThemes.length];
+            const secondaryPool = secondaryTheme.items().sort(() => Math.random() - 0.5).slice(0, 2);
+            pairsRoundCategoryIndex++;
+
+            currentPairsTheme = secondaryTheme;
+            const selected = [...animalPool, ...secondaryPool];
+
+            pairsCards = [...selected, ...selected]
+                .sort(() => Math.random() - 0.5)
+                .map((item, idx) => ({
+                    id: idx,
+                    name: item.name,
+                    gender: item.gender,
+                    icon: item.icon,
+                    isSvg: Boolean(item.isSvg),
+                    plural: item.plural || null,
+                    matched: false
+                }));
             pairsFlipped = [];
             pairsMatchedCount = 0;
             pairsLocked = false;
 
-            currentPairsTheme = {
-                key: 'mixto',
-                label: 'mezclados',
-                celebration: '¡Qué alegría! Encontraste todos los pares mezclados.'
-            };
-            pairsRoundCategoryIndex++;
-
-            const chosen = buildMixedPairsSelection(4);
-            pairsCards = [...chosen, ...chosen]
-                .map((item, idx) => ({ ...item, uid: idx }))
-                .sort(() => Math.random() - 0.5);
-
-            const promptEl = document.getElementById('pairsPrompt');
             if (promptEl) promptEl.innerText = '';
-
-            const grid = document.getElementById('pairsGrid');
-            if (!grid) return;
             grid.innerHTML = '';
 
-            pairsCards.forEach((item, index) => {
-                const card = document.createElement('button');
-                card.type = 'button';
-                card.className = 'pair-card';
-                card.setAttribute('aria-label', `Carta ${index + 1}`);
-                card.setAttribute('data-index', String(index));
-                card.innerHTML = renderPairCardContent(item, false);
-                card.onclick = () => flipPairCard(index, card);
-                grid.appendChild(card);
+            pairsCards.forEach((cardData, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'pair-card';
+                btn.setAttribute('data-index', String(idx));
+                btn.setAttribute('aria-label', `Carta ${idx + 1} boca abajo`);
+                btn.innerHTML = `<span aria-hidden="true">?</span>`;
+                btn.onclick = () => handlePairCardClick(idx, btn);
+                grid.appendChild(btn);
             });
         }
 
-        function flipPairCard(index, cardElement) {
+        function handlePairCardClick(idx, btnElement) {
+            if (pairsLocked) return;
+            const cardData = pairsCards[idx];
+            if (!cardData || cardData.matched) return;
+            if (pairsFlipped.some(f => f.idx === idx)) return;
+
             const activeToken = sessionToken;
-            if (pairsLocked || !cardElement) return;
-            if (cardElement.classList.contains('matched') || cardElement.classList.contains('flipped')) return;
+            btnElement.classList.add('flipped');
+            btnElement.innerHTML = cardData.isSvg
+                ? `<span class="item-icon" aria-hidden="true" style="margin-bottom:0;font-size:2.4rem;">${cardData.icon}</span>`
+                : `<span aria-hidden="true">${cardData.icon}</span>`;
+            btnElement.setAttribute('aria-label', cardData.name);
 
-            const item = pairsCards[index];
-            if (!item) return;
-
-            cardElement.classList.add('flipped');
-            cardElement.setAttribute('aria-label', item.name);
-            cardElement.innerHTML = renderPairCardContent(item, true);
-
-            pairsFlipped.push({ index, item, el: cardElement });
+            pairsFlipped.push({ idx, btn: btnElement, cardData });
 
             if (pairsFlipped.length === 1) {
-                speak(`¡Mira, ${formatPairPhrase(item, 'indefinite')}! A ver si encuentras su compañera.`, { token: activeToken });
-                return;
-            }
-
-            if (pairsFlipped.length === 2) {
+                speak(`¡Encontraste ${formatPairPhrase(cardData, 'indefinite')}! Busca su pareja.`, { token: activeToken });
+            } else if (pairsFlipped.length === 2) {
                 pairsLocked = true;
                 const [first, second] = pairsFlipped;
-
-                if (first.item.name === second.item.name) {
-                    first.el.classList.remove('flipped');
-                    second.el.classList.remove('flipped');
-                    first.el.classList.add('matched');
-                    second.el.classList.add('matched');
-                    first.el.setAttribute('aria-label', item.name);
-                    second.el.setAttribute('aria-label', item.name);
-                    first.el.disabled = true;
-                    second.el.disabled = true;
+                if (first.cardData.name === second.cardData.name) {
+                    first.cardData.matched = true;
+                    second.cardData.matched = true;
+                    first.btn.classList.remove('flipped');
+                    second.btn.classList.remove('flipped');
+                    first.btn.classList.add('matched');
+                    second.btn.classList.add('matched');
+                    first.btn.disabled = true;
+                    second.btn.disabled = true;
+                    first.btn.setAttribute('aria-label', `${first.cardData.name}, pareja encontrada`);
+                    second.btn.setAttribute('aria-label', `${second.cardData.name}, pareja encontrada`);
                     pairsMatchedCount++;
                     pairsFlipped = [];
                     pairsLocked = false;
 
                     if (pairsMatchedCount === 4) {
-                        speak(currentPairsTheme.celebration, { token: activeToken });
+                        const celebrationText = (currentPairsTheme && currentPairsTheme.celebration)
+                            ? currentPairsTheme.celebration
+                            : '¡Qué alegría! Encontraste todos los pares.';
+                        speak(celebrationText, { token: activeToken });
                         if (gameNextRoundTimer) clearTimeout(gameNextRoundTimer);
                         gameNextRoundTimer = setTimeout(() => {
                             if (activeToken !== sessionToken) return;
                             initPairsRound(activeToken);
-                        }, 2500);
+                            speak('¡Ronda nueva! Vamos a buscar más parejas.', { token: activeToken });
+                        }, 3000);
                     } else {
-                        speak(`¡Muy bien! Encontraste ${formatPairPhrase(item, 'plural')}.`, { token: activeToken });
+                        const remaining = 4 - pairsMatchedCount;
+                        const remainingPhrase = remaining === 1 ? 'Falta una pareja.' : `Faltan ${remaining} parejas.`;
+                        speak(`¡Sí, son ${formatPairPhrase(first.cardData, 'pair')}! ¡Muy bien! ${remainingPhrase}`, { token: activeToken });
                     }
                 } else {
-                    first.el.classList.add('mismatch');
-                    second.el.classList.add('mismatch');
-                    speak('Todavía no es pareja, ¡qué lindo intento! Sigamos buscando juntos.', { token: activeToken });
-
-                    setTimeout(() => {
+                    first.btn.classList.add('mismatch');
+                    second.btn.classList.add('mismatch');
+                    speak(`¡Uy! Salieron ${formatPairPhrase(first.cardData, 'indefinite')} y ${formatPairPhrase(second.cardData, 'indefinite')}. No son iguales, inténtalo de nuevo.`, { token: activeToken });
+                    if (gameNextRoundTimer) clearTimeout(gameNextRoundTimer);
+                    gameNextRoundTimer = setTimeout(() => {
                         if (activeToken !== sessionToken) return;
-                        first.el.classList.remove('flipped', 'mismatch');
-                        second.el.classList.remove('flipped', 'mismatch');
-                        first.el.setAttribute('aria-label', `Carta ${first.index + 1}`);
-                        second.el.setAttribute('aria-label', `Carta ${second.index + 1}`);
-                        first.el.innerHTML = renderPairCardContent(first.item, false);
-                        second.el.innerHTML = renderPairCardContent(second.item, false);
+                        [first, second].forEach(item => {
+                            item.btn.classList.remove('flipped', 'mismatch');
+                            item.btn.innerHTML = `<span aria-hidden="true">?</span>`;
+                            item.btn.setAttribute('aria-label', `Carta ${item.idx + 1} boca abajo`);
+                        });
                         pairsFlipped = [];
                         pairsLocked = false;
-                    }, 1200);
+                    }, 1600);
                 }
             }
         }
 
-        /* Dibujar letras */
-        const letters = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'Ñ', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z'];
-        let currentLetterIndex = 12;
+        /* Pizarra para escribir letras */
+        const drawLettersList = ['A','B','C','D','E','F','G','H','I','J','K','L','M','N','Ñ','O','P','Q','R','S','T','U','V','W','X','Y','Z'];
+        let currentDrawIndex = 0;
+        let hasDrawnStroke = false;
+        let canvas = null;
+        let ctx = null;
         let isDrawing = false;
-        let hasDrawn = false;
-        let letterCelebrated = false;
-        let drawnPoints = [];
-        let drawWarningShown = false;
+        let lastPos = { x: 0, y: 0 };
+        let letterAdvancing = false;
 
-        function clearDrawFeedbackText() {
-            const banner = document.getElementById('drawFeedback');
-            if (!banner) return;
-            banner.className = 'feedback-banner';
-            banner.textContent = '';
-            banner.style.display = 'none';
-        }
+        function initCanvas() {
+            canvas = document.getElementById('drawCanvas');
+            if (!canvas) return;
+            const rect = canvas.getBoundingClientRect();
+            const dpr = window.devicePixelRatio || 1;
+            if (rect.width === 0 || rect.height === 0) return;
 
-        function getGuideBounds(canvas) {
-            const w = canvas.width || 300;
-            const h = canvas.height || 300;
-            const guideEl = document.getElementById('guideLetter');
-            if (guideEl) {
-                const containerRect = canvas.parentElement.getBoundingClientRect();
-                const guideRect = guideEl.getBoundingClientRect();
-                if (containerRect.width > 0 && containerRect.height > 0 && guideRect.width > 0 && guideRect.height > 0) {
-                    const scaleX = w / containerRect.width;
-                    const scaleY = h / containerRect.height;
-                    const padX = (guideRect.width * scaleX) * 0.08;
-                    const padY = (guideRect.height * scaleY) * 0.08;
-                    return {
-                        left: (guideRect.left - containerRect.left) * scaleX - padX,
-                        right: (guideRect.right - containerRect.left) * scaleX + padX,
-                        top: (guideRect.top - containerRect.top) * scaleY - padY,
-                        bottom: (guideRect.bottom - containerRect.top) * scaleY + padY
-                    };
-                }
-            }
-            return {
-                left: w * 0.25,
-                right: w * 0.75,
-                top: h * 0.22,
-                bottom: h * 0.78
-            };
-        }
+            canvas.width = rect.width * dpr;
+            canvas.height = rect.height * dpr;
+            ctx = canvas.getContext('2d');
+            if (!ctx) return;
 
-        function getGuideLetterMaskSample(canvas, bounds) {
-            const letter = letters[currentLetterIndex] || 'M';
-            const offscreen = document.createElement('canvas');
-            const size = 140;
-            offscreen.width = size;
-            offscreen.height = size;
-            const octx = offscreen.getContext('2d');
-            if (!octx) return null;
-
-            const boxW = Math.max(20, bounds.right - bounds.left);
-            const boxH = Math.max(20, bounds.bottom - bounds.top);
-            const centerX = (bounds.left + bounds.right) / 2;
-            const centerY = (bounds.top + bounds.bottom) / 2;
-            const fontSize = Math.min(size * 0.86, Math.max(size * 0.55, (boxH / (canvas.height || 300)) * size * 0.92));
-
-            octx.fillStyle = '#000000';
-            octx.font = `700 ${fontSize}px 'Quicksand', sans-serif`;
-            octx.textAlign = 'center';
-            octx.textBaseline = 'middle';
-            octx.fillText(letter, size / 2, size / 2);
-
-            const imgData = octx.getImageData(0, 0, size, size).data;
-            const hitRadius = Math.max(4, size * 0.055);
-            return {
-                imgData,
-                size,
-                centerX,
-                centerY,
-                boxW,
-                boxH,
-                hitRadius
-            };
-        }
-
-        function isPointNearGuideGlyph(pt, maskInfo) {
-            if (!maskInfo) return true;
-            const normX = ((pt.x - maskInfo.centerX) / maskInfo.boxW) * (maskInfo.size * 0.76) + (maskInfo.size / 2);
-            const normY = ((pt.y - maskInfo.centerY) / maskInfo.boxH) * (maskInfo.size * 0.76) + (maskInfo.size / 2);
-            const r = Math.ceil(maskInfo.hitRadius);
-            const minX = Math.max(0, Math.floor(normX - r));
-            const maxX = Math.min(maskInfo.size - 1, Math.ceil(normX + r));
-            const minY = Math.max(0, Math.floor(normY - r));
-            const maxY = Math.min(maskInfo.size - 1, Math.ceil(normY + r));
-            const rSq = maskInfo.hitRadius * maskInfo.hitRadius;
-
-            for (let y = minY; y <= maxY; y++) {
-                for (let x = minX; x <= maxX; x++) {
-                    const dx = x - normX;
-                    const dy = y - normY;
-                    if (dx * dx + dy * dy <= rSq) {
-                        const alpha = maskInfo.imgData[(y * maskInfo.size + x) * 4 + 3];
-                        if (alpha > 30) return true;
-                    }
-                }
-            }
-            return false;
-        }
-
-        function evaluateDrawing(canvas) {
-            if (!drawnPoints.length) {
-                return { status: 'insufficient', outsideRatio: 1, insideCount: 0, glyphHits: 0, glyphCoverage: 0 };
-            }
-
-            const bounds = getGuideBounds(canvas);
-            const margin = Math.min(canvas.width, canvas.height) * 0.04;
-            const maskInfo = getGuideLetterMaskSample(canvas, bounds);
-
-            let farOutsideCount = 0;
-            let insideCount = 0;
-            let glyphHits = 0;
-            let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
-
-            // Contar píxeles totales de la máscara de la letra guía y cuáles fueron cubiertos por el trazo
-            let totalMaskPixels = 0;
-            let coveredMaskPixels = null;
-            if (maskInfo) {
-                const { imgData, size } = maskInfo;
-                coveredMaskPixels = new Uint8Array(size * size);
-                for (let i = 0; i < size * size; i++) {
-                    if (imgData[i * 4 + 3] > 30) {
-                        totalMaskPixels++;
-                    }
-                }
-            }
-
-            const markMaskCoverage = (pt) => {
-                if (!maskInfo || !coveredMaskPixels) return false;
-                const { imgData, size, centerX, centerY, boxW, boxH, hitRadius } = maskInfo;
-                const normX = ((pt.x - centerX) / boxW) * (size * 0.76) + (size / 2);
-                const normY = ((pt.y - centerY) / boxH) * (size * 0.76) + (size / 2);
-                const r = Math.ceil(hitRadius * 1.15);
-                const minMX = Math.max(0, Math.floor(normX - r));
-                const maxMX = Math.min(size - 1, Math.ceil(normX + r));
-                const minMY = Math.max(0, Math.floor(normY - r));
-                const maxMY = Math.min(size - 1, Math.ceil(normY + r));
-                const rSq = (hitRadius * 1.15) * (hitRadius * 1.15);
-                let hit = false;
-
-                for (let y = minMY; y <= maxMY; y++) {
-                    for (let x = minMX; x <= maxMX; x++) {
-                        const dx = x - normX;
-                        const dy = y - normY;
-                        if (dx * dx + dy * dy <= rSq) {
-                            const idx = y * size + x;
-                            if (imgData[idx * 4 + 3] > 30) {
-                                coveredMaskPixels[idx] = 1;
-                                hit = true;
-                            }
-                        }
-                    }
-                }
-                return hit;
-            };
-
-            for (let i = 0; i < drawnPoints.length; i++) {
-                const pt = drawnPoints[i];
-                if (pt.x < minX) minX = pt.x;
-                if (pt.x > maxX) maxX = pt.x;
-                if (pt.y < minY) minY = pt.y;
-                if (pt.y > maxY) maxY = pt.y;
-
-                const isFarOutside =
-                    pt.x < bounds.left - margin ||
-                    pt.x > bounds.right + margin ||
-                    pt.y < bounds.top - margin ||
-                    pt.y > bounds.bottom + margin;
-
-                if (isFarOutside) {
-                    farOutsideCount++;
-                } else {
-                    insideCount++;
-                }
-
-                if (markMaskCoverage(pt)) {
-                    glyphHits++;
-                }
-            }
-
-            let coveredCount = 0;
-            if (coveredMaskPixels) {
-                for (let i = 0; i < coveredMaskPixels.length; i++) {
-                    if (coveredMaskPixels[i] === 1) coveredCount++;
-                }
-            }
-
-            const glyphCoverage = totalMaskPixels > 0 ? (coveredCount / totalMaskPixels) : 0;
-            const outsideRatio = farOutsideCount / drawnPoints.length;
-            const glyphHitRatio = glyphHits / drawnPoints.length;
-            const spanW = maxX - minX;
-            const spanH = maxY - minY;
-            const guideW = Math.max(20, bounds.right - bounds.left);
-            const guideH = Math.max(20, bounds.bottom - bounds.top);
-
-            // Verificar que el trazo cubra zonas clave del glifo (no un garabato en una sola esquina)
-            let activeRegions = 0;
-            if (maskInfo && coveredMaskPixels) {
-                const { size } = maskInfo;
-                const regionHits = [0, 0, 0, 0]; // top-left, top-right, bottom-left, bottom-right
-                const half = Math.floor(size / 2);
-                for (let y = 0; y < size; y++) {
-                    for (let x = 0; x < size; x++) {
-                        if (coveredMaskPixels[y * size + x] === 1) {
-                            const q = (y < half ? 0 : 2) + (x < half ? 0 : 1);
-                            regionHits[q]++;
-                        }
-                    }
-                }
-                activeRegions = regionHits.filter(c => c >= 3).length;
-            }
-
-            if (outsideRatio > 0.72 || (drawnPoints.length >= 12 && glyphHitRatio < 0.25)) {
-                return { status: 'far_outside', outsideRatio, insideCount, glyphHits, glyphHitRatio, glyphCoverage, activeRegions };
-            }
-
-            const coversEnoughSpan = spanW >= guideW * 0.65 && spanH >= guideH * 0.65;
-            if (
-                drawnPoints.length < 45 ||
-                insideCount < 30 ||
-                glyphHits < 28 ||
-                glyphHitRatio < 0.52 ||
-                !coversEnoughSpan ||
-                glyphCoverage < 0.52 ||
-                activeRegions < 2
-            ) {
-                return { status: 'insufficient', outsideRatio, insideCount, glyphHits, glyphHitRatio, glyphCoverage, activeRegions };
-            }
-
-            return { status: 'complete', outsideRatio, insideCount, glyphHits, glyphHitRatio, glyphCoverage, activeRegions };
-        }
-
-        function applyCanvasStrokeStyle(ctx) {
-            ctx.strokeStyle = '#0F172A';
-            const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
-            ctx.lineWidth = isTouch ? 18 : 14;
+            ctx.setTransform(1, 0, 0, 1, 0, 0);
+            ctx.scale(dpr, dpr);
             ctx.lineCap = 'round';
             ctx.lineJoin = 'round';
-            ctx.globalAlpha = 1.0;
+            ctx.strokeStyle = '#0F172A';
+            ctx.lineWidth = 14;
         }
 
-        function initDrawCanvas() {
-            const canvas = document.getElementById('drawCanvas');
-            if (!canvas) return;
-            const container = canvas.parentElement;
-            const targetW = (container && container.clientWidth) ? container.clientWidth : 400;
-            const targetH = (container && container.clientHeight) ? container.clientHeight : 400;
+        function getCanvasPoint(e) {
+            if (!canvas) return { x: 0, y: 0 };
+            const rect = canvas.getBoundingClientRect();
+            const clientX = (e.touches && e.touches[0]) ? e.touches[0].clientX : e.clientX;
+            const clientY = (e.touches && e.touches[0]) ? e.touches[0].clientY : e.clientY;
+            return { x: clientX - rect.left, y: clientY - rect.top };
+        }
 
-            if (canvas.width !== targetW || canvas.height !== targetH) {
-                canvas.width = targetW;
-                canvas.height = targetH;
-            }
-
-            const ctx = canvas.getContext('2d');
+        function startDraw(e) {
+            clearFinishCheckTimer();
+            isDrawing = true;
+            if (canvas && !ctx) initCanvas();
+            lastPos = getCanvasPoint(e);
             if (!ctx) return;
-            applyCanvasStrokeStyle(ctx);
+            ctx.beginPath();
+            ctx.moveTo(lastPos.x, lastPos.y);
+            ctx.lineTo(lastPos.x + 0.1, lastPos.y + 0.1);
+            ctx.stroke();
+            hasDrawnStroke = true;
+        }
 
-            if (canvas.dataset.initialized === 'true') return;
-            canvas.dataset.initialized = 'true';
+        function moveDraw(e) {
+            if (!isDrawing || !ctx) return;
+            if (e.cancelable) e.preventDefault();
+            const currentPos = getCanvasPoint(e);
+            ctx.beginPath();
+            ctx.moveTo(lastPos.x, lastPos.y);
+            ctx.lineTo(currentPos.x, currentPos.y);
+            ctx.stroke();
+            lastPos = currentPos;
+            hasDrawnStroke = true;
+        }
 
-            const getPos = (e) => {
-                const rect = canvas.getBoundingClientRect();
-                const scaleX = canvas.width / (rect.width || 1);
-                const scaleY = canvas.height / (rect.height || 1);
-                const clientX = e.touches && e.touches.length > 0 ? e.touches[0].clientX : e.clientX;
-                const clientY = e.touches && e.touches.length > 0 ? e.touches[0].clientY : e.clientY;
-                return { x: (clientX - rect.left) * scaleX, y: (clientY - rect.top) * scaleY };
-            };
-
-            const startDraw = (e) => {
-                e.preventDefault();
-                if (letterCelebrated) return;
-                // Cancelar cualquier validación pendiente si el usuario inicia otro trazo
+        function stopDraw() {
+            if (!isDrawing) return;
+            isDrawing = false;
+            if (ctx) ctx.beginPath();
+            if (hasDrawnStroke && !letterAdvancing) {
                 clearFinishCheckTimer();
                 const activeToken = sessionToken;
-                isDrawing = true;
-                hasDrawn = true;
-                ctx.beginPath();
-                const pos = getPos(e);
-                ctx.moveTo(pos.x, pos.y);
-                drawnPoints.push(pos);
-                clearDrawFeedbackText();
-            };
-
-            const moveDraw = (e) => {
-                if (!isDrawing || letterCelebrated) return;
-                e.preventDefault();
-                const pos = getPos(e);
-                applyCanvasStrokeStyle(ctx);
-                ctx.lineTo(pos.x, pos.y);
-                ctx.stroke();
-                drawnPoints.push(pos);
-            };
-
-            const stopDraw = (e) => {
-                if (!isDrawing) return;
-                e.preventDefault();
-                isDrawing = false;
-                ctx.closePath();
-
-                if (letterCelebrated || !hasDrawn) return;
-
-                const activeToken = sessionToken;
-                clearFinishCheckTimer();
-                // Esperar 900 ms antes de validar para dar respuesta rápida entre trazos
                 finishCheckTimer = setTimeout(() => {
-                    if (activeToken !== sessionToken || letterCelebrated || isDrawing || !hasDrawn) return;
-                    const result = evaluateDrawing(canvas);
-
-                    if (result.status === 'complete') {
-                        letterCelebrated = true;
-                        const currentLetter = letters[currentLetterIndex];
-                        clearDrawFeedbackText();
-                        const advanceToNextLetter = () => {
+                    if (activeToken !== sessionToken || letterAdvancing) return;
+                    if (!hasDrawnStroke) return;
+                    letterAdvancing = true;
+                    const letter = drawLettersList[currentDrawIndex];
+                    speak(`¡Muy bien! Hiciste la letra ${letter}`, {
+                        token: activeToken,
+                        onEnd: () => {
                             if (activeToken !== sessionToken) return;
-                            currentLetterIndex = (currentLetterIndex + 1) % letters.length;
-                            updateDrawLetter(activeToken);
-                            speak(`Ahora toca dibujar la letra ${letters[currentLetterIndex]}.`, { token: activeToken });
-                        };
-                        speak(`¡Muy bien! Escribiste la letra ${currentLetter}.`, {
-                            token: activeToken,
-                            onEnd: () => {
-                                if (gameNextRoundTimer) clearTimeout(gameNextRoundTimer);
-                                gameNextRoundTimer = setTimeout(advanceToNextLetter, 700);
-                            }
-                        });
-                        if (gameNextRoundTimer) clearTimeout(gameNextRoundTimer);
-                        gameNextRoundTimer = setTimeout(advanceToNextLetter, 3200);
-                    } else if (result.status === 'far_outside' || (result.glyphHits === 0 && drawnPoints.length >= 4)) {
-                        drawWarningShown = true;
-                        speak('¡Qué lindo intento! Ahí no es, quedó un poquito lejos de la letra. Probemos juntos sobre la letra.', { token: activeToken });
-                    } else {
-                        drawWarningShown = true;
-                        speak('Casi, pero todavía no se forma bien la letra. Sigamos trazando sobre la guía con cariño.', { token: activeToken });
-                    }
-                }, 900);
-            };
-
-            canvas.addEventListener('pointerdown', startDraw, { passive: false });
-            canvas.addEventListener('pointermove', moveDraw, { passive: false });
-            canvas.addEventListener('pointerup', stopDraw, { passive: false });
-            canvas.addEventListener('pointercancel', stopDraw, { passive: false });
-            canvas.addEventListener('pointerleave', stopDraw, { passive: false });
-            canvas.addEventListener('touchstart', startDraw, { passive: false });
-            canvas.addEventListener('touchmove', moveDraw, { passive: false });
-            canvas.addEventListener('touchend', stopDraw, { passive: false });
-            canvas.addEventListener('touchcancel', stopDraw, { passive: false });
+                            letterAdvancing = false;
+                            nextDrawLetter(activeToken);
+                        }
+                    });
+                }, 1200);
+            }
         }
 
-        function clearCanvas() {
-            const activeToken = sessionToken;
-            const canvas = document.getElementById('drawCanvas');
-            if (!canvas) return;
-            const ctx = canvas.getContext('2d');
-            if (!ctx) return;
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            hasDrawn = false;
-            letterCelebrated = false;
-            drawnPoints = [];
-            drawWarningShown = false;
-            clearDrawFeedbackText();
-            speak('Pizarra limpia. ¡Intenta dibujar la letra de nuevo!', { token: activeToken });
+        function bindDrawEvents() {
+            const c = document.getElementById('drawCanvas');
+            if (!c) return;
+            c.addEventListener('pointerdown', startDraw);
+            c.addEventListener('pointermove', moveDraw);
+            window.addEventListener('pointerup', stopDraw);
+            c.addEventListener('pointercancel', stopDraw);
         }
 
-        function randomLetter() {
+        function clearCanvas(silent = false) {
             const activeToken = sessionToken;
-            let nextIdx;
-            do {
-                nextIdx = Math.floor(Math.random() * letters.length);
-            } while (nextIdx === currentLetterIndex && letters.length > 1);
-            currentLetterIndex = nextIdx;
-            updateDrawLetter(activeToken);
-            speak(`Ahora toca dibujar la letra ${letters[currentLetterIndex]}.`, { token: activeToken });
+            clearFinishCheckTimer();
+            letterAdvancing = false;
+            if (!canvas || !ctx) initCanvas();
+            if (canvas && ctx) {
+                const rect = canvas.getBoundingClientRect();
+                ctx.clearRect(0, 0, rect.width || canvas.width, rect.height || canvas.height);
+            }
+            hasDrawnStroke = false;
+            if (!silent) speak('Pizarra borrada.', { token: activeToken });
         }
 
         function updateDrawLetter(activeToken = sessionToken) {
-            const guide = document.getElementById('guideLetter');
-            if (guide) guide.innerText = letters[currentLetterIndex];
-            const canvas = document.getElementById('drawCanvas');
-            if (canvas) {
-                const ctx = canvas.getContext('2d');
-                if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
-            }
-            hasDrawn = false;
-            letterCelebrated = false;
-            drawnPoints = [];
-            drawWarningShown = false;
-            clearDrawFeedbackText();
-            initDrawCanvas();
+            clearCanvas(true);
+            const letter = drawLettersList[currentDrawIndex];
+            const guideEl = document.getElementById('guideLetter');
+            if (guideEl) guideEl.innerText = letter;
+            setTimeout(() => initCanvas(), 30);
+            speak(`Escribe la letra ${letter}`, { token: activeToken });
+        }
+
+        function nextDrawLetter(activeToken = sessionToken) {
+            currentDrawIndex = (currentDrawIndex + 1) % drawLettersList.length;
+            updateDrawLetter(activeToken);
         }
 
         window.addEventListener('resize', () => {
-            const learnDrawPanel = document.getElementById('learnDrawPanel');
-            if (learnDrawPanel && learnDrawPanel.style.display !== 'none') {
-                initDrawCanvas();
+            if (document.getElementById('learnDrawPanel')?.style.display !== 'none') {
+                initCanvas();
             }
         });
 
         window.addEventListener('DOMContentLoaded', () => {
             loadSavedRoutines();
-            initDrawCanvas();
-            renderSumExercise();
-            loadAnticipation('medico');
-            loadStory('aeropuerto');
-            const backBtn = document.getElementById('headerBackToPanelBtn');
-            if (backBtn) backBtn.style.display = 'none';
+            bindDrawEvents();
         });
     </script>
 </body>
