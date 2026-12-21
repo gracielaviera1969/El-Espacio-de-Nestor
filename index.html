@@ -2127,7 +2127,6 @@
                     <div class="draw-controls">
                         <button type="button" class="draw-btn erase" onclick="clearCanvas()" aria-label="Borrar">🗑️ Borrar</button>
                     </div>
-                    <div id="drawFeedback" class="feedback-banner" role="status" aria-live="polite" style="display: none !important;"></div>
                 </div>
             </div>
             <div id="numbersLearnPanel" style="display: none;">
@@ -2950,9 +2949,19 @@
                 }
             } else if (tabName === 'dibujar') {
                 if (learnDrawPanel) learnDrawPanel.style.display = 'block';
-                updateDrawLetter(activeToken);
+                updateDrawLetter(activeToken, false);
+                const letterObj = drawLetters[currentDrawLetterIndex];
+                const guidePrompt = letterObj ? `Escribe la letra ${letterObj.char}.` : '';
                 if (event && event.currentTarget) {
-                    speak('Letras. Vamos a aprender a escribir las letras.', { token: activeToken });
+                    speak('Letras. Vamos a aprender a escribir las letras.', {
+                        token: activeToken,
+                        onEnd: () => {
+                            if (activeToken !== sessionToken || !guidePrompt) return;
+                            speak(guidePrompt, { token: activeToken, cancelPrevious: false });
+                        }
+                    });
+                } else if (guidePrompt) {
+                    speak(guidePrompt, { token: activeToken });
                 }
             } else if (tabName === 'colores') {
                 if (learnGridContainer) learnGridContainer.style.display = 'block';
@@ -4663,12 +4672,183 @@
         /* Canvas de escritura de letras */
         const drawLetters = alphabetData.map(item => ({
             char: item.char,
-            speechText: item.speechText
+            speechText: `Escribe la letra ${item.char}.`
         }));
         let currentDrawLetterIndex = 0;
+        let recentDrawLetterIndices = [0];
         let canvas = null;
         let ctx = null;
         let isDrawing = false;
+        let drawStrokePoints = [];
+        let drawAccumulatedPoints = [];
+        let drawLetterMaskCanvas = null;
+        let drawLetterMaskCtx = null;
+        let drawMaskWidth = 0;
+        let drawMaskHeight = 0;
+        let drawMaskTotalPixels = 0;
+
+        function buildDrawLetterMask(letterChar) {
+            if (!canvas) return;
+            const rect = canvas.getBoundingClientRect();
+            const width = Math.max(1, Math.round(rect.width));
+            const height = Math.max(1, Math.round(rect.height));
+            if (width === 0 || height === 0) return;
+
+            if (!drawLetterMaskCanvas) {
+                drawLetterMaskCanvas = document.createElement('canvas');
+                drawLetterMaskCtx = drawLetterMaskCanvas.getContext('2d', { willReadFrequently: true });
+            }
+
+            drawMaskWidth = width;
+            drawMaskHeight = height;
+            drawLetterMaskCanvas.width = width;
+            drawLetterMaskCanvas.height = height;
+
+            if (!drawLetterMaskCtx) return;
+            drawLetterMaskCtx.clearRect(0, 0, width, height);
+
+            const guideEl = document.getElementById('guideLetter');
+            const computedGuide = guideEl ? window.getComputedStyle(guideEl) : null;
+            const fontSizePx = computedGuide ? parseFloat(computedGuide.fontSize) : Math.min(width * 0.72, height * 0.72);
+            const fontFamily = computedGuide ? computedGuide.fontFamily : "'Quicksand', sans-serif";
+            const fontWeight = computedGuide ? computedGuide.fontWeight : '700';
+
+            drawLetterMaskCtx.save();
+            drawLetterMaskCtx.textAlign = 'center';
+            drawLetterMaskCtx.textBaseline = 'middle';
+            drawLetterMaskCtx.font = `${fontWeight} ${fontSizePx}px ${fontFamily}`;
+            drawLetterMaskCtx.lineJoin = 'round';
+            drawLetterMaskCtx.lineCap = 'round';
+            drawLetterMaskCtx.strokeStyle = '#FFFFFF';
+            drawLetterMaskCtx.lineWidth = Math.max(16, fontSizePx * 0.11);
+            drawLetterMaskCtx.strokeText(letterChar, width / 2, height / 2);
+            drawLetterMaskCtx.fillStyle = '#FFFFFF';
+            drawLetterMaskCtx.fillText(letterChar, width / 2, height / 2);
+            drawLetterMaskCtx.restore();
+
+            // Contar píxeles válidos de la máscara para exigir cobertura real de la letra
+            const maskData = drawLetterMaskCtx.getImageData(0, 0, width, height).data;
+            let total = 0;
+            for (let i = 3; i < maskData.length; i += 4) {
+                if (maskData[i] > 40) total++;
+            }
+            drawMaskTotalPixels = total;
+        }
+
+        function setDrawFeedback(_message) {
+            const feedbackEl = document.getElementById('drawFeedback');
+            if (!feedbackEl) return;
+            feedbackEl.textContent = '';
+            feedbackEl.style.setProperty('display', 'none', 'important');
+        }
+
+        function evaluateDrawStrokeCoverage(points) {
+            if (!Array.isArray(points) || points.length < 10) {
+                return { ratioInside: 0, coverageRatio: 0, passed: false };
+            }
+            if (!drawLetterMaskCtx || drawMaskWidth === 0 || drawMaskHeight === 0) {
+                const letterObj = drawLetters[currentDrawLetterIndex];
+                buildDrawLetterMask(letterObj ? letterObj.char : 'A');
+            }
+            if (!drawLetterMaskCtx || drawMaskWidth === 0 || drawMaskHeight === 0 || drawMaskTotalPixels === 0) {
+                return { ratioInside: 0, coverageRatio: 0, passed: false };
+            }
+
+            const maskData = drawLetterMaskCtx.getImageData(0, 0, drawMaskWidth, drawMaskHeight).data;
+            const coveredMaskPixels = new Uint8Array(drawMaskWidth * drawMaskHeight);
+            const radius = 8;
+            let insidePoints = 0;
+            let totalValidPoints = 0;
+
+            for (let i = 0; i < points.length; i++) {
+                const pt = points[i];
+                const cx = Math.round(pt.x);
+                const cy = Math.round(pt.y);
+                if (cx < 0 || cy < 0 || cx >= drawMaskWidth || cy >= drawMaskHeight) continue;
+                totalValidPoints++;
+
+                let matched = false;
+                const minX = Math.max(0, cx - radius);
+                const maxX = Math.min(drawMaskWidth - 1, cx + radius);
+                const minY = Math.max(0, cy - radius);
+                const maxY = Math.min(drawMaskHeight - 1, cy + radius);
+
+                for (let y = minY; y <= maxY; y++) {
+                    const rowOffset = y * drawMaskWidth;
+                    for (let x = minX; x <= maxX; x++) {
+                        const idx = rowOffset + x;
+                        if (maskData[idx * 4 + 3] > 40) {
+                            matched = true;
+                            coveredMaskPixels[idx] = 1;
+                        }
+                    }
+                }
+                if (matched) insidePoints++;
+            }
+
+            if (totalValidPoints < 10) {
+                return { ratioInside: 0, coverageRatio: 0, passed: false };
+            }
+
+            let coveredCount = 0;
+            for (let i = 0; i < coveredMaskPixels.length; i++) {
+                if (coveredMaskPixels[i]) coveredCount++;
+            }
+
+            const ratioInside = insidePoints / totalValidPoints;
+            const coverageRatio = coveredCount / drawMaskTotalPixels;
+
+            // Exige mayoría clara dentro de la letra y cobertura mínima real de la forma
+            const passed = ratioInside >= 0.68 && coverageRatio >= 0.24;
+            return { ratioInside, coverageRatio, passed };
+        }
+
+        function pickNextRandomDrawLetterIndex() {
+            if (drawLetters.length <= 1) return 0;
+            const historyLimit = Math.min(6, Math.max(2, Math.floor(drawLetters.length / 4)));
+            const candidates = [];
+            for (let i = 0; i < drawLetters.length; i++) {
+                if (i !== currentDrawLetterIndex && !recentDrawLetterIndices.includes(i)) {
+                    candidates.push(i);
+                }
+            }
+            const pool = candidates.length > 0
+                ? candidates
+                : drawLetters.map((_, i) => i).filter(i => i !== currentDrawLetterIndex);
+
+            const nextIdx = pool[Math.floor(Math.random() * pool.length)];
+            recentDrawLetterIndices.push(nextIdx);
+            if (recentDrawLetterIndices.length > historyLimit) {
+                recentDrawLetterIndices.shift();
+            }
+            return nextIdx;
+        }
+
+        function finishDrawStrokeEvaluation(strokeSnapshot, activeToken) {
+            clearFinishCheckTimer();
+            if (activeToken !== sessionToken) return;
+            if (!Array.isArray(strokeSnapshot) || strokeSnapshot.length < 10) return;
+
+            const letterObj = drawLetters[currentDrawLetterIndex];
+            const letterChar = letterObj ? letterObj.char : '';
+            const evaluation = evaluateDrawStrokeCoverage(strokeSnapshot);
+
+            setDrawFeedback('');
+
+            if (evaluation.passed) {
+                const msg = `¡Muy bien! Hiciste la letra ${letterChar}.`;
+                speak(msg, {
+                    token: activeToken,
+                    onEnd: () => {
+                        if (activeToken !== sessionToken) return;
+                        nextDrawLetter();
+                    }
+                });
+            } else {
+                const msg = `Casi, intenta trazar sobre la letra ${letterChar}.`;
+                speak(msg, { token: activeToken });
+            }
+        }
 
         function initCanvas() {
             canvas = document.getElementById('drawCanvas');
@@ -4678,18 +4858,29 @@
 
             canvas.addEventListener('pointerdown', (e) => {
                 e.preventDefault();
+                clearFinishCheckTimer();
                 isDrawing = true;
+                drawStrokePoints = [];
+                setDrawFeedback('');
                 canvas.setPointerCapture(e.pointerId);
                 const rect = canvas.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                drawStrokePoints.push({ x, y });
+                drawAccumulatedPoints.push({ x, y });
                 ctx.beginPath();
-                ctx.moveTo(e.clientX - rect.left, e.clientY - rect.top);
+                ctx.moveTo(x, y);
             });
 
             canvas.addEventListener('pointermove', (e) => {
                 if (!isDrawing) return;
                 e.preventDefault();
                 const rect = canvas.getBoundingClientRect();
-                ctx.lineTo(e.clientX - rect.left, e.clientY - rect.top);
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                drawStrokePoints.push({ x, y });
+                drawAccumulatedPoints.push({ x, y });
+                ctx.lineTo(x, y);
                 ctx.strokeStyle = '#0F172A';
                 ctx.lineWidth = 14;
                 ctx.lineCap = 'round';
@@ -4697,17 +4888,23 @@
                 ctx.stroke();
             });
 
-            canvas.addEventListener('pointerup', () => {
-                if (isDrawing) {
-                    isDrawing = false;
-                    ctx.beginPath();
-                }
-            });
-
-            canvas.addEventListener('pointercancel', () => {
+            const handleStrokeEnd = () => {
+                if (!isDrawing) return;
                 isDrawing = false;
                 ctx.beginPath();
-            });
+                drawStrokePoints = [];
+                const snapshot = drawAccumulatedPoints.slice();
+                if (snapshot.length >= 10) {
+                    const activeToken = sessionToken;
+                    clearFinishCheckTimer();
+                    finishCheckTimer = setTimeout(() => {
+                        finishDrawStrokeEvaluation(snapshot, activeToken);
+                    }, 900);
+                }
+            };
+
+            canvas.addEventListener('pointerup', handleStrokeEnd);
+            canvas.addEventListener('pointercancel', handleStrokeEnd);
         }
 
         function resizeCanvas() {
@@ -4728,30 +4925,39 @@
             if (tempCanvas.width > 0 && tempCanvas.height > 0) {
                 ctx.drawImage(tempCanvas, 0, 0, rect.width, rect.height);
             }
+            const letterObj = drawLetters[currentDrawLetterIndex];
+            if (letterObj) buildDrawLetterMask(letterObj.char);
         }
 
         window.addEventListener('resize', resizeCanvas);
 
         function clearCanvas() {
+            clearFinishCheckTimer();
+            isDrawing = false;
+            drawStrokePoints = [];
+            drawAccumulatedPoints = [];
+            setDrawFeedback('');
             if (ctx && canvas) {
                 ctx.clearRect(0, 0, canvas.width, canvas.height);
+                ctx.beginPath();
             }
         }
 
-        function updateDrawLetter(activeToken = sessionToken) {
+        function updateDrawLetter(activeToken = sessionToken, shouldSpeak = true) {
             const letterObj = drawLetters[currentDrawLetterIndex];
             const guideEl = document.getElementById('guideLetter');
             if (guideEl) guideEl.innerText = letterObj.char;
             clearCanvas();
             resizeCanvas();
-            if (activeToken === sessionToken) {
-                speak(letterObj.speechText, { token: activeToken });
+            buildDrawLetterMask(letterObj.char);
+            if (shouldSpeak && activeToken === sessionToken) {
+                speak(`Escribe la letra ${letterObj.char}.`, { token: activeToken });
             }
         }
 
         function nextDrawLetter() {
-            currentDrawLetterIndex = (currentDrawLetterIndex + 1) % drawLetters.length;
-            updateDrawLetter(sessionToken);
+            currentDrawLetterIndex = pickNextRandomDrawLetterIndex();
+            updateDrawLetter(sessionToken, true);
         }
 
         /* Inicialización */
