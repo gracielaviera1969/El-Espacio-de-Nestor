@@ -213,8 +213,9 @@
             align-items: center;
         }
 
-        /* Grilla del menú principal */
-        .main-container {
+        /* Grilla del menú principal (soporta <nav> y .main-container de forma explícita) */
+        .main-container,
+        nav.main-container {
             width: 100%;
             max-width: 1100px;
             display: grid;
@@ -223,7 +224,8 @@
             margin-bottom: 32px;
         }
 
-        .main-container.hidden {
+        .main-container.hidden,
+        nav.main-container.hidden {
             display: none;
         }
 
@@ -280,7 +282,8 @@
         }
 
         @media (max-width: 600px) {
-            .main-container {
+            .main-container,
+            nav.main-container {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
                 gap: 14px;
             }
@@ -306,7 +309,8 @@
         }
 
         @media (max-width: 340px) {
-            .main-container {
+            .main-container,
+            nav.main-container {
                 grid-template-columns: 1fr;
             }
         }
@@ -710,12 +714,42 @@
             line-height: 1;
         }
 
+        .sum-result-slot {
+            min-width: 104px;
+            min-height: 104px;
+            border-radius: 18px;
+            border: 3px dashed var(--vivid-yellow);
+            background: var(--card-bg);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 18px;
+        }
+
+        .sum-result-slot.solved {
+            border-style: solid;
+            border-color: var(--vivid-green);
+            background: var(--vivid-green-bg);
+        }
+
+        .sum-result-number {
+            font-size: clamp(2.2rem, 5vw, 3rem);
+            font-weight: 700;
+            color: #FFFFFF;
+        }
+
         .sum-numbers-section {
             display: flex;
             flex-direction: column;
             align-items: center;
             gap: 18px;
             text-align: center;
+        }
+
+        .sum-direct-label {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #FFFFFF;
         }
 
         .sum-number-pad {
@@ -774,26 +808,6 @@
 
         .sum-wrong-readout {
             display: none !important;
-        }
-
-        .sum-next-btn {
-            min-height: 62px;
-            padding: 12px 24px;
-            border-radius: 16px;
-            border: 3px solid #FFFFFF;
-            background: var(--vivid-blue-bg);
-            color: #FFFFFF;
-            font-size: 1.2rem;
-            font-weight: 700;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-        }
-
-        .sum-next-btn:hover {
-            background: #0284c7;
         }
 
         /* Paneles y figuras de Juegos y retos */
@@ -1595,8 +1609,8 @@
 
     <!-- Único landmark main que envuelve tanto el menú principal como todas las vistas -->
     <main id="mainContent" style="width: 100%; display: flex; flex-direction: column; align-items: center;">
-        <!-- Menú principal con 12 tarjetas (borde unificado en cyan) -->
-        <div class="main-container" id="mainMenu" tabindex="-1" aria-label="Menú principal de actividades">
+        <!-- Menú principal con 12 tarjetas (borde unificado en cyan; <nav> admite aria-label en WAI-ARIA) -->
+        <nav class="main-container" id="mainMenu" tabindex="-1" aria-label="Menú principal de actividades">
             <button type="button" class="module-card" onclick="showView('routineView')">
                 <span class="module-icon-wrap" aria-hidden="true">📅</span>
                 <span class="module-adult-guide">Orden del día</span>
@@ -1670,7 +1684,7 @@
                 <span class="module-adult-guide">Emociones</span>
                 <span class="module-title">¿Cómo me siento hoy?</span>
             </button>
-        </div>
+        </nav>
 
         <section id="routineView" class="view-section" tabindex="-1" aria-labelledby="routineHeading">
             <div class="view-header">
@@ -2472,9 +2486,7 @@
 
         function speak(text, options = {}) {
             const { cancelPrevious = true, onEnd = null, token = sessionToken, rate = 0.92 } = options;
-            if (token !== sessionToken) {
-                return;
-            }
+            if (token !== sessionToken) return;
             if (!speechEnabled || !text) {
                 if (token === sessionToken && typeof onEnd === 'function') onEnd();
                 return;
@@ -2659,8 +2671,7 @@
                         tab.setAttribute('aria-pressed', String(index === 0));
                     });
                     renderLearnTab('abecedario', null, activeToken);
-                }
-                else if (viewId === 'foodView') {
+                } else if (viewId === 'foodView') {
                     document.querySelectorAll('#foodView .cat-btn').forEach((tab, index) => {
                         tab.classList.toggle('active-cat', index === 0);
                         tab.setAttribute('aria-pressed', String(index === 0));
@@ -2817,7 +2828,7 @@
             scrollToElementAccessible(document.getElementById('commView'));
         }
 
-        /* Datos y lógica de Aprender (Abecedario, Letras, Colores, Transportes, Dinosaurios, Números, Sumar) */
+        /* Datos y lógica de Aprender */
         const colorDatabase = [
             { name: 'Rojo', hex: '#EF4444', desc: 'Como las manzanas y las fresas.' },
             { name: 'Azul', hex: '#3B82F6', desc: 'Como el cielo despejado.' },
@@ -2927,9 +2938,8 @@
                             card.setAttribute('aria-pressed', 'true');
                             speak(item.speechText, { token: sessionToken });
                         };
-                        const iconHtml = item.isSvg ? item.icon : item.icon;
                         card.innerHTML = `
-                            <span class="item-icon" aria-hidden="true">${iconHtml}</span>
+                            <span class="item-icon" aria-hidden="true">${item.icon}</span>
                             <span>${item.char}</span>
                         `;
                         grid.appendChild(card);
@@ -3061,7 +3071,7 @@
             renderLearnTab(tabName, event, activeToken);
         }
 
-        /* Ejercicios de Sumar: variedad de imágenes y cantidades sin repetir resultados seguidos */
+        /* Ejercicios de Sumar */
         const sumItemsCatalog = {
             auto: { icon: '🚗', singular: 'auto', plural: 'autos', gender: 'm' },
             pera: { icon: '🍐', singular: 'pera', plural: 'peras', gender: 'f' },
@@ -3267,36 +3277,25 @@
                 const seenRecently = isRecent(i);
 
                 if (exTotal <= 5) {
-                    if (!seenRecently && exTotal !== lastSumTotal) {
-                        freshEasySmall.push(i);
-                    }
+                    if (!seenRecently && exTotal !== lastSumTotal) freshEasySmall.push(i);
                     easySmall.push(i);
                 }
 
-                if (!seenRecently && exTotal !== lastSumTotal) {
-                    freshGeneral.push(i);
-                }
+                if (!seenRecently && exTotal !== lastSumTotal) freshGeneral.push(i);
                 general.push(i);
             }
 
             const preferSmall = Math.random() < 0.45;
             let pool;
-            if (preferSmall && freshEasySmall.length > 0) {
-                pool = freshEasySmall;
-            } else if (freshGeneral.length > 0) {
-                pool = freshGeneral;
-            } else if (easySmall.length > 0) {
-                pool = easySmall;
-            } else {
-                pool = general;
-            }
+            if (preferSmall && freshEasySmall.length > 0) pool = freshEasySmall;
+            else if (freshGeneral.length > 0) pool = freshGeneral;
+            else if (easySmall.length > 0) pool = easySmall;
+            else pool = general;
 
             currentSumIndex = pool[Math.floor(Math.random() * pool.length)];
             lastSumTotal = sumExercises[currentSumIndex].a + sumExercises[currentSumIndex].b;
             recentSumIndices.push(currentSumIndex);
-            if (recentSumIndices.length > historyLimit) {
-                recentSumIndices.shift();
-            }
+            if (recentSumIndices.length > historyLimit) recentSumIndices.shift();
         }
 
         function selectParkActivity(buttonEl, message) {
@@ -3315,7 +3314,7 @@
             speak(message, { token: activeToken });
         }
 
-        /* 40 animales con emojis, géneros y descripciones */
+        /* 40 animales */
         const animalDatabase = [
             { name: 'Perro', gender: 'el', icon: '🐶', action: 'El perro es un gran compañero en el hogar.' },
             { name: 'Gato', gender: 'el', icon: '🐱', action: 'El gato vive en el hogar con cariño.' },
@@ -3386,7 +3385,7 @@
             });
         }
 
-        /* 64 alimentos en 5 categorías */
+        /* 64 alimentos */
         const foodDatabase = [
             { name: 'Plátano', icon: '🍌', category: 'fruta', desc: 'Plátano dulce y rico.' },
             { name: 'Manzana', icon: '🍎', category: 'fruta', desc: 'Manzana roja crujiente.' },
@@ -3780,9 +3779,7 @@
         function loadAnticipation(key, event, externalToken = null) {
             const isTabClick = Boolean(event && event.currentTarget);
             stopAnticipationAudio(isTabClick);
-            if (isTabClick) {
-                stopAllSpeechAndTimers(true);
-            }
+            if (isTabClick) stopAllSpeechAndTimers(true);
             const activeToken = externalToken !== null ? externalToken : sessionToken;
             const validKey = anticipationData[key] ? key : 'medico';
             currentAnticipationKey = validKey;
@@ -4364,12 +4361,8 @@
             allBtns.forEach(btn => btn.classList.remove('wrong-choice', 'correct-choice'));
             const puzzle = seriesPuzzles[currentSeriesIndex];
             if (chosen.name === puzzle.answer.name) {
-                if (btnElement) {
-                    btnElement.classList.add('correct-choice');
-                }
-                allBtns.forEach(btn => {
-                    btn.disabled = true;
-                });
+                if (btnElement) btnElement.classList.add('correct-choice');
+                allBtns.forEach(btn => { btn.disabled = true; });
                 const mysterySlot = document.querySelector('#seriesBoard .seq-slot.mystery');
                 if (mysterySlot) {
                     mysterySlot.classList.remove('mystery');
@@ -4618,173 +4611,157 @@
             pairsFlipped.push({ idx, btn: btnElement, cardData });
 
             if (pairsFlipped.length === 1) {
-                speak(`¡Encontraste ${formatPairPhrase(cardData, 'indefinite')}! Busca su pareja.`, { token: activeToken });
-            } else if (pairsFlipped.length === 2) {
-                pairsLocked = true;
-                const [first, second] = pairsFlipped;
-                if (first.cardData.name === second.cardData.name) {
-                    first.cardData.matched = true;
-                    second.cardData.matched = true;
-                    first.btn.classList.remove('flipped');
-                    second.btn.classList.remove('flipped');
-                    first.btn.classList.add('matched');
-                    second.btn.classList.add('matched');
-                    first.btn.disabled = true;
-                    second.btn.disabled = true;
-                    first.btn.setAttribute('aria-label', `${first.cardData.name}, pareja encontrada`);
-                    second.btn.setAttribute('aria-label', `${second.cardData.name}, pareja encontrada`);
-                    pairsMatchedCount++;
-                    pairsFlipped = [];
-                    pairsLocked = false;
+                speak(`Descubriste ${formatPairPhrase(cardData, 'indefinite')}. Busca su pareja.`, { token: activeToken });
+                return;
+            }
 
-                    const promptEl = document.getElementById('pairsPrompt');
-                    if (pairsMatchedCount === 4) {
-                        if (promptEl) promptEl.innerText = '¡Qué alegría! Encontraste todos los pares mezclados.';
-                        speak('¡Qué alegría! Encontraste todos los pares mezclados. Vamos a jugar otra ronda.', { token: activeToken });
-                        if (gameNextRoundTimer) clearTimeout(gameNextRoundTimer);
-                        gameNextRoundTimer = setTimeout(() => {
-                            if (activeToken !== sessionToken) return;
-                            initPairsRound(activeToken);
-                        }, 3400);
-                    } else {
-                        speak(`¡Excelente! Juntaste ${formatPairPhrase(first.cardData, 'pair')}.`, { token: activeToken });
-                    }
-                } else {
-                    first.btn.classList.add('mismatch');
-                    second.btn.classList.add('mismatch');
-                    speak(`¡Casi! Aquí salió ${formatPairPhrase(first.cardData, 'plural-art')} y ${formatPairPhrase(second.cardData, 'plural-art')}. Inténtalo de nuevo.`, { token: activeToken });
+            pairsLocked = true;
+            const [first, second] = pairsFlipped;
+
+            if (first.cardData.name === second.cardData.name) {
+                first.cardData.matched = true;
+                second.cardData.matched = true;
+                first.btn.classList.remove('flipped');
+                second.btn.classList.remove('flipped');
+                first.btn.classList.add('matched');
+                second.btn.classList.add('matched');
+                first.btn.disabled = true;
+                second.btn.disabled = true;
+                pairsMatchedCount++;
+                pairsFlipped = [];
+                pairsLocked = false;
+
+                if (pairsMatchedCount === 4) {
+                    const msg = `${currentPairsTheme.celebration} ¡Lo hiciste genial!`;
+                    speak(msg, { token: activeToken });
                     if (gameNextRoundTimer) clearTimeout(gameNextRoundTimer);
                     gameNextRoundTimer = setTimeout(() => {
                         if (activeToken !== sessionToken) return;
-                        [first, second].forEach(item => {
-                            item.btn.classList.remove('flipped', 'mismatch');
-                            item.btn.innerHTML = `<span aria-hidden="true">?</span>`;
-                            item.btn.setAttribute('aria-label', `Carta ${item.idx + 1} boca abajo`);
-                        });
-                        pairsFlipped = [];
-                        pairsLocked = false;
-                    }, 1600);
+                        initPairsRound(activeToken);
+                    }, 3200);
+                } else {
+                    speak(`¡Muy bien! Encontraste ${formatPairPhrase(first.cardData, 'pair')}.`, { token: activeToken });
                 }
+            } else {
+                first.btn.classList.add('mismatch');
+                second.btn.classList.add('mismatch');
+                speak(`No son iguales: ${formatPairPhrase(first.cardData, 'plural-art')} y ${formatPairPhrase(second.cardData, 'plural-art')}. ¡Inténtalo otra vez!`, { token: activeToken });
+
+                gameNextRoundTimer = setTimeout(() => {
+                    if (activeToken !== sessionToken) return;
+                    [first, second].forEach(f => {
+                        f.btn.classList.remove('flipped', 'mismatch');
+                        f.btn.innerHTML = `<span aria-hidden="true">?</span>`;
+                        f.btn.setAttribute('aria-label', `Carta ${f.idx + 1} boca abajo`);
+                    });
+                    pairsFlipped = [];
+                    pairsLocked = false;
+                }, 1350);
             }
         }
 
-        /* Lógica de Canvas para dibujar letras */
-        const drawAlphabet = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'Ñ', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z'];
-        let currentDrawIndex = 0;
+        /* Canvas de escritura de letras */
+        const drawLetters = alphabetData.map(item => ({
+            char: item.char,
+            speechText: item.speechText
+        }));
+        let currentDrawLetterIndex = 0;
+        let canvas = null;
+        let ctx = null;
         let isDrawing = false;
-        let lastX = 0;
-        let lastY = 0;
-        let hasDrawnStrokes = false;
-        let drawCanvas, drawCtx;
-        let strokePoints = [];
-        const drawLetterMap = {};
-        alphabetData.forEach(item => { drawLetterMap[item.char] = item; });
 
-        function getCurrentDrawLetter() {
-            return drawAlphabet[currentDrawIndex];
+        function initCanvas() {
+            canvas = document.getElementById('drawCanvas');
+            if (!canvas) return;
+            ctx = canvas.getContext('2d');
+            resizeCanvas();
+
+            canvas.addEventListener('pointerdown', (e) => {
+                e.preventDefault();
+                isDrawing = true;
+                canvas.setPointerCapture(e.pointerId);
+                const rect = canvas.getBoundingClientRect();
+                ctx.beginPath();
+                ctx.moveTo(e.clientX - rect.left, e.clientY - rect.top);
+            });
+
+            canvas.addEventListener('pointermove', (e) => {
+                if (!isDrawing) return;
+                e.preventDefault();
+                const rect = canvas.getBoundingClientRect();
+                ctx.lineTo(e.clientX - rect.left, e.clientY - rect.top);
+                ctx.strokeStyle = '#0F172A';
+                ctx.lineWidth = 14;
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+                ctx.stroke();
+            });
+
+            canvas.addEventListener('pointerup', () => {
+                if (isDrawing) {
+                    isDrawing = false;
+                    ctx.beginPath();
+                }
+            });
+
+            canvas.addEventListener('pointercancel', () => {
+                isDrawing = false;
+                ctx.beginPath();
+            });
         }
 
-        function setCanvasResolution() {
-            if (!drawCanvas || !drawCtx) return;
-            const rect = drawCanvas.getBoundingClientRect();
-            const width = Math.max(1, Math.round(rect.width));
-            const height = Math.max(1, Math.round(rect.height));
+        function resizeCanvas() {
+            if (!canvas || !ctx) return;
+            const rect = canvas.getBoundingClientRect();
+            if (rect.width === 0 || rect.height === 0) return;
+            const tempCanvas = document.createElement('canvas');
+            tempCanvas.width = canvas.width;
+            tempCanvas.height = canvas.height;
+            const tempCtx = tempCanvas.getContext('2d');
+            if (canvas.width > 0 && canvas.height > 0) {
+                tempCtx.drawImage(canvas, 0, 0);
+            }
             const dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-            drawCanvas.width = Math.round(width * dpr);
-            drawCanvas.height = Math.round(height * dpr);
-            drawCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-            drawCtx.strokeStyle = '#0F172A';
-            drawCtx.lineWidth = Math.max(12, Math.round(width * 0.036));
-            drawCtx.lineCap = 'round';
-            drawCtx.lineJoin = 'round';
+            canvas.width = rect.width * dpr;
+            canvas.height = rect.height * dpr;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            if (tempCanvas.width > 0 && tempCanvas.height > 0) {
+                ctx.drawImage(tempCanvas, 0, 0, rect.width, rect.height);
+            }
         }
 
-        function getCanvasPoint(e) {
-            const rect = drawCanvas.getBoundingClientRect();
-            return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+        window.addEventListener('resize', resizeCanvas);
+
+        function clearCanvas() {
+            if (ctx && canvas) {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+            }
         }
 
         function updateDrawLetter(activeToken = sessionToken) {
-            const letter = getCurrentDrawLetter();
-            const guide = document.getElementById('guideLetter');
-            if (guide) guide.textContent = letter;
-            if (drawCanvas && drawCtx) {
-                setCanvasResolution();
-                drawCtx.clearRect(0, 0, drawCanvas.width, drawCanvas.height);
+            const letterObj = drawLetters[currentDrawLetterIndex];
+            const guideEl = document.getElementById('guideLetter');
+            if (guideEl) guideEl.innerText = letterObj.char;
+            clearCanvas();
+            resizeCanvas();
+            if (activeToken === sessionToken) {
+                speak(letterObj.speechText, { token: activeToken });
             }
-            hasDrawnStrokes = false;
-            strokePoints = [];
-            clearFinishCheckTimer();
         }
 
-        function clearCanvas() {
-            clearFinishCheckTimer();
-            hasDrawnStrokes = false;
-            strokePoints = [];
-            if (drawCanvas && drawCtx) {
-                drawCtx.clearRect(0, 0, drawCanvas.width, drawCanvas.height);
-            }
-            speak('Pizarra limpia. Inténtalo de nuevo.', { token: sessionToken });
+        function nextDrawLetter() {
+            currentDrawLetterIndex = (currentDrawLetterIndex + 1) % drawLetters.length;
+            updateDrawLetter(sessionToken);
         }
 
-        function initDrawCanvas() {
-            drawCanvas = document.getElementById('drawCanvas');
-            if (!drawCanvas) return;
-            drawCtx = drawCanvas.getContext('2d');
-            setCanvasResolution();
-
-            drawCanvas.addEventListener('pointerdown', (e) => {
-                e.preventDefault();
-                clearFinishCheckTimer();
-                isDrawing = true;
-                hasDrawnStrokes = true;
-                const pt = getCanvasPoint(e);
-                lastX = pt.x;
-                lastY = pt.y;
-                strokePoints.push(pt);
-                drawCtx.beginPath();
-                drawCtx.moveTo(lastX, lastY);
-                drawCtx.lineTo(lastX + 0.1, lastY + 0.1);
-                drawCtx.stroke();
-            });
-
-            drawCanvas.addEventListener('pointermove', (e) => {
-                if (!isDrawing) return;
-                e.preventDefault();
-                const pt = getCanvasPoint(e);
-                strokePoints.push(pt);
-                drawCtx.beginPath();
-                drawCtx.moveTo(lastX, lastY);
-                drawCtx.lineTo(pt.x, pt.y);
-                drawCtx.stroke();
-                lastX = pt.x;
-                lastY = pt.y;
-            });
-
-            const finishStroke = () => {
-                if (!isDrawing) return;
-                isDrawing = false;
-                if (hasDrawnStrokes && strokePoints.length > 18) {
-                    clearFinishCheckTimer();
-                    const activeToken = sessionToken;
-                    finishCheckTimer = setTimeout(() => {
-                        if (activeToken !== sessionToken) return;
-                        const letter = getCurrentDrawLetter();
-                        speak(`¡Muy bien! Hiciste la letra ${letter}.`, { token: activeToken });
-                    }, 900);
-                }
-            };
-
-            drawCanvas.addEventListener('pointerup', finishStroke);
-            drawCanvas.addEventListener('pointercancel', finishStroke);
-            drawCanvas.addEventListener('pointerleave', finishStroke);
-            window.addEventListener('resize', setCanvasResolution);
-        }
-
+        /* Inicialización */
         window.addEventListener('DOMContentLoaded', () => {
             loadSavedRoutines();
-            initDrawCanvas();
+            initCanvas();
+            renderLearnTab('abecedario');
+            renderAnimals();
+            renderFood('fruta');
+            initVividColorsGame(false);
         });
     </script>
 </body>
