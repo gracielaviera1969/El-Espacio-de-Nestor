@@ -205,6 +205,14 @@
             }
         }
 
+        /* Contenedor principal main semántico */
+        #mainContent {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
         /* Grilla del menú principal */
         .main-container {
             width: 100%;
@@ -1585,234 +1593,390 @@
         </nav>
     </header>
 
-    <!-- Menú principal con 12 tarjetas (borde unificado en cyan) -->
-    <main class="main-container" id="mainMenu" tabindex="-1" aria-label="Menú principal de actividades">
-        <button type="button" class="module-card" onclick="showView('routineView')">
-            <span class="module-icon-wrap" aria-hidden="true">📅</span>
-            <span class="module-adult-guide">Orden del día</span>
-            <span class="module-title">Mi rutina</span>
-        </button>
-        <button type="button" class="module-card" onclick="showView('autonomyView')">
-            <span class="module-icon-wrap" aria-hidden="true">👕</span>
-            <span class="module-adult-guide">Autonomía</span>
-            <span class="module-title">Me visto y peino</span>
-        </button>
-        <button type="button" class="module-card" onclick="showView('commView')">
-            <span class="module-icon-wrap" aria-hidden="true">🗣️</span>
-            <span class="module-adult-guide">Pedidos básicos</span>
-            <span class="module-title">Quiero</span>
-        </button>
-        <button type="button" class="module-card" onclick="showView('buildPhraseView')">
-            <span class="module-icon-wrap" aria-hidden="true">🗒️</span>
-            <span class="module-adult-guide">Armar oraciones</span>
-            <span class="module-title">Construir frases</span>
-        </button>
-        <button type="button" class="module-card" onclick="showView('anticipateView')">
-            <span class="module-icon-wrap" aria-hidden="true">
-                <svg width="60" height="60" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="4" y="8" width="56" height="22" rx="8" fill="#1E3A8A" stroke="#7DD3FC" stroke-width="2.5"/>
-                    <path d="M10 26C14 21 19 20 24 24C29 18 36 18 42 23C47 19 52 21 56 26H10Z" fill="#38BDF8" opacity="0.55"/>
-                    <path d="M22 60L28 28H36L42 60H22Z" fill="#334155" stroke="#E2E8F0" stroke-width="2.5" stroke-linejoin="round"/>
-                    <path d="M10 60L27 28H28L22 60H10Z" fill="#475569"/>
-                    <path d="M54 60L37 28H36L42 60H54Z" fill="#475569"/>
-                    <line x1="32" y1="31" x2="32" y2="37" stroke="#FDE047" stroke-width="3.5" stroke-linecap="round"/>
-                    <line x1="32" y1="42" x2="32" y2="49" stroke="#FDE047" stroke-width="3.5" stroke-linecap="round"/>
-                    <line x1="32" y1="54" x2="32" y2="59" stroke="#FDE047" stroke-width="3.5" stroke-linecap="round"/>
-                </svg>
-            </span>
-            <span class="module-adult-guide">Anticipación</span>
-            <span class="module-title">Historias</span>
-        </button>
-        <button type="button" class="module-card" onclick="showView('storyView')">
-            <span class="module-icon-wrap" aria-hidden="true" style="overflow: hidden; padding: 0;">
-                <img src="nestorylamani.jpeg" alt="" onerror="this.style.display='none'; this.parentElement.textContent='📚';" style="width: 100%; height: 100%; object-fit: contain; object-position: center top; border-radius: inherit; display: block;">
-            </span>
-            <span class="module-adult-guide">Cuentos</span>
-            <span class="module-title">Aventuras</span>
-        </button>
-        <button type="button" class="module-card" onclick="showView('parkView')">
-            <span class="module-icon-wrap" aria-hidden="true">🌳</span>
-            <span class="module-adult-guide">Paseo y juego</span>
-            <span class="module-title">Tiempo libre</span>
-        </button>
-        <button type="button" class="module-card" onclick="showView('colorsLearnView')">
-            <span class="module-icon-wrap" aria-hidden="true">🧠</span>
-            <span class="module-adult-guide">Letras, colores y números</span>
-            <span class="module-title">Aprender</span>
-        </button>
-        <button type="button" class="module-card" onclick="showView('animalsView')">
-            <span class="module-icon-wrap" aria-hidden="true">🦁</span>
-            <span class="module-adult-guide">Seres vivos</span>
-            <span class="module-title">Animales</span>
-        </button>
-        <button type="button" class="module-card" onclick="showView('foodView')">
-            <span class="module-icon-wrap" aria-hidden="true">🥗</span>
-            <span class="module-adult-guide">Comidas</span>
-            <span class="module-title">Alimentos</span>
-        </button>
-        <button type="button" class="module-card" onclick="showView('gameView')">
-            <span class="module-icon-wrap" aria-hidden="true">⚡</span>
-            <span class="module-adult-guide">Desafíos visuales</span>
-            <span class="module-title">Juegos y retos</span>
-        </button>
-        <button type="button" class="module-card" onclick="showView('emotionView')">
-            <span class="module-icon-wrap" aria-hidden="true">💙</span>
-            <span class="module-adult-guide">Emociones</span>
-            <span class="module-title">¿Cómo me siento hoy?</span>
-        </button>
-    </main>
+    <!-- Único landmark main que envuelve tanto el menú principal como todas las vistas -->
+    <main id="mainContent" style="width: 100%; display: flex; flex-direction: column; align-items: center;">
+        <!-- Menú principal con 12 tarjetas (borde unificado en cyan) -->
+        <div class="main-container" id="mainMenu" tabindex="-1" aria-label="Menú principal de actividades">
+            <button type="button" class="module-card" onclick="showView('routineView')">
+                <span class="module-icon-wrap" aria-hidden="true">📅</span>
+                <span class="module-adult-guide">Orden del día</span>
+                <span class="module-title">Mi rutina</span>
+            </button>
+            <button type="button" class="module-card" onclick="showView('autonomyView')">
+                <span class="module-icon-wrap" aria-hidden="true">👕</span>
+                <span class="module-adult-guide">Autonomía</span>
+                <span class="module-title">Me visto y peino</span>
+            </button>
+            <button type="button" class="module-card" onclick="showView('commView')">
+                <span class="module-icon-wrap" aria-hidden="true">🗣️</span>
+                <span class="module-adult-guide">Pedidos básicos</span>
+                <span class="module-title">Quiero</span>
+            </button>
+            <button type="button" class="module-card" onclick="showView('buildPhraseView')">
+                <span class="module-icon-wrap" aria-hidden="true">🗒️</span>
+                <span class="module-adult-guide">Armar oraciones</span>
+                <span class="module-title">Construir frases</span>
+            </button>
+            <button type="button" class="module-card" onclick="showView('anticipateView')">
+                <span class="module-icon-wrap" aria-hidden="true">
+                    <svg width="60" height="60" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="4" y="8" width="56" height="22" rx="8" fill="#1E3A8A" stroke="#7DD3FC" stroke-width="2.5"/>
+                        <path d="M10 26C14 21 19 20 24 24C29 18 36 18 42 23C47 19 52 21 56 26H10Z" fill="#38BDF8" opacity="0.55"/>
+                        <path d="M22 60L28 28H36L42 60H22Z" fill="#334155" stroke="#E2E8F0" stroke-width="2.5" stroke-linejoin="round"/>
+                        <path d="M10 60L27 28H28L22 60H10Z" fill="#475569"/>
+                        <path d="M54 60L37 28H36L42 60H54Z" fill="#475569"/>
+                        <line x1="32" y1="31" x2="32" y2="37" stroke="#FDE047" stroke-width="3.5" stroke-linecap="round"/>
+                        <line x1="32" y1="42" x2="32" y2="49" stroke="#FDE047" stroke-width="3.5" stroke-linecap="round"/>
+                        <line x1="32" y1="54" x2="32" y2="59" stroke="#FDE047" stroke-width="3.5" stroke-linecap="round"/>
+                    </svg>
+                </span>
+                <span class="module-adult-guide">Anticipación</span>
+                <span class="module-title">Historias</span>
+            </button>
+            <button type="button" class="module-card" onclick="showView('storyView')">
+                <span class="module-icon-wrap" aria-hidden="true" style="overflow: hidden; padding: 0;">
+                    <img src="nestorylamani.jpeg" alt="" onerror="this.style.display='none'; this.parentElement.textContent='📚';" style="width: 100%; height: 100%; object-fit: contain; object-position: center top; border-radius: inherit; display: block;">
+                </span>
+                <span class="module-adult-guide">Cuentos</span>
+                <span class="module-title">Aventuras</span>
+            </button>
+            <button type="button" class="module-card" onclick="showView('parkView')">
+                <span class="module-icon-wrap" aria-hidden="true">🌳</span>
+                <span class="module-adult-guide">Paseo y juego</span>
+                <span class="module-title">Tiempo libre</span>
+            </button>
+            <button type="button" class="module-card" onclick="showView('colorsLearnView')">
+                <span class="module-icon-wrap" aria-hidden="true">🧠</span>
+                <span class="module-adult-guide">Letras, colores y números</span>
+                <span class="module-title">Aprender</span>
+            </button>
+            <button type="button" class="module-card" onclick="showView('animalsView')">
+                <span class="module-icon-wrap" aria-hidden="true">🦁</span>
+                <span class="module-adult-guide">Seres vivos</span>
+                <span class="module-title">Animales</span>
+            </button>
+            <button type="button" class="module-card" onclick="showView('foodView')">
+                <span class="module-icon-wrap" aria-hidden="true">🥗</span>
+                <span class="module-adult-guide">Comidas</span>
+                <span class="module-title">Alimentos</span>
+            </button>
+            <button type="button" class="module-card" onclick="showView('gameView')">
+                <span class="module-icon-wrap" aria-hidden="true">⚡</span>
+                <span class="module-adult-guide">Desafíos visuales</span>
+                <span class="module-title">Juegos y retos</span>
+            </button>
+            <button type="button" class="module-card" onclick="showView('emotionView')">
+                <span class="module-icon-wrap" aria-hidden="true">💙</span>
+                <span class="module-adult-guide">Emociones</span>
+                <span class="module-title">¿Cómo me siento hoy?</span>
+            </button>
+        </div>
 
-    <section id="routineView" class="view-section" tabindex="-1" aria-labelledby="routineHeading">
-        <div class="view-header">
-            <div>
-                <h2 id="routineHeading">Mi rutina del día</h2>
-                <p class="section-subtitle">Actividades en orden para saber qué sigue.</p>
+        <section id="routineView" class="view-section" tabindex="-1" aria-labelledby="routineHeading">
+            <div class="view-header">
+                <div>
+                    <h2 id="routineHeading">Mi rutina del día</h2>
+                    <p class="section-subtitle">Actividades en orden para saber qué sigue.</p>
+                </div>
             </div>
-        </div>
-        <div class="items-grid" id="routineGrid">
-            <button type="button" class="item-card" data-key="rut-desayuno" aria-pressed="false" onclick="toggleRoutine(this, '¡Buen día! Hora de despertarse y desayunar rico.')">
-                <span class="item-icon" aria-hidden="true">☕</span>
-                <span>Despertar y desayunar</span>
-            </button>
-            <button type="button" class="item-card" data-key="rut-cole" aria-pressed="false" onclick="toggleRoutine(this, '¡Vamos al cole! A jugar y aprender.')">
-                <span class="item-icon" aria-hidden="true">🎒</span>
-                <span>Vamos al cole</span>
-            </button>
-            <button type="button" class="item-card" data-key="rut-comer" aria-pressed="false" onclick="toggleRoutine(this, 'Hora de comer rico y descansar un ratito.')">
-                <span class="item-icon" aria-hidden="true">🍽️</span>
-                <span>Comer y descansar</span>
-            </button>
-            <button type="button" class="item-card" data-key="rut-merienda" aria-pressed="false" onclick="toggleRoutine(this, 'Hora de la merienda. Un ratito para recargar pilas.')">
-                <span class="item-icon" aria-hidden="true">🥛</span>
-                <span>Merienda</span>
-            </button>
-            <button type="button" class="item-card" data-key="rut-jugar" aria-pressed="false" onclick="toggleRoutine(this, '¡A jugar! Es hora de jugar.')">
-                <span class="item-icon" aria-hidden="true">🧸</span>
-                <span>A jugar</span>
-            </button>
-            <button type="button" class="item-card" data-key="rut-guardar" aria-pressed="false" onclick="toggleRoutine(this, 'A guardar los juguetes. Cada cosa en su lugar.')">
-                <span class="item-icon" aria-hidden="true">📦</span>
-                <span>Guardar juguetes</span>
-            </button>
-            <button type="button" class="item-card" data-key="rut-dientes" aria-pressed="false" onclick="toggleRoutine(this, 'Hora de lavarse los dientes. ¡Bien limpios y brillantes!')">
-                <span class="item-icon" aria-hidden="true">🪥</span>
-                <span>Lavarse los dientes</span>
-            </button>
-            <button type="button" class="item-card" data-key="rut-dormir" aria-pressed="false" onclick="toggleRoutine(this, 'Llegó la noche. Nos ponemos el pijama y a dormir.')">
-                <span class="item-icon" aria-hidden="true">🛏️</span>
-                <span>Hora de dormir</span>
-            </button>
-        </div>
-        <div class="section-footer-up">
-            <button type="button" class="back-btn back-btn--up" onclick="returnToCommTop(this)" aria-label="Subir. Vamos arriba en esta pantalla sin salir de aquí.">
-                <span aria-hidden="true">⬆</span> Subir
-            </button>
-        </div>
-    </section>
-
-    <section id="commView" class="view-section" tabindex="-1" aria-labelledby="commHeading">
-        <div class="view-header">
-            <div>
-                <h2 id="commHeading">Quiero</h2>
-                <p class="section-subtitle">Toca una tarjeta para que la voz la diga claramente.</p>
-            </div>
-        </div>
-        <div class="communication-panel">
-            <div class="items-grid" role="group" aria-label="Elige lo que quieres o necesitas">
-                <button type="button" class="item-card" aria-pressed="false" aria-label="Quiero agua. Quiero agua, por favor." onclick="selectNeed(this, 'Quiero agua, por favor.')">
-                    <span class="item-icon" aria-hidden="true">🥤</span>
-                    <span>Quiero agua</span>
+            <div class="items-grid" id="routineGrid">
+                <button type="button" class="item-card" data-key="rut-desayuno" aria-pressed="false" onclick="toggleRoutine(this, '¡Buen día! Hora de despertarse y desayunar rico.')">
+                    <span class="item-icon" aria-hidden="true">☕</span>
+                    <span>Despertar y desayunar</span>
                 </button>
-                <button type="button" class="item-card" aria-pressed="false" aria-label="Quiero comer. ¡Tengo hambre, quiero comer!" onclick="selectNeed(this, '¡Tengo hambre, quiero comer!')">
-                    <span class="item-icon" aria-hidden="true">🍌</span>
-                    <span>Quiero comer</span>
+                <button type="button" class="item-card" data-key="rut-cole" aria-pressed="false" onclick="toggleRoutine(this, '¡Vamos al cole! A jugar y aprender.')">
+                    <span class="item-icon" aria-hidden="true">🎒</span>
+                    <span>Vamos al cole</span>
                 </button>
-                <button type="button" class="item-card" aria-pressed="false" aria-label="Ir al baño. ¡Quiero ir al baño!" onclick="selectNeed(this, '¡Quiero ir al baño!')">
-                    <span class="item-icon" aria-hidden="true">🚽</span>
-                    <span>Ir al baño</span>
+                <button type="button" class="item-card" data-key="rut-comer" aria-pressed="false" onclick="toggleRoutine(this, 'Hora de comer rico y descansar un ratito.')">
+                    <span class="item-icon" aria-hidden="true">🍽️</span>
+                    <span>Comer y descansar</span>
                 </button>
-                <button type="button" class="item-card" aria-pressed="false" aria-label="Necesito ayuda. ¿Me ayudás?" onclick="selectNeed(this, '¿Me ayudás?')">
-                    <span class="item-icon" aria-hidden="true">🙋‍♂️</span>
-                    <span>Necesito ayuda</span>
+                <button type="button" class="item-card" data-key="rut-merienda" aria-pressed="false" onclick="toggleRoutine(this, 'Hora de la merienda. Un ratito para recargar pilas.')">
+                    <span class="item-icon" aria-hidden="true">🥛</span>
+                    <span>Merienda</span>
                 </button>
-                <button type="button" class="item-card" aria-pressed="false" aria-label="Quiero descansar. Tengo sueño, quiero descansar." onclick="selectNeed(this, 'Tengo sueño, quiero descansar.')">
-                    <span class="item-icon" aria-hidden="true">🛏️</span>
-                    <span>Quiero descansar</span>
-                </button>
-                <button type="button" class="item-card" aria-pressed="false" aria-label="Quiero silencio. Un ratito en silencio, por favor." onclick="selectNeed(this, 'Un ratito en silencio, por favor.')">
-                    <span class="item-icon" aria-hidden="true">🤫</span>
-                    <span>Quiero silencio</span>
-                </button>
-                <button type="button" class="item-card" aria-pressed="false" aria-label="Mucho ruido. Hay mucho ruido aquí." onclick="selectNeed(this, 'Hay mucho ruido aquí.')">
-                    <span class="item-icon" aria-hidden="true">🙉</span>
-                    <span>Mucho ruido</span>
-                </button>
-                <button type="button" class="item-card" aria-pressed="false" aria-label="Quiero música. ¡Pongamos música!" onclick="selectNeed(this, '¡Pongamos música!')">
-                    <span class="item-icon" aria-hidden="true">🎵</span>
-                    <span>Quiero música</span>
-                </button>
-                <button type="button" class="item-card" aria-pressed="false" aria-label="Quiero jugar. ¡Vamos a jugar!" onclick="selectNeed(this, '¡Vamos a jugar!')">
+                <button type="button" class="item-card" data-key="rut-jugar" aria-pressed="false" onclick="toggleRoutine(this, '¡A jugar! Es hora de jugar.')">
                     <span class="item-icon" aria-hidden="true">🧸</span>
-                    <span>Quiero jugar</span>
+                    <span>A jugar</span>
                 </button>
-                <button type="button" class="item-card" aria-pressed="false" aria-label="Quiero pasear. ¡Vamos a pasear!" onclick="selectNeed(this, '¡Vamos a pasear!')">
-                    <span class="item-icon" aria-hidden="true">🌳</span>
-                    <span>Quiero pasear</span>
+                <button type="button" class="item-card" data-key="rut-guardar" aria-pressed="false" onclick="toggleRoutine(this, 'A guardar los juguetes. Cada cosa en su lugar.')">
+                    <span class="item-icon" aria-hidden="true">📦</span>
+                    <span>Guardar juguetes</span>
                 </button>
-                <button type="button" class="item-card" aria-pressed="false" aria-label="Quiero un abrazo. ¡Dame un abrazo!" onclick="selectNeed(this, '¡Dame un abrazo!')">
-                    <span class="item-icon" aria-hidden="true">🫂</span>
-                    <span>Quiero un abrazo</span>
+                <button type="button" class="item-card" data-key="rut-dientes" aria-pressed="false" onclick="toggleRoutine(this, 'Hora de lavarse los dientes. ¡Bien limpios y brillantes!')">
+                    <span class="item-icon" aria-hidden="true">🪥</span>
+                    <span>Lavarse los dientes</span>
                 </button>
-                <button type="button" class="item-card" aria-pressed="false" aria-label="Ver dibujos. ¡Quiero ver dibujitos!" onclick="selectNeed(this, '¡Quiero ver dibujitos!')">
-                    <span class="item-icon" aria-hidden="true">📺</span>
-                    <span>Ver dibujos</span>
+                <button type="button" class="item-card" data-key="rut-dormir" aria-pressed="false" onclick="toggleRoutine(this, 'Llegó la noche. Nos ponemos el pijama y a dormir.')">
+                    <span class="item-icon" aria-hidden="true">🛏️</span>
+                    <span>Hora de dormir</span>
                 </button>
             </div>
-        </div>
-        <div class="section-footer-up">
-            <button type="button" class="back-btn back-btn--up" onclick="returnToCommTop(this)" aria-label="Subir. Vamos arriba en esta pantalla sin salir de aquí.">
-                <span aria-hidden="true">⬆</span> Subir
-            </button>
-        </div>
-    </section>
+            <div class="section-footer-up">
+                <button type="button" class="back-btn back-btn--up" onclick="returnToCommTop(this)" aria-label="Subir. Vamos arriba en esta pantalla sin salir de aquí.">
+                    <span aria-hidden="true">⬆</span> Subir
+                </button>
+            </div>
+        </section>
 
-    <section id="buildPhraseView" class="view-section" tabindex="-1" aria-labelledby="buildPhraseHeading">
-        <div class="view-header">
-            <div>
-                <h2 id="buildPhraseHeading">Construir frases</h2>
-                <p class="section-subtitle">Elige las palabras para formar tu frase.</p>
+        <section id="commView" class="view-section" tabindex="-1" aria-labelledby="commHeading">
+            <div class="view-header">
+                <div>
+                    <h2 id="commHeading">Quiero</h2>
+                    <p class="section-subtitle">Toca una tarjeta para que la voz la diga claramente.</p>
+                </div>
             </div>
-        </div>
-        <div id="messageBuilder" class="message-builder" role="group" aria-label="Tarjetas para construir frases">
-            <div class="builder-group builder-prompts" role="group" aria-label="Expresiones para comenzar">
-                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Quiero')"><span class="builder-icon" aria-hidden="true">❤️</span><span>Quiero</span></button>
-                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'No quiero')"><span class="builder-icon" aria-hidden="true">✋</span><span>No quiero</span></button>
-                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Necesito')"><span class="builder-icon" aria-hidden="true">🙋</span><span>Necesito</span></button>
-                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Me gusta')"><span class="builder-icon" aria-hidden="true">👍</span><span>Me gusta</span></button>
+            <div class="communication-panel">
+                <div class="items-grid" role="group" aria-label="Elige lo que quieres o necesitas">
+                    <button type="button" class="item-card" aria-pressed="false" aria-label="Quiero agua. Quiero agua, por favor." onclick="selectNeed(this, 'Quiero agua, por favor.')">
+                        <span class="item-icon" aria-hidden="true">🥤</span>
+                        <span>Quiero agua</span>
+                    </button>
+                    <button type="button" class="item-card" aria-pressed="false" aria-label="Quiero comer. ¡Tengo hambre, quiero comer!" onclick="selectNeed(this, '¡Tengo hambre, quiero comer!')">
+                        <span class="item-icon" aria-hidden="true">🍌</span>
+                        <span>Quiero comer</span>
+                    </button>
+                    <button type="button" class="item-card" aria-pressed="false" aria-label="Ir al baño. ¡Quiero ir al baño!" onclick="selectNeed(this, '¡Quiero ir al baño!')">
+                        <span class="item-icon" aria-hidden="true">🚽</span>
+                        <span>Ir al baño</span>
+                    </button>
+                    <button type="button" class="item-card" aria-pressed="false" aria-label="Necesito ayuda. ¿Me ayudás?" onclick="selectNeed(this, '¿Me ayudás?')">
+                        <span class="item-icon" aria-hidden="true">🙋‍♂️</span>
+                        <span>Necesito ayuda</span>
+                    </button>
+                    <button type="button" class="item-card" aria-pressed="false" aria-label="Quiero descansar. Tengo sueño, quiero descansar." onclick="selectNeed(this, 'Tengo sueño, quiero descansar.')">
+                        <span class="item-icon" aria-hidden="true">🛏️</span>
+                        <span>Quiero descansar</span>
+                    </button>
+                    <button type="button" class="item-card" aria-pressed="false" aria-label="Quiero silencio. Un ratito en silencio, por favor." onclick="selectNeed(this, 'Un ratito en silencio, por favor.')">
+                        <span class="item-icon" aria-hidden="true">🤫</span>
+                        <span>Quiero silencio</span>
+                    </button>
+                    <button type="button" class="item-card" aria-pressed="false" aria-label="Mucho ruido. Hay mucho ruido aquí." onclick="selectNeed(this, 'Hay mucho ruido aquí.')">
+                        <span class="item-icon" aria-hidden="true">🙉</span>
+                        <span>Mucho ruido</span>
+                    </button>
+                    <button type="button" class="item-card" aria-pressed="false" aria-label="Quiero música. ¡Pongamos música!" onclick="selectNeed(this, '¡Pongamos música!')">
+                        <span class="item-icon" aria-hidden="true">🎵</span>
+                        <span>Quiero música</span>
+                    </button>
+                    <button type="button" class="item-card" aria-pressed="false" aria-label="Quiero jugar. ¡Vamos a jugar!" onclick="selectNeed(this, '¡Vamos a jugar!')">
+                        <span class="item-icon" aria-hidden="true">🧸</span>
+                        <span>Quiero jugar</span>
+                    </button>
+                    <button type="button" class="item-card" aria-pressed="false" aria-label="Quiero pasear. ¡Vamos a pasear!" onclick="selectNeed(this, '¡Vamos a pasear!')">
+                        <span class="item-icon" aria-hidden="true">🌳</span>
+                        <span>Quiero pasear</span>
+                    </button>
+                    <button type="button" class="item-card" aria-pressed="false" aria-label="Quiero un abrazo. ¡Dame un abrazo!" onclick="selectNeed(this, '¡Dame un abrazo!')">
+                        <span class="item-icon" aria-hidden="true">🫂</span>
+                        <span>Quiero un abrazo</span>
+                    </button>
+                    <button type="button" class="item-card" aria-pressed="false" aria-label="Ver dibujos. ¡Quiero ver dibujitos!" onclick="selectNeed(this, '¡Quiero ver dibujitos!')">
+                        <span class="item-icon" aria-hidden="true">📺</span>
+                        <span>Ver dibujos</span>
+                    </button>
+                </div>
             </div>
-            <div class="builder-group builder-words" role="group" aria-label="Acciones, actividades y cosas para completar el mensaje">
-                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Jugar')"><span class="builder-icon" aria-hidden="true">🧸</span><span>Jugar</span></button>
-                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Dibujar')"><span class="builder-icon" aria-hidden="true">🖍️</span><span>Dibujar</span></button>
-                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Caminar')"><span class="builder-icon" aria-hidden="true">🚶</span><span>Caminar</span></button>
-                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Leer un cuento')"><span class="builder-icon" aria-hidden="true">📚</span><span>Leer un cuento</span></button>
-                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Pintar')"><span class="builder-icon" aria-hidden="true">🖌️</span><span>Pintar</span></button>
-                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Bailar')"><span class="builder-icon" aria-hidden="true">💃</span><span>Bailar</span></button>
-                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Saltar')"><span class="builder-icon" aria-hidden="true">🦘</span><span>Saltar</span></button>
-                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Correr')"><span class="builder-icon" aria-hidden="true">🏃</span><span>Correr</span></button>
-                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Cantar')"><span class="builder-icon" aria-hidden="true">🎤</span><span>Cantar</span></button>
-                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Comer')"><span class="builder-icon" aria-hidden="true">🍎</span><span>Comer</span></button>
-                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Tomar agua')"><span class="builder-icon" aria-hidden="true">🥤</span><span>Tomar agua</span></button>
-                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Ir al colegio')"><span class="builder-icon" aria-hidden="true">🎒</span><span>Ir al colegio</span></button>
-                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Escuchar música')"><span class="builder-icon" aria-hidden="true">🎵</span><span>Escuchar música</span></button>
-                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Ir al parque')"><span class="builder-icon" aria-hidden="true">🛝</span><span>Ir al parque</span></button>
-                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Ir a la playa')"><span class="builder-icon" aria-hidden="true">🏖️</span><span>Ir a la playa</span></button>
-                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Hacer un rompecabezas')"><span class="builder-icon" aria-hidden="true">🧩</span><span>Hacer un rompecabezas</span></button>
-                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Jugar con pelota')"><span class="builder-icon" aria-hidden="true">⚽</span><span>Jugar con pelota</span></button>
-                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Salir a pasear')"><span class="builder-icon" aria-hidden="true">🌳</span><span>Salir a pasear</span></button>
-                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Hacer manualidades')"><span class="builder-icon" aria-hidden="true">✂️</span><span>Hacer manualidades</span></button>
-                <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Andar en triciclo')">
-                    <span class="builder-icon" aria-hidden="true">
-                        <svg width="42" height="42" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <div class="section-footer-up">
+                <button type="button" class="back-btn back-btn--up" onclick="returnToCommTop(this)" aria-label="Subir. Vamos arriba en esta pantalla sin salir de aquí.">
+                    <span aria-hidden="true">⬆</span> Subir
+                </button>
+            </div>
+        </section>
+
+        <section id="buildPhraseView" class="view-section" tabindex="-1" aria-labelledby="buildPhraseHeading">
+            <div class="view-header">
+                <div>
+                    <h2 id="buildPhraseHeading">Construir frases</h2>
+                    <p class="section-subtitle">Elige las palabras para formar tu frase.</p>
+                </div>
+            </div>
+            <div id="messageBuilder" class="message-builder" role="group" aria-label="Tarjetas para construir frases">
+                <div class="builder-group builder-prompts" role="group" aria-label="Expresiones para comenzar">
+                    <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Quiero')"><span class="builder-icon" aria-hidden="true">❤️</span><span>Quiero</span></button>
+                    <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'No quiero')"><span class="builder-icon" aria-hidden="true">✋</span><span>No quiero</span></button>
+                    <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Necesito')"><span class="builder-icon" aria-hidden="true">🙋</span><span>Necesito</span></button>
+                    <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Me gusta')"><span class="builder-icon" aria-hidden="true">👍</span><span>Me gusta</span></button>
+                </div>
+                <div class="builder-group builder-words" role="group" aria-label="Acciones, actividades y cosas para completar el mensaje">
+                    <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Jugar')"><span class="builder-icon" aria-hidden="true">🧸</span><span>Jugar</span></button>
+                    <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Dibujar')"><span class="builder-icon" aria-hidden="true">🖍️</span><span>Dibujar</span></button>
+                    <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Caminar')"><span class="builder-icon" aria-hidden="true">🚶</span><span>Caminar</span></button>
+                    <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Leer un cuento')"><span class="builder-icon" aria-hidden="true">📚</span><span>Leer un cuento</span></button>
+                    <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Pintar')"><span class="builder-icon" aria-hidden="true">🖌️</span><span>Pintar</span></button>
+                    <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Bailar')"><span class="builder-icon" aria-hidden="true">💃</span><span>Bailar</span></button>
+                    <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Saltar')"><span class="builder-icon" aria-hidden="true">🦘</span><span>Saltar</span></button>
+                    <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Correr')"><span class="builder-icon" aria-hidden="true">🏃</span><span>Correr</span></button>
+                    <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Cantar')"><span class="builder-icon" aria-hidden="true">🎤</span><span>Cantar</span></button>
+                    <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Comer')"><span class="builder-icon" aria-hidden="true">🍎</span><span>Comer</span></button>
+                    <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Tomar agua')"><span class="builder-icon" aria-hidden="true">🥤</span><span>Tomar agua</span></button>
+                    <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Ir al colegio')"><span class="builder-icon" aria-hidden="true">🎒</span><span>Ir al colegio</span></button>
+                    <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Escuchar música')"><span class="builder-icon" aria-hidden="true">🎵</span><span>Escuchar música</span></button>
+                    <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Ir al parque')"><span class="builder-icon" aria-hidden="true">🛝</span><span>Ir al parque</span></button>
+                    <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Ir a la playa')"><span class="builder-icon" aria-hidden="true">🏖️</span><span>Ir a la playa</span></button>
+                    <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Hacer un rompecabezas')"><span class="builder-icon" aria-hidden="true">🧩</span><span>Hacer un rompecabezas</span></button>
+                    <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Jugar con pelota')"><span class="builder-icon" aria-hidden="true">⚽</span><span>Jugar con pelota</span></button>
+                    <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Salir a pasear')"><span class="builder-icon" aria-hidden="true">🌳</span><span>Salir a pasear</span></button>
+                    <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Hacer manualidades')"><span class="builder-icon" aria-hidden="true">✂️</span><span>Hacer manualidades</span></button>
+                    <button type="button" class="builder-card" aria-pressed="false" onclick="addMessagePart(this, 'Andar en triciclo')">
+                        <span class="builder-icon" aria-hidden="true">
+                            <svg width="42" height="42" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="35" cy="34" r="7" fill="#37474F" stroke="#263238" stroke-width="2.5"/>
+                                <circle cx="35" cy="34" r="3" fill="#FDD835"/>
+                                <circle cx="13" cy="35" r="5.5" fill="#37474F" stroke="#263238" stroke-width="2.5"/>
+                                <circle cx="13" cy="35" r="2.2" fill="#FDD835"/>
+                                <circle cx="19" cy="35" r="5.5" fill="#37474F" stroke="#263238" stroke-width="2.5"/>
+                                <circle cx="19" cy="35" r="2.2" fill="#FDD835"/>
+                                <path d="M16 31L24 20H34L35 34" stroke="#E53935" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M24 20L21 13H15" stroke="#E53935" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <ellipse cx="17" cy="12.5" rx="5" ry="2.5" fill="#FFA726"/>
+                                <path d="M33 20L31 12H27" stroke="#E53935" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <line x1="26" y1="12" x2="35" y2="12" stroke="#FDD835" stroke-width="3" stroke-linecap="round"/>
+                            </svg>
+                        </span>
+                        <span>Andar en triciclo</span>
+                    </button>
+                </div>
+            </div>
+            <div class="section-footer-up">
+                <button type="button" class="back-btn back-btn--up" onclick="returnToCommTop(this)" aria-label="Subir. Vamos arriba en esta pantalla sin salir de aquí.">
+                    <span aria-hidden="true">⬆</span> Subir
+                </button>
+            </div>
+        </section>
+
+        <section id="autonomyView" class="view-section" tabindex="-1" aria-labelledby="autonomyHeading">
+            <div class="view-header">
+                <div>
+                    <h2 id="autonomyHeading">Me visto y peino solo</h2>
+                    <p class="section-subtitle">Toca cada acción y escucha qué sigue.</p>
+                </div>
+            </div>
+            <div class="items-grid" id="autonomyGrid" role="group" aria-label="Pasos para vestirse y peinarse">
+                <button type="button" class="item-card" data-key="auto-ropa" aria-pressed="false" onclick="toggleRoutine(this, 'Elegir ropa. Elegimos la ropa que más nos guste y que sea cómoda. Después toca lavarse la cara.')">
+                    <span class="item-icon" aria-hidden="true">👕</span>
+                    <span>Elegir ropa</span>
+                </button>
+                <button type="button" class="item-card" data-key="auto-cara" aria-pressed="false" onclick="toggleRoutine(this, 'Lavarse la cara. Agua fresca para despertarse y estar limpitos. Después toca ponerse los calcetines.')">
+                    <span class="item-icon" aria-hidden="true">💧</span>
+                    <span>Lavarse la cara</span>
+                </button>
+                <button type="button" class="item-card" data-key="auto-calcetines" aria-pressed="false" onclick="toggleRoutine(this, 'Ponerse los calcetines. Nos ponemos los calcetines, uno en cada pie. Después toca ponerse la ropa.')">
+                    <span class="item-icon" aria-hidden="true">🧦</span>
+                    <span>Ponerse los calcetines</span>
+                </button>
+                <button type="button" class="item-card" data-key="auto-ponerse" aria-pressed="false" onclick="toggleRoutine(this, 'Ponerse la ropa. Nos vestimos solos, tranquilos y despacito. Después tocan los zapatos.')">
+                    <span class="item-icon" aria-hidden="true">👖</span>
+                    <span>Ponerse la ropa</span>
+                </button>
+                <button type="button" class="item-card" data-key="auto-zapatos" aria-pressed="false" onclick="toggleRoutine(this, 'Ponerse los zapatos. Nos ponemos los zapatos listos para caminar. Después toca peinarse.')">
+                    <span class="item-icon" aria-hidden="true">👟</span>
+                    <span>Ponerse los zapatos</span>
+                </button>
+                <button type="button" class="item-card" data-key="auto-peinarse" aria-pressed="false" onclick="toggleRoutine(this, 'Peinarse. Nos peinamos y acomodamos el pelo re lindo. Después toca mirarse al espejo.')">
+                    <span class="item-icon" aria-hidden="true">🪮</span>
+                    <span>Peinarse</span>
+                </button>
+                <button type="button" class="item-card" data-key="auto-espejo" aria-pressed="false" onclick="toggleRoutine(this, 'Mirarse al espejo. ¡Miramos en el espejo qué bien nos quedó! Después toca guardar la ropa sucia.')">
+                    <span class="item-icon" aria-hidden="true">🪞</span>
+                    <span>Mirarse al espejo</span>
+                </button>
+                <button type="button" class="item-card" data-key="auto-ropa-sucia" aria-pressed="false" onclick="toggleRoutine(this, 'Guardar la ropa sucia. Llevamos la ropa que sacamos a su canasto. ¡Muy bien, terminamos este paso!')">
+                    <span class="item-icon" aria-hidden="true">🧺</span>
+                    <span>Guardar la ropa sucia</span>
+                </button>
+            </div>
+            <div class="section-footer-up">
+                <button type="button" class="back-btn back-btn--up" onclick="returnToCommTop(this)" aria-label="Subir. Vamos arriba en esta pantalla sin salir de aquí.">
+                    <span aria-hidden="true">⬆</span> Subir
+                </button>
+            </div>
+        </section>
+
+        <section id="anticipateView" class="view-section" tabindex="-1" aria-labelledby="anticipateHeading">
+            <div class="view-header">
+                <div>
+                    <h2 id="anticipateHeading">Historias</h2>
+                    <p class="section-subtitle">Elige una situación. Puedes escuchar la historia completa o tocar cada escena.</p>
+                </div>
+            </div>
+            <div class="category-selector" role="group" aria-label="Elegir situación">
+                <button type="button" class="cat-btn active-cat" id="tab-medico" aria-pressed="true" onclick="loadAnticipation('medico', event)" aria-label="Médico. Vamos a ver qué pasa cuando vamos al médico.">🏥 Médico</button>
+                <button type="button" class="cat-btn" id="tab-super" aria-pressed="false" onclick="loadAnticipation('super', event)" aria-label="Supermercado. Vamos a ver qué pasa cuando vamos al supermercado.">🛒 Supermercado</button>
+                <button type="button" class="cat-btn" id="tab-coche" aria-pressed="false" onclick="loadAnticipation('coche', event)" aria-label="Coche. Vamos a ver qué pasa cuando viajamos en coche.">🚗 Coche</button>
+                <button type="button" class="cat-btn" id="tab-pasear" aria-pressed="false" onclick="loadAnticipation('pasear', event)" aria-label="Pasear. Vamos a ver qué pasa cuando salimos a pasear.">🚶 Pasear</button>
+                <button type="button" class="cat-btn" id="tab-playa" aria-pressed="false" onclick="loadAnticipation('playa', event)" aria-label="Playa. Vamos a ver qué pasa cuando vamos a la playa.">🏖️ Playa</button>
+                <button type="button" class="cat-btn" id="tab-pelo" aria-pressed="false" onclick="loadAnticipation('pelo', event)" aria-label="Pelo. Vamos a ver qué pasa cuando cortamos el pelo.">✂️ Pelo</button>
+                <button type="button" class="cat-btn" id="tab-dormir" aria-pressed="false" onclick="loadAnticipation('dormir', event)" aria-label="Dormir. Vamos a ver qué pasa cuando nos vamos a dormir.">🌙 Dormir</button>
+            </div>
+            <div id="anticipateContent" class="anticipation-layout"></div>
+            <div class="section-footer-up">
+                <button type="button" class="back-btn back-btn--up" onclick="returnToCommTop(this)" aria-label="Subir. Vamos arriba en esta pantalla sin salir de aquí.">
+                    <span aria-hidden="true">⬆</span> Subir
+                </button>
+            </div>
+        </section>
+
+        <section id="storyView" class="view-section" tabindex="-1" aria-labelledby="storyHeading">
+            <div class="view-header">
+                <div>
+                    <h2 id="storyHeading">Las aventuras de Néstor y la Mani</h2>
+                    <p class="section-subtitle">Cuentos para compartir para escuchar y leer juntos.</p>
+                </div>
+            </div>
+
+            <div class="category-selector" role="group" aria-label="Elegir cuento">
+                <button type="button" class="cat-btn active-cat" id="tab-aeropuerto" aria-pressed="true" onclick="loadStory('aeropuerto', event)" aria-label="El viaje. La Mani viaja desde Uruguay a Gran Canaria.">
+                    <span aria-hidden="true">✈️</span> El viaje
+                </button>
+                <button type="button" class="cat-btn" id="tab-parque" aria-pressed="false" onclick="loadStory('parque', event)" aria-label="Parque. La historia de una tarde divertida en el parque.">
+                    <span aria-hidden="true">🛝</span> Parque
+                </button>
+                <button type="button" class="cat-btn" id="tab-recuerdos" aria-pressed="false" onclick="loadStory('recuerdos', event)" aria-label="Recuerdos. La historia de cuando miramos fotos y videos juntos.">
+                    <span aria-hidden="true">🎞️</span> Recuerdos
+                </button>
+                <button type="button" class="cat-btn" id="tab-cucaracha" aria-pressed="false" onclick="loadStory('cucaracha', event)" aria-label="Cucaracha. Una historia divertida y cómica cuando apareció una cucaracha.">
+                    <span aria-hidden="true">🪳</span> Cucaracha
+                </button>
+                <button type="button" class="cat-btn" id="tab-distancia" aria-pressed="false" onclick="loadStory('distancia', event)" aria-label="A distancia. Una aventura conectando desde lejos por pantalla.">
+                    <span aria-hidden="true">💻</span> A distancia
+                </button>
+            </div>
+
+            <div id="storyContent"></div>
+
+            <div class="section-footer-up">
+                <button type="button" class="back-btn back-btn--up" onclick="returnToCommTop(this)" aria-label="Subir. Vamos arriba en esta pantalla sin salir de aquí.">
+                    <span aria-hidden="true">⬆</span> Subir
+                </button>
+            </div>
+        </section>
+
+        <section id="parkView" class="view-section" tabindex="-1" aria-labelledby="parkHeading">
+            <div class="view-header">
+                <div>
+                    <h2 id="parkHeading">Tiempo libre</h2>
+                    <p class="section-subtitle">Toca cada actividad de paseo, juego, manualidades o exploración para escucharla y disfrutar.</p>
+                </div>
+            </div>
+            <div class="items-grid" role="group" aria-label="Actividades de tiempo libre">
+                <button type="button" class="item-card" aria-pressed="false" aria-label="Columpio. Nos balanceamos suavemente hacia adelante y atrás." onclick="selectParkActivity(this, 'Columpio. Nos balanceamos suavemente hacia adelante y atrás.')">
+                    <span class="item-icon" aria-hidden="true">🎠</span>
+                    <span>Columpio</span>
+                </button>
+                <button type="button" class="item-card" aria-pressed="false" aria-label="Tobogán. Subimos por la escalera y nos deslizamos con cuidado." onclick="selectParkActivity(this, 'Tobogán. Subimos por la escalera y nos deslizamos con cuidado.')">
+                    <span class="item-icon" aria-hidden="true">🛝</span>
+                    <span>Tobogán</span>
+                </button>
+                <button type="button" class="item-card" aria-pressed="false" aria-label="Jugar en la arena. Hacemos castillos y formas con el balde y la pala." onclick="selectParkActivity(this, 'Jugar en la arena. Hacemos castillos y formas con el balde y la pala.')">
+                    <span class="item-icon" aria-hidden="true">🏖️</span>
+                    <span>Jugar en la arena</span>
+                </button>
+                <button type="button" class="item-card" aria-pressed="false" aria-label="Andar en triciclo. Pedaleamos sintiendo el viento en la cara." onclick="selectParkActivity(this, 'Andar en triciclo. Pedaleamos sintiendo el viento en la cara.')">
+                    <span class="item-icon" aria-hidden="true">
+                        <svg width="56" height="56" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <circle cx="35" cy="34" r="7" fill="#37474F" stroke="#263238" stroke-width="2.5"/>
                             <circle cx="35" cy="34" r="3" fill="#FDD835"/>
                             <circle cx="13" cy="35" r="5.5" fill="#37474F" stroke="#263238" stroke-width="2.5"/>
@@ -1828,473 +1992,319 @@
                     </span>
                     <span>Andar en triciclo</span>
                 </button>
+                <button type="button" class="item-card" aria-pressed="false" aria-label="Correr. Corremos por el césped sintiéndonos libres y felices." onclick="selectParkActivity(this, 'Correr. Corremos por el césped sintiéndonos libres y felices.')">
+                    <span class="item-icon" aria-hidden="true">🏃‍♂️</span>
+                    <span>Correr</span>
+                </button>
+                <button type="button" class="item-card" aria-pressed="false" aria-label="Jugar al fútbol. Pateamos la pelota con los amigos." onclick="selectParkActivity(this, 'Jugar al fútbol. Pateamos la pelota con los amigos.')">
+                    <span class="item-icon" aria-hidden="true">⚽</span>
+                    <span>Jugar al fútbol</span>
+                </button>
+                <button type="button" class="item-card" aria-pressed="false" aria-label="Volar barrilete. Hacemos volar el barrilete alto en el cielo." onclick="selectParkActivity(this, 'Volar barrilete. Hacemos volar el barrilete alto en el cielo.')">
+                    <span class="item-icon" aria-hidden="true">🪁</span>
+                    <span>Volar barrilete</span>
+                </button>
+                <button type="button" class="item-card" aria-pressed="false" aria-label="Ver pajaritos. Miramos a los pajaritos volar y cantar." onclick="selectParkActivity(this, 'Ver pajaritos. Miramos a los pajaritos volar y cantar.')">
+                    <span class="item-icon" aria-hidden="true">🐦</span>
+                    <span>Ver pajaritos</span>
+                </button>
+                <button type="button" class="item-card" aria-pressed="false" aria-label="Caminar por la plaza. Caminamos tranquilos por la plaza y miramos lo que hay alrededor." onclick="selectParkActivity(this, 'Caminar por la plaza. Caminamos tranquilos por la plaza y miramos lo que hay alrededor.')">
+                    <span class="item-icon" aria-hidden="true">🌲</span>
+                    <span>Caminar por la plaza</span>
+                </button>
+                <button type="button" class="item-card" aria-pressed="false" aria-label="Pasear por la rambla. Paseamos por la rambla y miramos el paisaje." onclick="selectParkActivity(this, 'Pasear por la rambla. Paseamos por la rambla y miramos el paisaje.')">
+                    <span class="item-icon" aria-hidden="true">🌊</span>
+                    <span>Pasear por la rambla</span>
+                </button>
+                <button type="button" class="item-card" aria-pressed="false" aria-label="Jugar en el patio. Jugamos en el patio al aire libre." onclick="selectParkActivity(this, 'Jugar en el patio. Jugamos en el patio al aire libre.')">
+                    <span class="item-icon" aria-hidden="true">🏡</span>
+                    <span>Jugar en el patio</span>
+                </button>
+                <button type="button" class="item-card" aria-pressed="false" aria-label="Bailar con música. Escuchamos música y nos movemos a nuestro ritmo." onclick="selectParkActivity(this, 'Bailar con música. Escuchamos música y nos movemos a nuestro ritmo.')">
+                    <span class="item-icon" aria-hidden="true">💃</span>
+                    <span>Bailar con música</span>
+                </button>
+                <button type="button" class="item-card" aria-pressed="false" aria-label="Mirar las nubes. Miramos las formas de las nubes en el cielo." onclick="selectParkActivity(this, 'Mirar las nubes. Miramos las formas de las nubes en el cielo.')">
+                    <span class="item-icon" aria-hidden="true">☁️</span>
+                    <span>Mirar las nubes</span>
+                </button>
+                <button type="button" class="item-card" aria-pressed="false" aria-label="Armar un rompecabezas. Buscamos las piezas y armamos el rompecabezas." onclick="selectParkActivity(this, 'Armar un rompecabezas. Buscamos las piezas y armamos el rompecabezas.')">
+                    <span class="item-icon" aria-hidden="true">🧩</span>
+                    <span>Armar un rompecabezas</span>
+                </button>
+                <button type="button" class="item-card" aria-pressed="false" aria-label="Dibujar o pintar. Elegimos colores y dibujamos o pintamos." onclick="selectParkActivity(this, 'Dibujar o pintar. Elegimos colores y dibujamos o pintamos.')">
+                    <span class="item-icon" aria-hidden="true">🖍️</span>
+                    <span>Dibujar o pintar</span>
+                </button>
+                <button type="button" class="item-card" aria-pressed="false" aria-label="Cuidar un peluche o muñeco. Cuidamos y acompañamos a un peluche o muñeco." onclick="selectParkActivity(this, 'Cuidar un peluche o muñeco. Cuidamos y acompañamos a un peluche o muñeco.')">
+                    <span class="item-icon" aria-hidden="true">🧸</span>
+                    <span>Cuidar un peluche o muñeco</span>
+                </button>
+                <button type="button" class="item-card" aria-pressed="false" aria-label="Jugar a las casitas. Jugamos a las casitas inventando historias." onclick="selectParkActivity(this, 'Jugar a las casitas. Jugamos a las casitas inventando historias.')">
+                    <span class="item-icon" aria-hidden="true">🏠</span>
+                    <span>Jugar a las casitas</span>
+                </button>
+                <button type="button" class="item-card" aria-pressed="false" aria-label="Acomodar juguetes por color o tamaño. Ordenamos y acomodamos juguetes por color o tamaño." onclick="selectParkActivity(this, 'Acomodar juguetes por color o tamaño. Ordenamos y acomodamos juguetes por color o tamaño.')">
+                    <span class="item-icon" aria-hidden="true">📦</span>
+                    <span>Acomodar juguetes por color o tamaño</span>
+                </button>
+                <button type="button" class="item-card" aria-pressed="false" aria-label="Modelar con plastilina o masa. Amasamos y creamos figuras con plastilina o masa." onclick="selectParkActivity(this, 'Modelar con plastilina o masa. Amasamos y creamos figuras con plastilina o masa.')">
+                    <span class="item-icon" aria-hidden="true">🫙</span>
+                    <span>Modelar con plastilina o masa</span>
+                </button>
+                <button type="button" class="item-card" aria-pressed="false" aria-label="Armar bloques o torres. Apilamos piezas y armamos bloques o torres." onclick="selectParkActivity(this, 'Armar bloques o torres. Apilamos piezas y armamos bloques o torres.')">
+                    <span class="item-icon" aria-hidden="true">🗼</span>
+                    <span>Armar bloques o torres</span>
+                </button>
+                <button type="button" class="item-card" aria-pressed="false" aria-label="Pegar calcomanías. Elegimos y pegamos calcomanías en la hoja." onclick="selectParkActivity(this, 'Pegar calcomanías. Elegimos y pegamos calcomanías en la hoja.')">
+                    <span class="item-icon" aria-hidden="true">✨</span>
+                    <span>Pegar calcomanías</span>
+                </button>
+                <button type="button" class="item-card" aria-pressed="false" aria-label="Jugar con agua o arena. Jugamos y exploramos con agua o arena." onclick="selectParkActivity(this, 'Jugar con agua o arena. Jugamos y exploramos con agua o arena.')">
+                    <span class="item-icon" aria-hidden="true">🪣</span>
+                    <span>Jugar con agua o arena</span>
+                </button>
+                <button type="button" class="item-card" aria-pressed="false" aria-label="Mirar un libro de imágenes o cuentos cortos. Miramos un libro de imágenes o cuentos cortos." onclick="selectParkActivity(this, 'Mirar un libro de imágenes o cuentos cortos. Miramos un libro de imágenes o cuentos cortos.')">
+                    <span class="item-icon" aria-hidden="true">📘</span>
+                    <span>Mirar un libro de imágenes o cuentos cortos</span>
+                </button>
+                <button type="button" class="item-card" aria-pressed="false" aria-label="Observar bichitos o plantas. Observamos con cuidado bichitos o plantas." onclick="selectParkActivity(this, 'Observar bichitos o plantas. Observamos con cuidado bichitos o plantas.')">
+                    <span class="item-icon" aria-hidden="true">🐞</span>
+                    <span>Observar bichitos o plantas</span>
+                </button>
             </div>
-        </div>
-        <div class="section-footer-up">
-            <button type="button" class="back-btn back-btn--up" onclick="returnToCommTop(this)" aria-label="Subir. Vamos arriba en esta pantalla sin salir de aquí.">
-                <span aria-hidden="true">⬆</span> Subir
-            </button>
-        </div>
-    </section>
-
-    <section id="autonomyView" class="view-section" tabindex="-1" aria-labelledby="autonomyHeading">
-        <div class="view-header">
-            <div>
-                <h2 id="autonomyHeading">Me visto y peino solo</h2>
-                <p class="section-subtitle">Toca cada acción y escucha qué sigue.</p>
+            <div class="section-footer-up">
+                <button type="button" class="back-btn back-btn--up" onclick="returnToCommTop(this)" aria-label="Subir. Vamos arriba en esta pantalla sin salir de aquí.">
+                    <span aria-hidden="true">⬆</span> Subir
+                </button>
             </div>
-        </div>
-        <div class="items-grid" id="autonomyGrid" role="group" aria-label="Pasos para vestirse y peinarse">
-            <button type="button" class="item-card" data-key="auto-ropa" aria-pressed="false" onclick="toggleRoutine(this, 'Elegir ropa. Elegimos la ropa que más nos guste y que sea cómoda. Después toca lavarse la cara.')">
-                <span class="item-icon" aria-hidden="true">👕</span>
-                <span>Elegir ropa</span>
-            </button>
-            <button type="button" class="item-card" data-key="auto-cara" aria-pressed="false" onclick="toggleRoutine(this, 'Lavarse la cara. Agua fresca para despertarse y estar limpitos. Después toca ponerse los calcetines.')">
-                <span class="item-icon" aria-hidden="true">💧</span>
-                <span>Lavarse la cara</span>
-            </button>
-            <button type="button" class="item-card" data-key="auto-calcetines" aria-pressed="false" onclick="toggleRoutine(this, 'Ponerse los calcetines. Nos ponemos los calcetines, uno en cada pie. Después toca ponerse la ropa.')">
-                <span class="item-icon" aria-hidden="true">🧦</span>
-                <span>Ponerse los calcetines</span>
-            </button>
-            <button type="button" class="item-card" data-key="auto-ponerse" aria-pressed="false" onclick="toggleRoutine(this, 'Ponerse la ropa. Nos vestimos solos, tranquilos y despacito. Después tocan los zapatos.')">
-                <span class="item-icon" aria-hidden="true">👖</span>
-                <span>Ponerse la ropa</span>
-            </button>
-            <button type="button" class="item-card" data-key="auto-zapatos" aria-pressed="false" onclick="toggleRoutine(this, 'Ponerse los zapatos. Nos ponemos los zapatos listos para caminar. Después toca peinarse.')">
-                <span class="item-icon" aria-hidden="true">👟</span>
-                <span>Ponerse los zapatos</span>
-            </button>
-            <button type="button" class="item-card" data-key="auto-peinarse" aria-pressed="false" onclick="toggleRoutine(this, 'Peinarse. Nos peinamos y acomodamos el pelo re lindo. Después toca mirarse al espejo.')">
-                <span class="item-icon" aria-hidden="true">🪮</span>
-                <span>Peinarse</span>
-            </button>
-            <button type="button" class="item-card" data-key="auto-espejo" aria-pressed="false" onclick="toggleRoutine(this, 'Mirarse al espejo. ¡Miramos en el espejo qué bien nos quedó! Después toca guardar la ropa sucia.')">
-                <span class="item-icon" aria-hidden="true">🪞</span>
-                <span>Mirarse al espejo</span>
-            </button>
-            <button type="button" class="item-card" data-key="auto-ropa-sucia" aria-pressed="false" onclick="toggleRoutine(this, 'Guardar la ropa sucia. Llevamos la ropa que sacamos a su canasto. ¡Muy bien, terminamos este paso!')">
-                <span class="item-icon" aria-hidden="true">🧺</span>
-                <span>Guardar la ropa sucia</span>
-            </button>
-        </div>
-        <div class="section-footer-up">
-            <button type="button" class="back-btn back-btn--up" onclick="returnToCommTop(this)" aria-label="Subir. Vamos arriba en esta pantalla sin salir de aquí.">
-                <span aria-hidden="true">⬆</span> Subir
-            </button>
-        </div>
-    </section>
+        </section>
 
-    <section id="anticipateView" class="view-section" tabindex="-1" aria-labelledby="anticipateHeading">
-        <div class="view-header">
-            <div>
-                <h2 id="anticipateHeading">Historias</h2>
-                <p class="section-subtitle">Elige una situación. Puedes escuchar la historia completa o tocar cada escena.</p>
-            </div>
-        </div>
-        <div class="category-selector" role="group" aria-label="Elegir situación">
-            <button type="button" class="cat-btn active-cat" id="tab-medico" aria-pressed="true" onclick="loadAnticipation('medico', event)" aria-label="Médico. Vamos a ver qué pasa cuando vamos al médico.">🏥 Médico</button>
-            <button type="button" class="cat-btn" id="tab-super" aria-pressed="false" onclick="loadAnticipation('super', event)" aria-label="Supermercado. Vamos a ver qué pasa cuando vamos al supermercado.">🛒 Supermercado</button>
-            <button type="button" class="cat-btn" id="tab-coche" aria-pressed="false" onclick="loadAnticipation('coche', event)" aria-label="Coche. Vamos a ver qué pasa cuando viajamos en coche.">🚗 Coche</button>
-            <button type="button" class="cat-btn" id="tab-pasear" aria-pressed="false" onclick="loadAnticipation('pasear', event)" aria-label="Pasear. Vamos a ver qué pasa cuando salimos a pasear.">🚶 Pasear</button>
-            <button type="button" class="cat-btn" id="tab-playa" aria-pressed="false" onclick="loadAnticipation('playa', event)" aria-label="Playa. Vamos a ver qué pasa cuando vamos a la playa.">🏖️ Playa</button>
-            <button type="button" class="cat-btn" id="tab-pelo" aria-pressed="false" onclick="loadAnticipation('pelo', event)" aria-label="Pelo. Vamos a ver qué pasa cuando cortamos el pelo.">✂️ Pelo</button>
-            <button type="button" class="cat-btn" id="tab-dormir" aria-pressed="false" onclick="loadAnticipation('dormir', event)" aria-label="Dormir. Vamos a ver qué pasa cuando nos vamos a dormir.">🌙 Dormir</button>
-        </div>
-        <div id="anticipateContent" class="anticipation-layout"></div>
-        <div class="section-footer-up">
-            <button type="button" class="back-btn back-btn--up" onclick="returnToCommTop(this)" aria-label="Subir. Vamos arriba en esta pantalla sin salir de aquí.">
-                <span aria-hidden="true">⬆</span> Subir
-            </button>
-        </div>
-    </section>
-
-    <section id="storyView" class="view-section" tabindex="-1" aria-labelledby="storyHeading">
-        <div class="view-header">
-            <div>
-                <h2 id="storyHeading">Las aventuras de Néstor y la Mani</h2>
-                <p class="section-subtitle">Cuentos para compartir para escuchar y leer juntos.</p>
-            </div>
-        </div>
-
-        <div class="category-selector" role="group" aria-label="Elegir cuento">
-            <button type="button" class="cat-btn active-cat" id="tab-aeropuerto" aria-pressed="true" onclick="loadStory('aeropuerto', event)" aria-label="El viaje. La Mani viaja desde Uruguay a Gran Canaria.">
-                <span aria-hidden="true">✈️</span> El viaje
-            </button>
-            <button type="button" class="cat-btn" id="tab-parque" aria-pressed="false" onclick="loadStory('parque', event)" aria-label="Parque. La historia de una tarde divertida en el parque.">
-                <span aria-hidden="true">🛝</span> Parque
-            </button>
-            <button type="button" class="cat-btn" id="tab-recuerdos" aria-pressed="false" onclick="loadStory('recuerdos', event)" aria-label="Recuerdos. La historia de cuando miramos fotos y videos juntos.">
-                <span aria-hidden="true">🎞️</span> Recuerdos
-            </button>
-            <button type="button" class="cat-btn" id="tab-cucaracha" aria-pressed="false" onclick="loadStory('cucaracha', event)" aria-label="Cucaracha. Una historia divertida y cómica cuando apareció una cucaracha.">
-                <span aria-hidden="true">🪳</span> Cucaracha
-            </button>
-            <button type="button" class="cat-btn" id="tab-distancia" aria-pressed="false" onclick="loadStory('distancia', event)" aria-label="A distancia. Una aventura conectando desde lejos por pantalla.">
-                <span aria-hidden="true">💻</span> A distancia
-            </button>
-        </div>
-
-        <div id="storyContent"></div>
-
-        <div class="section-footer-up">
-            <button type="button" class="back-btn back-btn--up" onclick="returnToCommTop(this)" aria-label="Subir. Vamos arriba en esta pantalla sin salir de aquí.">
-                <span aria-hidden="true">⬆</span> Subir
-            </button>
-        </div>
-    </section>
-
-    <section id="parkView" class="view-section" tabindex="-1" aria-labelledby="parkHeading">
-        <div class="view-header">
-            <div>
-                <h2 id="parkHeading">Tiempo libre</h2>
-                <p class="section-subtitle">Toca cada actividad de paseo, juego, manualidades o exploración para escucharla y disfrutar.</p>
-            </div>
-        </div>
-        <div class="items-grid" role="group" aria-label="Actividades de tiempo libre">
-            <button type="button" class="item-card" aria-pressed="false" aria-label="Columpio. Nos balanceamos suavemente hacia adelante y atrás." onclick="selectParkActivity(this, 'Columpio. Nos balanceamos suavemente hacia adelante y atrás.')">
-                <span class="item-icon" aria-hidden="true">🎠</span>
-                <span>Columpio</span>
-            </button>
-            <button type="button" class="item-card" aria-pressed="false" aria-label="Tobogán. Subimos por la escalera y nos deslizamos con cuidado." onclick="selectParkActivity(this, 'Tobogán. Subimos por la escalera y nos deslizamos con cuidado.')">
-                <span class="item-icon" aria-hidden="true">🛝</span>
-                <span>Tobogán</span>
-            </button>
-            <button type="button" class="item-card" aria-pressed="false" aria-label="Jugar en la arena. Hacemos castillos y formas con el balde y la pala." onclick="selectParkActivity(this, 'Jugar en la arena. Hacemos castillos y formas con el balde y la pala.')">
-                <span class="item-icon" aria-hidden="true">🏖️</span>
-                <span>Jugar en la arena</span>
-            </button>
-            <button type="button" class="item-card" aria-pressed="false" aria-label="Andar en triciclo. Pedaleamos sintiendo el viento en la cara." onclick="selectParkActivity(this, 'Andar en triciclo. Pedaleamos sintiendo el viento en la cara.')">
-                <span class="item-icon" aria-hidden="true">
-                    <svg width="56" height="56" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <circle cx="35" cy="34" r="7" fill="#37474F" stroke="#263238" stroke-width="2.5"/>
-                        <circle cx="35" cy="34" r="3" fill="#FDD835"/>
-                        <circle cx="13" cy="35" r="5.5" fill="#37474F" stroke="#263238" stroke-width="2.5"/>
-                        <circle cx="13" cy="35" r="2.2" fill="#FDD835"/>
-                        <circle cx="19" cy="35" r="5.5" fill="#37474F" stroke="#263238" stroke-width="2.5"/>
-                        <circle cx="19" cy="35" r="2.2" fill="#FDD835"/>
-                        <path d="M16 31L24 20H34L35 34" stroke="#E53935" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path d="M24 20L21 13H15" stroke="#E53935" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-                        <ellipse cx="17" cy="12.5" rx="5" ry="2.5" fill="#FFA726"/>
-                        <path d="M33 20L31 12H27" stroke="#E53935" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-                        <line x1="26" y1="12" x2="35" y2="12" stroke="#FDD835" stroke-width="3" stroke-linecap="round"/>
-                    </svg>
-                </span>
-                <span>Andar en triciclo</span>
-            </button>
-            <button type="button" class="item-card" aria-pressed="false" aria-label="Correr. Corremos por el césped sintiéndonos libres y felices." onclick="selectParkActivity(this, 'Correr. Corremos por el césped sintiéndonos libres y felices.')">
-                <span class="item-icon" aria-hidden="true">🏃‍♂️</span>
-                <span>Correr</span>
-            </button>
-            <button type="button" class="item-card" aria-pressed="false" aria-label="Jugar al fútbol. Pateamos la pelota con los amigos." onclick="selectParkActivity(this, 'Jugar al fútbol. Pateamos la pelota con los amigos.')">
-                <span class="item-icon" aria-hidden="true">⚽</span>
-                <span>Jugar al fútbol</span>
-            </button>
-            <button type="button" class="item-card" aria-pressed="false" aria-label="Volar barrilete. Hacemos volar el barrilete alto en el cielo." onclick="selectParkActivity(this, 'Volar barrilete. Hacemos volar el barrilete alto en el cielo.')">
-                <span class="item-icon" aria-hidden="true">🪁</span>
-                <span>Volar barrilete</span>
-            </button>
-            <button type="button" class="item-card" aria-pressed="false" aria-label="Ver pajaritos. Miramos a los pajaritos volar y cantar." onclick="selectParkActivity(this, 'Ver pajaritos. Miramos a los pajaritos volar y cantar.')">
-                <span class="item-icon" aria-hidden="true">🐦</span>
-                <span>Ver pajaritos</span>
-            </button>
-            <button type="button" class="item-card" aria-pressed="false" aria-label="Caminar por la plaza. Caminamos tranquilos por la plaza y miramos lo que hay alrededor." onclick="selectParkActivity(this, 'Caminar por la plaza. Caminamos tranquilos por la plaza y miramos lo que hay alrededor.')">
-                <span class="item-icon" aria-hidden="true">🌲</span>
-                <span>Caminar por la plaza</span>
-            </button>
-            <button type="button" class="item-card" aria-pressed="false" aria-label="Pasear por la rambla. Paseamos por la rambla y miramos el paisaje." onclick="selectParkActivity(this, 'Pasear por la rambla. Paseamos por la rambla y miramos el paisaje.')">
-                <span class="item-icon" aria-hidden="true">🌊</span>
-                <span>Pasear por la rambla</span>
-            </button>
-            <button type="button" class="item-card" aria-pressed="false" aria-label="Jugar en el patio. Jugamos en el patio al aire libre." onclick="selectParkActivity(this, 'Jugar en el patio. Jugamos en el patio al aire libre.')">
-                <span class="item-icon" aria-hidden="true">🏡</span>
-                <span>Jugar en el patio</span>
-            </button>
-            <button type="button" class="item-card" aria-pressed="false" aria-label="Bailar con música. Escuchamos música y nos movemos a nuestro ritmo." onclick="selectParkActivity(this, 'Bailar con música. Escuchamos música y nos movemos a nuestro ritmo.')">
-                <span class="item-icon" aria-hidden="true">💃</span>
-                <span>Bailar con música</span>
-            </button>
-            <button type="button" class="item-card" aria-pressed="false" aria-label="Mirar las nubes. Miramos las formas de las nubes en el cielo." onclick="selectParkActivity(this, 'Mirar las nubes. Miramos las formas de las nubes en el cielo.')">
-                <span class="item-icon" aria-hidden="true">☁️</span>
-                <span>Mirar las nubes</span>
-            </button>
-            <button type="button" class="item-card" aria-pressed="false" aria-label="Armar un rompecabezas. Buscamos las piezas y armamos el rompecabezas." onclick="selectParkActivity(this, 'Armar un rompecabezas. Buscamos las piezas y armamos el rompecabezas.')">
-                <span class="item-icon" aria-hidden="true">🧩</span>
-                <span>Armar un rompecabezas</span>
-            </button>
-            <button type="button" class="item-card" aria-pressed="false" aria-label="Dibujar o pintar. Elegimos colores y dibujamos o pintamos." onclick="selectParkActivity(this, 'Dibujar o pintar. Elegimos colores y dibujamos o pintamos.')">
-                <span class="item-icon" aria-hidden="true">🖍️</span>
-                <span>Dibujar o pintar</span>
-            </button>
-            <button type="button" class="item-card" aria-pressed="false" aria-label="Cuidar un peluche o muñeco. Cuidamos y acompañamos a un peluche o muñeco." onclick="selectParkActivity(this, 'Cuidar un peluche o muñeco. Cuidamos y acompañamos a un peluche o muñeco.')">
-                <span class="item-icon" aria-hidden="true">🧸</span>
-                <span>Cuidar un peluche o muñeco</span>
-            </button>
-            <button type="button" class="item-card" aria-pressed="false" aria-label="Jugar a las casitas. Jugamos a las casitas inventando historias." onclick="selectParkActivity(this, 'Jugar a las casitas. Jugamos a las casitas inventando historias.')">
-                <span class="item-icon" aria-hidden="true">🏠</span>
-                <span>Jugar a las casitas</span>
-            </button>
-            <button type="button" class="item-card" aria-pressed="false" aria-label="Acomodar juguetes por color o tamaño. Ordenamos y acomodamos juguetes por color o tamaño." onclick="selectParkActivity(this, 'Acomodar juguetes por color o tamaño. Ordenamos y acomodamos juguetes por color o tamaño.')">
-                <span class="item-icon" aria-hidden="true">📦</span>
-                <span>Acomodar juguetes por color o tamaño</span>
-            </button>
-            <button type="button" class="item-card" aria-pressed="false" aria-label="Modelar con plastilina o masa. Amasamos y creamos figuras con plastilina o masa." onclick="selectParkActivity(this, 'Modelar con plastilina o masa. Amasamos y creamos figuras con plastilina o masa.')">
-                <span class="item-icon" aria-hidden="true">🫙</span>
-                <span>Modelar con plastilina o masa</span>
-            </button>
-            <button type="button" class="item-card" aria-pressed="false" aria-label="Armar bloques o torres. Apilamos piezas y armamos bloques o torres." onclick="selectParkActivity(this, 'Armar bloques o torres. Apilamos piezas y armamos bloques o torres.')">
-                <span class="item-icon" aria-hidden="true">🗼</span>
-                <span>Armar bloques o torres</span>
-            </button>
-            <button type="button" class="item-card" aria-pressed="false" aria-label="Pegar calcomanías. Elegimos y pegamos calcomanías en la hoja." onclick="selectParkActivity(this, 'Pegar calcomanías. Elegimos y pegamos calcomanías en la hoja.')">
-                <span class="item-icon" aria-hidden="true">✨</span>
-                <span>Pegar calcomanías</span>
-            </button>
-            <button type="button" class="item-card" aria-pressed="false" aria-label="Jugar con agua o arena. Jugamos y exploramos con agua o arena." onclick="selectParkActivity(this, 'Jugar con agua o arena. Jugamos y exploramos con agua o arena.')">
-                <span class="item-icon" aria-hidden="true">🪣</span>
-                <span>Jugar con agua o arena</span>
-            </button>
-            <button type="button" class="item-card" aria-pressed="false" aria-label="Mirar un libro de imágenes o cuentos cortos. Miramos un libro de imágenes o cuentos cortos." onclick="selectParkActivity(this, 'Mirar un libro de imágenes o cuentos cortos. Miramos un libro de imágenes o cuentos cortos.')">
-                <span class="item-icon" aria-hidden="true">📘</span>
-                <span>Mirar un libro de imágenes o cuentos cortos</span>
-            </button>
-            <button type="button" class="item-card" aria-pressed="false" aria-label="Observar bichitos o plantas. Observamos con cuidado bichitos o plantas." onclick="selectParkActivity(this, 'Observar bichitos o plantas. Observamos con cuidado bichitos o plantas.')">
-                <span class="item-icon" aria-hidden="true">🐞</span>
-                <span>Observar bichitos o plantas</span>
-            </button>
-        </div>
-        <div class="section-footer-up">
-            <button type="button" class="back-btn back-btn--up" onclick="returnToCommTop(this)" aria-label="Subir. Vamos arriba en esta pantalla sin salir de aquí.">
-                <span aria-hidden="true">⬆</span> Subir
-            </button>
-        </div>
-    </section>
-
-    <section id="colorsLearnView" class="view-section" tabindex="-1" aria-labelledby="colorsLearnHeading">
-        <div class="view-header">
-            <div>
-                <h2 id="colorsLearnHeading">Aprender</h2>
-                <p class="section-subtitle">Toca cada elemento para explorar y escuchar.</p>
-            </div>
-        </div>
-        <div class="category-selector" role="group" aria-label="Elegir categoría de aprendizaje">
-            <button type="button" class="cat-btn active-cat" aria-pressed="true" onclick="switchLearnTab('abecedario', event)" aria-label="Abecedario. Vamos a aprender las letras del abecedario.">🔤 Abecedario</button>
-            <button type="button" class="cat-btn" aria-pressed="false" onclick="switchLearnTab('dibujar', event)" aria-label="Letras. Vamos a aprender a escribir las letras.">✍️ Letras</button>
-            <button type="button" class="cat-btn" aria-pressed="false" onclick="switchLearnTab('colores', event)" aria-label="Colores. Vamos a aprender los colores.">🎨 Colores</button>
-            <button type="button" class="cat-btn" aria-pressed="false" onclick="switchLearnTab('transporte', event)" aria-label="Transportes. Vamos a conocer los medios de transporte.">🚗 Transportes</button>
-            <button type="button" class="cat-btn" aria-pressed="false" onclick="switchLearnTab('dinosaurios', event)" aria-label="Dinosaurios. Vamos a conocer los dinosaurios.">🦕 Dinosaurios</button>
-            <button type="button" class="cat-btn" aria-pressed="false" onclick="switchLearnTab('numeros', event)" aria-label="Números. Vamos a aprender los números del 1 al 100.">💯 Números</button>
-            <button type="button" class="cat-btn" aria-pressed="false" onclick="switchLearnTab('sumar', event)" aria-label="Sumar. Vamos a practicar sumas.">➕ Sumar</button>
-        </div>
-        <div id="learnGridContainer">
-            <div class="items-grid" id="learnGrid"></div>
-        </div>
-        <div id="learnDrawPanel" style="display: none;">
+        <section id="colorsLearnView" class="view-section" tabindex="-1" aria-labelledby="colorsLearnHeading">
             <div class="view-header">
                 <div>
-                    <h3 style="color: #FFFFFF;">Aprendo a escribir las letras</h3>
+                    <h2 id="colorsLearnHeading">Aprender</h2>
+                    <p class="section-subtitle">Toca cada elemento para explorar y escuchar.</p>
                 </div>
             </div>
-            <div class="draw-section">
-                <div class="canvas-container">
-                    <div class="guide-letter" id="guideLetter" aria-hidden="true"></div>
-                    <canvas id="drawCanvas" aria-label="Área para escribir la letra"></canvas>
-                </div>
-                <div class="draw-controls">
-                    <button type="button" class="draw-btn erase" onclick="clearCanvas()" aria-label="Borrar">🗑️ Borrar</button>
-                </div>
-                <div id="drawFeedback" class="feedback-banner" role="status" aria-live="polite" style="display: none !important;"></div>
+            <div class="category-selector" role="group" aria-label="Elegir categoría de aprendizaje">
+                <button type="button" class="cat-btn active-cat" aria-pressed="true" onclick="switchLearnTab('abecedario', event)" aria-label="Abecedario. Vamos a aprender las letras del abecedario.">🔤 Abecedario</button>
+                <button type="button" class="cat-btn" aria-pressed="false" onclick="switchLearnTab('dibujar', event)" aria-label="Letras. Vamos a aprender a escribir las letras.">✍️ Letras</button>
+                <button type="button" class="cat-btn" aria-pressed="false" onclick="switchLearnTab('colores', event)" aria-label="Colores. Vamos a aprender los colores.">🎨 Colores</button>
+                <button type="button" class="cat-btn" aria-pressed="false" onclick="switchLearnTab('transporte', event)" aria-label="Transportes. Vamos a conocer los medios de transporte.">🚗 Transportes</button>
+                <button type="button" class="cat-btn" aria-pressed="false" onclick="switchLearnTab('dinosaurios', event)" aria-label="Dinosaurios. Vamos a conocer los dinosaurios.">🦕 Dinosaurios</button>
+                <button type="button" class="cat-btn" aria-pressed="false" onclick="switchLearnTab('numeros', event)" aria-label="Números. Vamos a aprender los números del 1 al 100.">💯 Números</button>
+                <button type="button" class="cat-btn" aria-pressed="false" onclick="switchLearnTab('sumar', event)" aria-label="Sumar. Vamos a practicar sumas.">➕ Sumar</button>
             </div>
-        </div>
-        <div id="numbersLearnPanel" style="display: none;">
-            <div class="view-header"><div><h3>Números del 1 al 100</h3><p class="section-subtitle">Toca cualquier número para escucharlo.</p></div></div>
-            <div class="numbers-grid-100" id="numbersGrid100" role="group" aria-label="Números del 1 al 100"></div>
-        </div>
-        <div id="sumLearnPanel" style="display: none;">
-            <button type="button" class="sum-card-box" id="sumCardBox" onclick="speakCurrentSum()" aria-label="Tarjeta de suma">
-                <span class="sum-equation-row">
-                    <span class="sum-group-panel">
-                        <span class="sum-group-items" id="sumGroupA" aria-hidden="true"></span>
-                        <span class="sum-group-caption" id="sumLabelA"></span>
+            <div id="learnGridContainer">
+                <div class="items-grid" id="learnGrid"></div>
+            </div>
+            <div id="learnDrawPanel" style="display: none;">
+                <div class="view-header">
+                    <div>
+                        <h3 style="color: #FFFFFF;">Aprendo a escribir las letras</h3>
+                    </div>
+                </div>
+                <div class="draw-section">
+                    <div class="canvas-container">
+                        <div class="guide-letter" id="guideLetter" aria-hidden="true"></div>
+                        <canvas id="drawCanvas" aria-label="Área para escribir la letra"></canvas>
+                    </div>
+                    <div class="draw-controls">
+                        <button type="button" class="draw-btn erase" onclick="clearCanvas()" aria-label="Borrar">🗑️ Borrar</button>
+                    </div>
+                    <div id="drawFeedback" class="feedback-banner" role="status" aria-live="polite" style="display: none !important;"></div>
+                </div>
+            </div>
+            <div id="numbersLearnPanel" style="display: none;">
+                <div class="view-header"><div><h3>Números del 1 al 100</h3><p class="section-subtitle">Toca cualquier número para escucharlo.</p></div></div>
+                <div class="numbers-grid-100" id="numbersGrid100" role="group" aria-label="Números del 1 al 100"></div>
+            </div>
+            <div id="sumLearnPanel" style="display: none;">
+                <button type="button" class="sum-card-box" id="sumCardBox" onclick="speakCurrentSum()" aria-label="Tarjeta de suma">
+                    <span class="sum-equation-row">
+                        <span class="sum-group-panel">
+                            <span class="sum-group-items" id="sumGroupA" aria-hidden="true"></span>
+                            <span class="sum-group-caption" id="sumLabelA"></span>
+                        </span>
+                        <span class="sum-operator" aria-hidden="true">+</span>
+                        <span class="sum-group-panel">
+                            <span class="sum-group-items" id="sumGroupB" aria-hidden="true"></span>
+                            <span class="sum-group-caption" id="sumLabelB"></span>
+                        </span>
+                        <span class="sum-operator" aria-hidden="true">=</span>
+                        <span class="sum-result-slot" id="sumResultSlot">
+                            <span class="sum-result-number" id="sumResultNum">?</span>
+                        </span>
                     </span>
-                    <span class="sum-operator" aria-hidden="true">+</span>
-                    <span class="sum-group-panel">
-                        <span class="sum-group-items" id="sumGroupB" aria-hidden="true"></span>
-                        <span class="sum-group-caption" id="sumLabelB"></span>
-                    </span>
-                    <span class="sum-operator" aria-hidden="true">=</span>
-                    <span class="sum-result-slot" id="sumResultSlot">
-                        <span class="sum-result-number" id="sumResultNum">?</span>
-                    </span>
-                </span>
-            </button>
+                </button>
 
-            <div class="sum-numbers-section">
-                <p class="sum-direct-label" id="sumPadLabel">Toca el número correcto:</p>
-                <div class="sum-number-pad" id="sumNumberPad" role="group" aria-label="Números del 1 al 10"></div>
+                <div class="sum-numbers-section">
+                    <p class="sum-direct-label" id="sumPadLabel">Toca el número correcto:</p>
+                    <div class="sum-number-pad" id="sumNumberPad" role="group" aria-label="Números del 1 al 10"></div>
 
-                <div class="sum-wrong-readout" id="sumWrongReadout" role="status" aria-live="polite">
-                    <span class="sum-wrong-number-badge" id="sumWrongNumberBadge"></span>
-                    <p class="sum-wrong-text" id="sumWrongText"></p>
+                    <div class="sum-wrong-readout" id="sumWrongReadout" role="status" aria-live="polite">
+                        <span class="sum-wrong-number-badge" id="sumWrongNumberBadge"></span>
+                        <p class="sum-wrong-text" id="sumWrongText"></p>
+                    </div>
                 </div>
             </div>
-        </div>
-        <div id="colorLearnBanner" class="feedback-banner" role="status" aria-live="polite" style="display: none !important;"></div>
-        <div class="section-footer-up">
-            <button type="button" class="back-btn back-btn--up" onclick="returnToCommTop(this)" aria-label="Subir. Vamos arriba en esta pantalla sin salir de aquí.">
-                <span aria-hidden="true">⬆</span> Subir
-            </button>
-        </div>
-    </section>
-
-    <section id="animalsView" class="view-section" tabindex="-1" aria-labelledby="animalsHeading">
-        <div class="view-header">
-            <div>
-                <h2 id="animalsHeading">Mundo animal</h2>
-                <p class="section-subtitle">Explora animales y sus características.</p>
+            <div id="colorLearnBanner" class="feedback-banner" role="status" aria-live="polite" style="display: none !important;"></div>
+            <div class="section-footer-up">
+                <button type="button" class="back-btn back-btn--up" onclick="returnToCommTop(this)" aria-label="Subir. Vamos arriba en esta pantalla sin salir de aquí.">
+                    <span aria-hidden="true">⬆</span> Subir
+                </button>
             </div>
-        </div>
-        <div class="items-grid" id="animalsGrid"></div>
-        <div id="animalBanner" class="feedback-banner" role="status" aria-live="polite" style="display: none !important;"></div>
-        <div class="section-footer-up">
-            <button type="button" class="back-btn back-btn--up" onclick="returnToCommTop(this)" aria-label="Subir. Vamos arriba en esta pantalla sin salir de aquí.">
-                <span aria-hidden="true">⬆</span> Subir
-            </button>
-        </div>
-    </section>
+        </section>
 
-    <section id="foodView" class="view-section" tabindex="-1" aria-labelledby="foodHeading">
-        <div class="view-header">
-            <div>
-                <h2 id="foodHeading">Frutas, verduras, carnes y alimentos</h2>
-                <p class="section-subtitle">Toca un alimento para nombrarlo y aprender.</p>
+        <section id="animalsView" class="view-section" tabindex="-1" aria-labelledby="animalsHeading">
+            <div class="view-header">
+                <div>
+                    <h2 id="animalsHeading">Mundo animal</h2>
+                    <p class="section-subtitle">Explora animales y sus características.</p>
+                </div>
             </div>
-        </div>
-        <div class="category-selector" role="group" aria-label="Elegir categoría de alimentos">
-            <button type="button" class="cat-btn active-cat" aria-pressed="true" onclick="filterFood('fruta', event)" aria-label="Frutas. Vamos a conocer las frutas.">Frutas</button>
-            <button type="button" class="cat-btn" aria-pressed="false" onclick="filterFood('verdura', event)" aria-label="Verduras. Vamos a conocer las verduras.">Verduras</button>
-            <button type="button" class="cat-btn" aria-pressed="false" onclick="filterFood('carne', event)" aria-label="Carnes. Vamos a conocer las carnes.">Carnes</button>
-            <button type="button" class="cat-btn" aria-pressed="false" onclick="filterFood('pescado', event)" aria-label="Pescado. Vamos a conocer el pescado y los mariscos.">Pescado</button>
-            <button type="button" class="cat-btn" aria-pressed="false" onclick="filterFood('comida', event)" aria-label="Platos. Vamos a conocer los platos y bebidas.">Platos</button>
-        </div>
-        <div class="items-grid" id="foodGrid"></div>
-        <div id="foodBanner" class="feedback-banner" role="status" aria-live="polite" style="display: none !important;"></div>
-        <div class="section-footer-up">
-            <button type="button" class="back-btn back-btn--up" onclick="returnToCommTop(this)" aria-label="Subir. Vamos arriba en esta pantalla sin salir de aquí.">
-                <span aria-hidden="true">⬆</span> Subir
-            </button>
-        </div>
-    </section>
-
-    <section id="gameView" class="view-section" tabindex="-1" aria-labelledby="gameHeading">
-        <div class="view-header">
-            <div>
-                <h2 id="gameHeading">Juegos y retos avanzados</h2>
-                <p class="section-subtitle">Pon a prueba tu agilidad visual con mayor dificultad.</p>
+            <div class="items-grid" id="animalsGrid"></div>
+            <div id="animalBanner" class="feedback-banner" role="status" aria-live="polite" style="display: none !important;"></div>
+            <div class="section-footer-up">
+                <button type="button" class="back-btn back-btn--up" onclick="returnToCommTop(this)" aria-label="Subir. Vamos arriba en esta pantalla sin salir de aquí.">
+                    <span aria-hidden="true">⬆</span> Subir
+                </button>
             </div>
-        </div>
-        <div class="category-selector" role="group" aria-label="Elegir tipo de juego">
-            <button type="button" class="cat-btn active-cat" id="gtab-colors" aria-pressed="true" onclick="switchGameTab('colors', event)" aria-label="1. Colores. Vamos a jugar con colores y formas.">1. Colores</button>
-            <button type="button" class="cat-btn" id="gtab-memory" aria-pressed="false" onclick="switchGameTab('memory', event)" aria-label="2. Memoria. Vamos a jugar a recordar animales.">2. Memoria</button>
-            <button type="button" class="cat-btn" id="gtab-series" aria-pressed="false" onclick="switchGameTab('series', event)" aria-label="3. Series. Vamos a completar las series.">3. Series</button>
-            <button type="button" class="cat-btn" id="gtab-find" aria-pressed="false" onclick="switchGameTab('find', event)" aria-label="4. Buscar. Vamos a buscar al animal escondido.">4. Buscar</button>
-            <button type="button" class="cat-btn" id="gtab-pairs" aria-pressed="false" onclick="switchGameTab('pairs', event)" aria-label="5. Pares. Vamos a encontrar los pares iguales.">5. Pares</button>
-        </div>
+        </section>
 
-        <div id="panel-colors" class="game-panel active-game">
-            <h3 id="targetPrompt" class="game-prompt">Toca la figura: Círculo Rojo</h3>
-            <div class="color-options" id="vividColorOptions"></div>
-            <p id="gameFeedback" class="game-feedback-text" role="status" aria-live="polite"></p>
-        </div>
-
-        <div id="panel-memory" class="game-panel">
-            <h3 id="memoryPrompt" class="game-prompt">Memoriza estos animales</h3>
-            <div class="sequence-board" id="memoryBoard"></div>
-            <div id="memoryActionArea" style="display: flex; gap: 14px; justify-content: center; align-items: center; flex-wrap: wrap;">
-                <button type="button" class="btn-control active" onclick="hideTwoAnimals()" aria-label="Esconder animal. Vamos a esconder un animal.">🙈 Esconder</button>
+        <section id="foodView" class="view-section" tabindex="-1" aria-labelledby="foodHeading">
+            <div class="view-header">
+                <div>
+                    <h2 id="foodHeading">Frutas, verduras, carnes y alimentos</h2>
+                    <p class="section-subtitle">Toca un alimento para nombrarlo y aprender.</p>
+                </div>
             </div>
-            <div class="choice-row" id="memoryChoices" style="display: none;"></div>
-            <p id="memoryFeedback" class="game-feedback-text" role="status" aria-live="polite"></p>
-        </div>
-
-        <div id="panel-series" class="game-panel">
-            <h3 id="seriesPrompt" class="game-prompt">¿Qué elemento continúa la serie?</h3>
-            <div class="sequence-board" id="seriesBoard"></div>
-            <div class="choice-row" id="seriesChoices"></div>
-            <p id="seriesFeedback" class="game-feedback-text" role="status" aria-live="polite"></p>
-        </div>
-
-        <div id="panel-find" class="game-panel">
-            <h3 id="findPrompt" class="game-prompt">¿Dónde está el animal?</h3>
-            <div class="find-grid" id="findGrid"></div>
-            <p id="findFeedback" class="game-feedback-text" role="status" aria-live="polite"></p>
-        </div>
-
-        <div id="panel-pairs" class="game-panel">
-            <h3 id="pairsPrompt" class="game-prompt"></h3>
-            <div class="pairs-grid" id="pairsGrid" role="group" aria-label="Tablero de pares"></div>
-            <p id="pairsFeedback" class="game-feedback-text" role="status" aria-live="polite"></p>
-        </div>
-
-        <div class="section-footer-up">
-            <button type="button" class="back-btn back-btn--up" onclick="returnToCommTop(this)" aria-label="Subir. Vamos arriba en esta pantalla sin salir de aquí.">
-                <span aria-hidden="true">⬆</span> Subir
-            </button>
-        </div>
-    </section>
-
-    <section id="emotionView" class="view-section" tabindex="-1" aria-labelledby="emotionHeading">
-        <div class="view-header">
-            <div>
-                <h2 id="emotionHeading">¿Cómo me siento hoy?</h2>
-                <p class="section-subtitle">Toca una tarjeta sobre cómo te sientes hoy para nombrarlo y pedir ayuda.</p>
+            <div class="category-selector" role="group" aria-label="Elegir categoría de alimentos">
+                <button type="button" class="cat-btn active-cat" aria-pressed="true" onclick="filterFood('fruta', event)" aria-label="Frutas. Vamos a conocer las frutas.">Frutas</button>
+                <button type="button" class="cat-btn" aria-pressed="false" onclick="filterFood('verdura', event)" aria-label="Verduras. Vamos a conocer las verduras.">Verduras</button>
+                <button type="button" class="cat-btn" aria-pressed="false" onclick="filterFood('carne', event)" aria-label="Carnes. Vamos a conocer las carnes.">Carnes</button>
+                <button type="button" class="cat-btn" aria-pressed="false" onclick="filterFood('pescado', event)" aria-label="Pescado. Vamos a conocer el pescado y los mariscos.">Pescado</button>
+                <button type="button" class="cat-btn" aria-pressed="false" onclick="filterFood('comida', event)" aria-label="Platos. Vamos a conocer los platos y bebidas.">Platos</button>
             </div>
-        </div>
-        <div class="items-grid" role="group" aria-label="Emociones de hoy">
-            <button type="button" class="item-card" data-emotion="contento" aria-pressed="false" aria-label="Contento. Hoy me siento contento." onclick="selectEmotion('Hoy me siento contento. Si quiero compartirlo o jugar, puedo avisar.', this, 'contento')">
-                <span class="item-icon" aria-hidden="true">😄</span>
-                <span>Contento</span>
-            </button>
-            <button type="button" class="item-card" data-emotion="tranquilo" aria-pressed="false" aria-label="Tranquilo. Hoy me siento tranquilo." onclick="selectEmotion('Hoy me siento tranquilo. Si necesito seguir en calma, puedo pedir ayuda.', this, 'tranquilo')">
-                <span class="item-icon" aria-hidden="true">😌</span>
-                <span>Tranquilo</span>
-            </button>
-            <button type="button" class="item-card" data-emotion="cansado" aria-pressed="false" aria-label="Cansado. Hoy me siento cansado." onclick="selectEmotion('Hoy me siento cansado. Necesito descansar y puedo pedir ayuda.', this, 'cansado')">
-                <span class="item-icon" aria-hidden="true">😮‍💨</span>
-                <span>Cansado</span>
-            </button>
-            <button type="button" class="item-card" data-emotion="enojado" aria-pressed="false" aria-label="Enojado. Hoy me siento enojado." onclick="selectEmotion('Hoy me siento enojado. Algo me molestó y puedo pedir ayuda para calmarme.', this, 'enojado')">
-                <span class="item-icon" aria-hidden="true">😠</span>
-                <span>Enojado</span>
-            </button>
-            <button type="button" class="item-card" data-emotion="triste" aria-pressed="false" aria-label="Triste. Hoy me siento triste." onclick="selectEmotion('Hoy me siento triste. Necesito un abrazo y puedo pedir ayuda.', this, 'triste')">
-                <span class="item-icon" aria-hidden="true">😢</span>
-                <span>Triste</span>
-            </button>
-            <button type="button" class="item-card" data-emotion="asustado" aria-pressed="false" aria-label="Asustado. Hoy me siento asustado." onclick="selectEmotion('Hoy me siento asustado. Algo me da miedo y puedo pedir ayuda.', this, 'asustado')">
-                <span class="item-icon" aria-hidden="true">😨</span>
-                <span>Asustado</span>
-            </button>
-            <button type="button" class="item-card" data-emotion="sorprendido" aria-pressed="false" aria-label="Sorprendido. Hoy me siento sorprendido." onclick="selectEmotion('Hoy me siento sorprendido. Pasó algo inesperado y puedo pedir ayuda o contar qué pasó.', this, 'sorprendido')">
-                <span class="item-icon" aria-hidden="true">😲</span>
-                <span>Sorprendido</span>
-            </button>
-            <button type="button" class="item-card" data-emotion="aburrido" aria-pressed="false" aria-label="Aburrido. Hoy me siento aburrido." onclick="selectEmotion('Hoy me siento aburrido. No sé qué hacer y puedo pedir ayuda para buscar un juego.', this, 'aburrido')">
-                <span class="item-icon" aria-hidden="true">😑</span>
-                <span>Aburrido</span>
-            </button>
-            <button type="button" class="item-card" data-emotion="nervioso" aria-pressed="false" aria-label="Nervioso. Hoy me siento nervioso." onclick="selectEmotion('Hoy me siento nervioso. Todo está bien, vamos despacito juntos.', this, 'nervioso')">
-                <span class="item-icon" aria-hidden="true">😬</span>
-                <span>Nervioso</span>
-            </button>
-        </div>
+            <div class="items-grid" id="foodGrid"></div>
+            <div id="foodBanner" class="feedback-banner" role="status" aria-live="polite" style="display: none !important;"></div>
+            <div class="section-footer-up">
+                <button type="button" class="back-btn back-btn--up" onclick="returnToCommTop(this)" aria-label="Subir. Vamos arriba en esta pantalla sin salir de aquí.">
+                    <span aria-hidden="true">⬆</span> Subir
+                </button>
+            </div>
+        </section>
 
-        <div class="section-footer-up">
-            <button type="button" class="back-btn back-btn--up" onclick="returnToCommTop(this)" aria-label="Subir. Vamos arriba en esta pantalla sin salir de aquí.">
-                <span aria-hidden="true">⬆</span> Subir
-            </button>
-        </div>
-    </section>
+        <section id="gameView" class="view-section" tabindex="-1" aria-labelledby="gameHeading">
+            <div class="view-header">
+                <div>
+                    <h2 id="gameHeading">Juegos y retos avanzados</h2>
+                    <p class="section-subtitle">Pon a prueba tu agilidad visual con mayor dificultad.</p>
+                </div>
+            </div>
+            <div class="category-selector" role="group" aria-label="Elegir tipo de juego">
+                <button type="button" class="cat-btn active-cat" id="gtab-colors" aria-pressed="true" onclick="switchGameTab('colors', event)" aria-label="1. Colores. Vamos a jugar con colores y formas.">1. Colores</button>
+                <button type="button" class="cat-btn" id="gtab-memory" aria-pressed="false" onclick="switchGameTab('memory', event)" aria-label="2. Memoria. Vamos a jugar a recordar animales.">2. Memoria</button>
+                <button type="button" class="cat-btn" id="gtab-series" aria-pressed="false" onclick="switchGameTab('series', event)" aria-label="3. Series. Vamos a completar las series.">3. Series</button>
+                <button type="button" class="cat-btn" id="gtab-find" aria-pressed="false" onclick="switchGameTab('find', event)" aria-label="4. Buscar. Vamos a buscar al animal escondido.">4. Buscar</button>
+                <button type="button" class="cat-btn" id="gtab-pairs" aria-pressed="false" onclick="switchGameTab('pairs', event)" aria-label="5. Pares. Vamos a encontrar los pares iguales.">5. Pares</button>
+            </div>
+
+            <div id="panel-colors" class="game-panel active-game">
+                <h3 id="targetPrompt" class="game-prompt">Toca la figura: Círculo Rojo</h3>
+                <div class="color-options" id="vividColorOptions"></div>
+                <p id="gameFeedback" class="game-feedback-text" role="status" aria-live="polite"></p>
+            </div>
+
+            <div id="panel-memory" class="game-panel">
+                <h3 id="memoryPrompt" class="game-prompt">Memoriza estos animales</h3>
+                <div class="sequence-board" id="memoryBoard"></div>
+                <div id="memoryActionArea" style="display: flex; gap: 14px; justify-content: center; align-items: center; flex-wrap: wrap;">
+                    <button type="button" class="btn-control active" onclick="hideTwoAnimals()" aria-label="Esconder animal. Vamos a esconder un animal.">🙈 Esconder</button>
+                </div>
+                <div class="choice-row" id="memoryChoices" style="display: none;"></div>
+                <p id="memoryFeedback" class="game-feedback-text" role="status" aria-live="polite"></p>
+            </div>
+
+            <div id="panel-series" class="game-panel">
+                <h3 id="seriesPrompt" class="game-prompt">¿Qué elemento continúa la serie?</h3>
+                <div class="sequence-board" id="seriesBoard"></div>
+                <div class="choice-row" id="seriesChoices"></div>
+                <p id="seriesFeedback" class="game-feedback-text" role="status" aria-live="polite"></p>
+            </div>
+
+            <div id="panel-find" class="game-panel">
+                <h3 id="findPrompt" class="game-prompt">¿Dónde está el animal?</h3>
+                <div class="find-grid" id="findGrid"></div>
+                <p id="findFeedback" class="game-feedback-text" role="status" aria-live="polite"></p>
+            </div>
+
+            <div id="panel-pairs" class="game-panel">
+                <h3 id="pairsPrompt" class="game-prompt">Selecciona los pares correspondientes</h3>
+                <div class="pairs-grid" id="pairsGrid" role="group" aria-label="Tablero de pares"></div>
+                <p id="pairsFeedback" class="game-feedback-text" role="status" aria-live="polite"></p>
+            </div>
+            <div class="section-footer-up">
+                <button type="button" class="back-btn back-btn--up" onclick="returnToCommTop(this)" aria-label="Subir. Vamos arriba en esta pantalla sin salir de aquí.">
+                    <span aria-hidden="true">⬆</span> Subir
+                </button>
+            </div>
+        </section>
+
+        <section id="emotionView" class="view-section" tabindex="-1" aria-labelledby="emotionHeading">
+            <div class="view-header">
+                <div>
+                    <h2 id="emotionHeading">¿Cómo me siento hoy?</h2>
+                    <p class="section-subtitle">Toca una tarjeta sobre cómo te sientes hoy para nombrarlo y pedir ayuda.</p>
+                </div>
+            </div>
+            <div class="items-grid" role="group" aria-label="Emociones de hoy">
+                <button type="button" class="item-card" data-emotion="contento" aria-pressed="false" aria-label="Contento. Hoy me siento contento." onclick="selectEmotion('Hoy me siento contento. Si quiero compartirlo o jugar, puedo avisar.', this, 'contento')">
+                    <span class="item-icon" aria-hidden="true">😄</span>
+                    <span>Contento</span>
+                </button>
+                <button type="button" class="item-card" data-emotion="tranquilo" aria-pressed="false" aria-label="Tranquilo. Hoy me siento tranquilo." onclick="selectEmotion('Hoy me siento tranquilo. Si necesito seguir en calma, puedo pedir ayuda.', this, 'tranquilo')">
+                    <span class="item-icon" aria-hidden="true">😌</span>
+                    <span>Tranquilo</span>
+                </button>
+                <button type="button" class="item-card" data-emotion="cansado" aria-pressed="false" aria-label="Cansado. Hoy me siento cansado." onclick="selectEmotion('Hoy me siento cansado. Necesito descansar y puedo pedir ayuda.', this, 'cansado')">
+                    <span class="item-icon" aria-hidden="true">😮‍💨</span>
+                    <span>Cansado</span>
+                </button>
+                <button type="button" class="item-card" data-emotion="enojado" aria-pressed="false" aria-label="Enojado. Hoy me siento enojado." onclick="selectEmotion('Hoy me siento enojado. Algo me molestó y puedo pedir ayuda para calmarme.', this, 'enojado')">
+                    <span class="item-icon" aria-hidden="true">😠</span>
+                    <span>Enojado</span>
+                </button>
+                <button type="button" class="item-card" data-emotion="triste" aria-pressed="false" aria-label="Triste. Hoy me siento triste." onclick="selectEmotion('Hoy me siento triste. Necesito un abrazo y puedo pedir ayuda.', this, 'triste')">
+                    <span class="item-icon" aria-hidden="true">😢</span>
+                    <span>Triste</span>
+                </button>
+                <button type="button" class="item-card" data-emotion="asustado" aria-pressed="false" aria-label="Asustado. Hoy me siento asustado." onclick="selectEmotion('Hoy me siento asustado. Algo me da miedo y puedo pedir ayuda.', this, 'asustado')">
+                    <span class="item-icon" aria-hidden="true">😨</span>
+                    <span>Asustado</span>
+                </button>
+                <button type="button" class="item-card" data-emotion="sorprendido" aria-pressed="false" aria-label="Sorprendido. Hoy me siento sorprendido." onclick="selectEmotion('Hoy me siento sorprendido. Pasó algo inesperado y puedo pedir ayuda o contar qué pasó.', this, 'sorprendido')">
+                    <span class="item-icon" aria-hidden="true">😲</span>
+                    <span>Sorprendido</span>
+                </button>
+                <button type="button" class="item-card" data-emotion="aburrido" aria-pressed="false" aria-label="Aburrido. Hoy me siento aburrido." onclick="selectEmotion('Hoy me siento aburrido. No sé qué hacer y puedo pedir ayuda para buscar un juego.', this, 'aburrido')">
+                    <span class="item-icon" aria-hidden="true">😑</span>
+                    <span>Aburrido</span>
+                </button>
+                <button type="button" class="item-card" data-emotion="nervioso" aria-pressed="false" aria-label="Nervioso. Hoy me siento nervioso." onclick="selectEmotion('Hoy me siento nervioso. Todo está bien, vamos despacito juntos.', this, 'nervioso')">
+                    <span class="item-icon" aria-hidden="true">😬</span>
+                    <span>Nervioso</span>
+                </button>
+            </div>
+
+            <div class="section-footer-up">
+                <button type="button" class="back-btn back-btn--up" onclick="returnToCommTop(this)" aria-label="Subir. Vamos arriba en esta pantalla sin salir de aquí.">
+                    <span aria-hidden="true">⬆</span> Subir
+                </button>
+            </div>
+        </section>
+    </main>
 
     <footer class="app-footer">
         Desarrollado por Graciela Viera
@@ -4577,7 +4587,7 @@
             pairsMatchedCount = 0;
             pairsLocked = false;
 
-            if (promptEl) promptEl.innerText = '';
+            if (promptEl) promptEl.innerText = 'Selecciona los pares correspondientes';
             grid.innerHTML = '';
 
             pairsCards.forEach((cardData, idx) => {
@@ -4621,184 +4631,160 @@
                     second.btn.classList.add('matched');
                     first.btn.disabled = true;
                     second.btn.disabled = true;
-                    pairsMatchedCount += 2;
+                    first.btn.setAttribute('aria-label', `${first.cardData.name}, pareja encontrada`);
+                    second.btn.setAttribute('aria-label', `${second.cardData.name}, pareja encontrada`);
+                    pairsMatchedCount++;
                     pairsFlipped = [];
                     pairsLocked = false;
 
-                    if (pairsMatchedCount === pairsCards.length) {
-                        speak(`¡Excelente! Formaste el par con ${formatPairPhrase(first.cardData, 'pair')}. ${currentPairsTheme.celebration}`, { token: activeToken });
+                    const promptEl = document.getElementById('pairsPrompt');
+                    if (pairsMatchedCount === 4) {
+                        if (promptEl) promptEl.innerText = '¡Qué alegría! Encontraste todos los pares mezclados.';
+                        speak('¡Qué alegría! Encontraste todos los pares mezclados. Vamos a jugar otra ronda.', { token: activeToken });
                         if (gameNextRoundTimer) clearTimeout(gameNextRoundTimer);
                         gameNextRoundTimer = setTimeout(() => {
                             if (activeToken !== sessionToken) return;
                             initPairsRound(activeToken);
-                        }, 3200);
+                        }, 3400);
                     } else {
-                        speak(`¡Muy bien! Formaste el par con ${formatPairPhrase(first.cardData, 'pair')}.`, { token: activeToken });
+                        speak(`¡Excelente! Juntaste ${formatPairPhrase(first.cardData, 'pair')}.`, { token: activeToken });
                     }
                 } else {
                     first.btn.classList.add('mismatch');
                     second.btn.classList.add('mismatch');
-                    speak(`¡Casi! Descubriste ${formatPairPhrase(first.cardData, 'indefinite')} y ${formatPairPhrase(second.cardData, 'indefinite')}. No son iguales, ¡sigamos buscando!`, { token: activeToken });
+                    speak(`¡Casi! Aquí salió ${formatPairPhrase(first.cardData, 'plural-art')} y ${formatPairPhrase(second.cardData, 'plural-art')}. Inténtalo de nuevo.`, { token: activeToken });
                     if (gameNextRoundTimer) clearTimeout(gameNextRoundTimer);
                     gameNextRoundTimer = setTimeout(() => {
                         if (activeToken !== sessionToken) return;
-                        [first, second].forEach(f => {
-                            f.btn.classList.remove('flipped', 'mismatch');
-                            f.btn.innerHTML = `<span aria-hidden="true">?</span>`;
-                            f.btn.setAttribute('aria-label', `Carta ${f.idx + 1} boca abajo`);
+                        [first, second].forEach(item => {
+                            item.btn.classList.remove('flipped', 'mismatch');
+                            item.btn.innerHTML = `<span aria-hidden="true">?</span>`;
+                            item.btn.setAttribute('aria-label', `Carta ${item.idx + 1} boca abajo`);
                         });
                         pairsFlipped = [];
                         pairsLocked = false;
-                    }, 1800);
+                    }, 1600);
                 }
             }
         }
 
-        /* Dibujar letras en canvas */
-        let canvas = null;
-        let ctx = null;
+        /* Lógica de Canvas para dibujar letras */
+        const drawAlphabet = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'Ñ', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z'];
+        let currentDrawIndex = 0;
         let isDrawing = false;
         let lastX = 0;
         let lastY = 0;
-        let currentLetterIndex = 0;
-        const lettersToDraw = ['A','B','C','D','E','F','G','H','I','J','K','L','M','N','Ñ','O','P','Q','R','S','T','U','V','W','X','Y','Z'];
+        let hasDrawnStrokes = false;
+        let drawCanvas, drawCtx;
+        let strokePoints = [];
+        const drawLetterMap = {};
+        alphabetData.forEach(item => { drawLetterMap[item.char] = item; });
 
-        function resizeCanvas() {
-            if (!canvas) canvas = document.getElementById('drawCanvas');
-            if (!canvas) return;
-            const rect = canvas.getBoundingClientRect();
-            const width = rect.width || 420;
-            const height = rect.height || 420;
-            const dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-            if (canvas.width !== Math.round(width * dpr) || canvas.height !== Math.round(height * dpr)) {
-                canvas.width = Math.round(width * dpr);
-                canvas.height = Math.round(height * dpr);
-                ctx = canvas.getContext('2d');
-                if (ctx) {
-                    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-                    ctx.lineCap = 'round';
-                    ctx.lineJoin = 'round';
-                    ctx.strokeStyle = '#0F172A';
-                    ctx.lineWidth = 18;
-                }
-            }
+        function getCurrentDrawLetter() {
+            return drawAlphabet[currentDrawIndex];
         }
 
-        function initCanvas() {
-            canvas = document.getElementById('drawCanvas');
-            if (!canvas) return;
-            ctx = canvas.getContext('2d');
-            resizeCanvas();
+        function setCanvasResolution() {
+            if (!drawCanvas || !drawCtx) return;
+            const rect = drawCanvas.getBoundingClientRect();
+            const width = Math.max(1, Math.round(rect.width));
+            const height = Math.max(1, Math.round(rect.height));
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-            const newCanvas = canvas.cloneNode(true);
-            canvas.parentNode.replaceChild(newCanvas, canvas);
-            canvas = newCanvas;
-            ctx = canvas.getContext('2d');
-            resizeCanvas();
-
-            const getPos = (e) => {
-                const rect = canvas.getBoundingClientRect();
-                const clientX = e.touches && e.touches.length > 0 ? e.touches[0].clientX : e.clientX;
-                const clientY = e.touches && e.touches.length > 0 ? e.touches[0].clientY : e.clientY;
-                return { x: clientX - rect.left, y: clientY - rect.top };
-            };
-
-            const startDrawing = (e) => {
-                resizeCanvas();
-                if (!ctx) return;
-                if (e.cancelable) e.preventDefault();
-                isDrawing = true;
-                const pos = getPos(e);
-                lastX = pos.x;
-                lastY = pos.y;
-                ctx.beginPath();
-                ctx.arc(lastX, lastY, ctx.lineWidth / 2, 0, Math.PI * 2);
-                ctx.fillStyle = ctx.strokeStyle;
-                ctx.fill();
-                ctx.beginPath();
-                ctx.moveTo(lastX, lastY);
-            };
-
-            const draw = (e) => {
-                if (!isDrawing || !ctx) return;
-                if (e.cancelable) e.preventDefault();
-                const pos = getPos(e);
-                ctx.beginPath();
-                ctx.moveTo(lastX, lastY);
-                ctx.lineTo(pos.x, pos.y);
-                ctx.stroke();
-                lastX = pos.x;
-                lastY = pos.y;
-            };
-
-            const stopDrawing = (e) => {
-                if (!isDrawing) return;
-                if (e && e.cancelable) e.preventDefault();
-                isDrawing = false;
-                if (ctx) ctx.beginPath();
-            };
-
-            canvas.addEventListener('pointerdown', (e) => {
-                try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
-                startDrawing(e);
-            }, { passive: false });
-            canvas.addEventListener('pointermove', draw, { passive: false });
-            canvas.addEventListener('pointerup', (e) => {
-                try { canvas.releasePointerCapture(e.pointerId); } catch (err) {}
-                stopDrawing(e);
-            });
-            canvas.addEventListener('pointercancel', stopDrawing);
-
-            canvas.addEventListener('touchstart', startDrawing, { passive: false });
-            canvas.addEventListener('touchmove', draw, { passive: false });
-            canvas.addEventListener('touchend', stopDrawing, { passive: false });
-            canvas.addEventListener('touchcancel', stopDrawing, { passive: false });
-
-            canvas.addEventListener('mousedown', startDrawing);
-            canvas.addEventListener('mousemove', draw);
-            window.addEventListener('mouseup', stopDrawing);
-            window.addEventListener('resize', resizeCanvas);
+            drawCanvas.width = Math.round(width * dpr);
+            drawCanvas.height = Math.round(height * dpr);
+            drawCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            drawCtx.strokeStyle = '#0F172A';
+            drawCtx.lineWidth = Math.max(12, Math.round(width * 0.036));
+            drawCtx.lineCap = 'round';
+            drawCtx.lineJoin = 'round';
         }
 
-        function clearCanvas() {
-            const activeToken = sessionToken;
-            resizeCanvas();
-            if (!ctx || !canvas) return;
-            const rect = canvas.getBoundingClientRect();
-            const dpr = Math.min(window.devicePixelRatio || 1, 2);
-            ctx.save();
-            ctx.setTransform(1, 0, 0, 1, 0, 0);
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            ctx.restore();
-            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-            speak('Pizarra borrada. Puedes volver a escribir la letra.', { token: activeToken });
+        function getCanvasPoint(e) {
+            const rect = drawCanvas.getBoundingClientRect();
+            return { x: e.clientX - rect.left, y: e.clientY - rect.top };
         }
 
         function updateDrawLetter(activeToken = sessionToken) {
-            const letter = lettersToDraw[currentLetterIndex];
-            const guideEl = document.getElementById('guideLetter');
-            if (guideEl) guideEl.innerText = letter;
-            initCanvas();
-            clearCanvas();
-            const letterItem = alphabetData.find(a => a.char === letter);
-            const speechText = letterItem ? letterItem.speechText : `Letra ${letter}`;
-            speak(speechText, { token: activeToken });
+            const letter = getCurrentDrawLetter();
+            const guide = document.getElementById('guideLetter');
+            if (guide) guide.textContent = letter;
+            if (drawCanvas && drawCtx) {
+                setCanvasResolution();
+                drawCtx.clearRect(0, 0, drawCanvas.width, drawCanvas.height);
+            }
+            hasDrawnStrokes = false;
+            strokePoints = [];
+            clearFinishCheckTimer();
         }
 
-        function nextLetter() {
-            const activeToken = sessionToken;
-            currentLetterIndex = (currentLetterIndex + 1) % lettersToDraw.length;
-            updateDrawLetter(activeToken);
+        function clearCanvas() {
+            clearFinishCheckTimer();
+            hasDrawnStrokes = false;
+            strokePoints = [];
+            if (drawCanvas && drawCtx) {
+                drawCtx.clearRect(0, 0, drawCanvas.width, drawCanvas.height);
+            }
+            speak('Pizarra limpia. Inténtalo de nuevo.', { token: sessionToken });
+        }
+
+        function initDrawCanvas() {
+            drawCanvas = document.getElementById('drawCanvas');
+            if (!drawCanvas) return;
+            drawCtx = drawCanvas.getContext('2d');
+            setCanvasResolution();
+
+            drawCanvas.addEventListener('pointerdown', (e) => {
+                e.preventDefault();
+                clearFinishCheckTimer();
+                isDrawing = true;
+                hasDrawnStrokes = true;
+                const pt = getCanvasPoint(e);
+                lastX = pt.x;
+                lastY = pt.y;
+                strokePoints.push(pt);
+                drawCtx.beginPath();
+                drawCtx.moveTo(lastX, lastY);
+                drawCtx.lineTo(lastX + 0.1, lastY + 0.1);
+                drawCtx.stroke();
+            });
+
+            drawCanvas.addEventListener('pointermove', (e) => {
+                if (!isDrawing) return;
+                e.preventDefault();
+                const pt = getCanvasPoint(e);
+                strokePoints.push(pt);
+                drawCtx.beginPath();
+                drawCtx.moveTo(lastX, lastY);
+                drawCtx.lineTo(pt.x, pt.y);
+                drawCtx.stroke();
+                lastX = pt.x;
+                lastY = pt.y;
+            });
+
+            const finishStroke = () => {
+                if (!isDrawing) return;
+                isDrawing = false;
+                if (hasDrawnStrokes && strokePoints.length > 18) {
+                    clearFinishCheckTimer();
+                    const activeToken = sessionToken;
+                    finishCheckTimer = setTimeout(() => {
+                        if (activeToken !== sessionToken) return;
+                        const letter = getCurrentDrawLetter();
+                        speak(`¡Muy bien! Hiciste la letra ${letter}.`, { token: activeToken });
+                    }, 900);
+                }
+            };
+
+            drawCanvas.addEventListener('pointerup', finishStroke);
+            drawCanvas.addEventListener('pointercancel', finishStroke);
+            drawCanvas.addEventListener('pointerleave', finishStroke);
+            window.addEventListener('resize', setCanvasResolution);
         }
 
         window.addEventListener('DOMContentLoaded', () => {
             loadSavedRoutines();
-            renderLearnTab('abecedario');
-            renderFood('fruta');
-            renderAnimals();
-            initCanvas();
-            renderSumExercise();
+            initDrawCanvas();
         });
     </script>
 </body>
